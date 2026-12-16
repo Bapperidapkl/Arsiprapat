@@ -6,6 +6,7 @@
   <title>Arsip & Manajemen Meeting</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen">
 
@@ -103,6 +104,9 @@
           <label class="block text-xs font-medium text-slate-700 mb-1">Password</label>
           <input id="loginPassword" type="password" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
         </div>
+        <div class="flex justify-center">
+          <div id="turnstileWidget"></div>
+        </div>
         <button type="submit" id="btnLoginSubmit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-medium py-2 rounded-lg text-sm">
           Masuk
         </button>
@@ -196,17 +200,20 @@
 
   <script>
     // =========================================================================
-    // KONFIGURASI
+    // KONFIGURASI (GANTI TURNSTILE_SITE_KEY DENGAN SITE KEY ANDA)
     // =========================================================================
     const SUPABASE_URL = "https://awufrvovmmfnxrvmqthl.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_a2TXbvvWGYSvzMxx3EfGMw_ox6dLE8K";
     const TELEGRAM_WORKER_URL = "https://notes-meeting-pdf-worker.uploadfilesementara.workers.dev/";
+    const TURNSTILE_SITE_KEY = "0x4AAAAAAGyQJoSOH78TC-fT";
     // =========================================================================
 
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     let currentSession = null;
     let meetingsCache = [];
+    let turnstileWidgetId = null;
+    let turnstileToken = "";
 
     function showAlert(message, type = "info") {
       const el = document.getElementById("statusAlert");
@@ -239,6 +246,30 @@
       return `<span class="break-words">${escapeHtml(trimmed)}</span>`;
     }
 
+    function renderTurnstile() {
+      turnstileToken = "";
+      const container = document.getElementById("turnstileWidget");
+      if (!window.turnstile || !container) return;
+
+      if (turnstileWidgetId !== null) {
+        window.turnstile.reset(turnstileWidgetId);
+        return;
+      }
+
+      turnstileWidgetId = window.turnstile.render("#turnstileWidget", {
+        sitekey: TURNSTILE_SITE_KEY,
+        callback: function (token) {
+          turnstileToken = token;
+        },
+        "expired-callback": function () {
+          turnstileToken = "";
+        },
+        "error-callback": function () {
+          turnstileToken = "";
+        },
+      });
+    }
+
     // Cek sesi login Admin
     async function initAuth() {
       const { data } = await supabaseClient.auth.getSession();
@@ -263,15 +294,26 @@
 
     function openLoginModal() {
       document.getElementById("loginModal").classList.remove("hidden");
+      renderTurnstile();
     }
 
     function closeLoginModal() {
       document.getElementById("loginModal").classList.add("hidden");
       document.getElementById("loginForm").reset();
+      turnstileToken = "";
+      if (window.turnstile && turnstileWidgetId !== null) {
+        window.turnstile.reset(turnstileWidgetId);
+      }
     }
 
     async function handleLogin(e) {
       e.preventDefault();
+
+      if (!turnstileToken) {
+        showAlert("Selesaikan verifikasi keamanan (CAPTCHA) terlebih dahulu.", "error");
+        return;
+      }
+
       const btn = document.getElementById("btnLoginSubmit");
       btn.disabled = true;
       btn.textContent = "Memproses...";
@@ -279,7 +321,18 @@
       const email = document.getElementById("loginEmail").value.trim();
       const password = document.getElementById("loginPassword").value;
 
-      const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      const { error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password,
+        options: {
+          captchaToken: turnstileToken,
+        },
+      });
+
+      turnstileToken = "";
+      if (window.turnstile && turnstileWidgetId !== null) {
+        window.turnstile.reset(turnstileWidgetId);
+      }
 
       btn.disabled = false;
       btn.textContent = "Masuk";
