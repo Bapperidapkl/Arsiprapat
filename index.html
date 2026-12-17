@@ -159,24 +159,40 @@
     background: rgba(255, 255, 255, 0.1);
   }
 
-  .stat-pill {
+  .filter-bar {
     background: #ffffff;
     border: 1px solid var(--line);
-    border-radius: 16px;
+    border-radius: 18px;
     padding: 14px 16px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
     box-shadow: 0 4px 14px -10px rgba(15, 23, 42, 0.08);
   }
 
-  .stat-circle {
-    width: 42px;
-    height: 42px;
-    border-radius: 14px;
-    display: grid;
-    place-content: center;
-    flex-shrink: 0;
+  .filter-lbl {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #64748b;
+    margin-bottom: 5px;
+  }
+
+  .filter-select {
+    width: 100%;
+    border: 1px solid #dbe4ec;
+    border-radius: 11px;
+    padding: 8px 11px;
+    font-size: 12.5px;
+    font-weight: 500;
+    background: #f8fbfd;
+    color: var(--ink);
+  }
+
+  .filter-select:focus {
+    background: #ffffff;
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(29, 138, 153, 0.12);
+    outline: none;
   }
 
   .meeting-card {
@@ -524,50 +540,66 @@
   <main id="arsip-meeting" class="flex-1 p-4 sm:p-6 max-w-[1440px] w-full mx-auto grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_300px] gap-5 items-start">
     <div class="space-y-5 min-w-0">
       <section class="hero-banner flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div class="relative z-10 max-w-lg">
+        <div class="relative z-10 max-w-xl">
           <div class="text-xs font-semibold uppercase tracking-wider text-cyan-100">Workspace Arsip</div>
           <h1 class="text-xl sm:text-2xl font-extrabold mt-1">Portal Arsip Meeting</h1>
           <p class="text-xs sm:text-sm text-cyan-50/90 mt-1">Tautan materi berjajar ringkas; klik dokumen untuk Lihat (Canva) atau Download (PDF).</p>
         </div>
         <div class="relative z-10 flex items-center gap-2 shrink-0">
-          <select id="filterKategori" class="in !bg-white/95 !border-white/40 !text-slate-800 !w-auto min-w-[150px] !py-2 !rounded-xl" onchange="renderMeetings()">
-            <option value="">Semua kategori</option>
-          </select>
           <button onclick="loadMeetings()" class="btn !bg-white/15 !border-white/30 !text-white hover:!bg-white/25 !py-2">Refresh</button>
         </div>
       </section>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-        <div class="stat-pill">
-          <div class="stat-circle bg-blue-50 text-blue-600">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
-          </div>
-          <div>
-            <div id="statTotal" class="text-xl font-extrabold text-slate-900 leading-none">-</div>
-            <div class="text-xs text-slate-500 mt-1">Total Rapat</div>
-          </div>
+      <!-- Filter Bulan, Tahun, Kategori, Ruangan -->
+      <section class="filter-bar space-y-3" aria-label="Filter Arsip Rapat">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-slate-700">Filter Arsip</span>
+          <button type="button" onclick="resetFilters()" class="text-xs font-semibold text-[#166a82] hover:underline bg-transparent border-0 cursor-pointer p-0">
+            Reset filter
+          </button>
         </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label for="filterBulan" class="filter-lbl">Bulan</label>
+            <select id="filterBulan" class="filter-select" onchange="renderMeetings()">
+              <option value="">Semua bulan</option>
+              <option value="01">Januari</option>
+              <option value="02">Februari</option>
+              <option value="03">Maret</option>
+              <option value="04">April</option>
+              <option value="05">Mei</option>
+              <option value="06">Juni</option>
+              <option value="07">Juli</option>
+              <option value="08">Agustus</option>
+              <option value="09">September</option>
+              <option value="10">Oktober</option>
+              <option value="11">November</option>
+              <option value="12">Desember</option>
+            </select>
+          </div>
 
-        <div class="stat-pill">
-          <div class="stat-circle bg-amber-50 text-amber-600">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          </div>
           <div>
-            <div id="statPdf" class="text-xl font-extrabold text-slate-900 leading-none">-</div>
-            <div class="text-xs text-slate-500 mt-1">Total File PDF</div>
+            <label for="filterTahun" class="filter-lbl">Tahun</label>
+            <select id="filterTahun" class="filter-select" onchange="renderMeetings()">
+              <option value="">Semua tahun</option>
+            </select>
           </div>
-        </div>
 
-        <div class="stat-pill">
-          <div class="stat-circle bg-pink-50 text-pink-600">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-          </div>
           <div>
-            <div id="statFiltered" class="text-xl font-extrabold text-slate-900 leading-none">-</div>
-            <div class="text-xs text-slate-500 mt-1">Ditampilkan</div>
+            <label for="filterKategori" class="filter-lbl">Kategori</label>
+            <select id="filterKategori" class="filter-select" onchange="renderMeetings()">
+              <option value="">Semua kategori</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="filterRuangan" class="filter-lbl">Ruangan</label>
+            <select id="filterRuangan" class="filter-select" onchange="renderMeetings()">
+              <option value="">Semua ruangan</option>
+            </select>
           </div>
         </div>
-      </div>
+      </section>
 
       <div id="statusAlert" class="hidden"></div>
 
@@ -953,13 +985,6 @@ function getMaterialPdfPairs(m) {
   return pairs;
 }
 
-function countAllPdfs(m) {
-  let count = m.pdf_file_id ? 1 : 0;
-  const extras = Array.isArray(m.paparan_lainnya) ? m.paparan_lainnya : [];
-  extras.forEach((p) => { if (p.pdf_file_id) count += 1; });
-  return count;
-}
-
 function renderPaparanRow(m) {
   const boxes = [];
   const pairs = getMaterialPdfPairs(m);
@@ -986,17 +1011,46 @@ function renderPaparanRow(m) {
   return `<div class="row-icons">${boxes.join("")}</div>`;
 }
 
-function isiKategori() {
-  const select = $("filterKategori");
-  const terpilih = select.value;
-  const daftar = new Map();
+function syncSelectOptions(selectEl, itemsMap, placeholder, sortDesc = false) {
+  const prev = selectEl.value;
+  selectEl.length = 1;
+  selectEl.options[0].textContent = placeholder;
+  const entries = [...itemsMap.entries()].sort((a, b) =>
+    sortDesc ? b[1].localeCompare(a[1]) : a[1].localeCompare(b[1], "id")
+  );
+  entries.forEach(([key, label]) => selectEl.add(new Option(label, key)));
+  selectEl.value = itemsMap.has(prev) ? prev : "";
+}
+
+function populateFilterOptions() {
+  const years = new Map();
+  const categories = new Map();
+  const rooms = new Map();
+
   meetingsCache.forEach((m) => {
-    const nama = (m.kategori || "").trim() || "Umum";
-    daftar.set(nama.toLowerCase(), nama);
+    const tgl = String(m.tanggal_acara || "").trim();
+    const yr = tgl.slice(0, 4);
+    if (/^\d{4}$/.test(yr)) years.set(yr, yr);
+
+    const kat = (m.kategori || "").trim() || "Umum";
+    categories.set(kat.toLowerCase(), kat);
+
+    const ruang = (m.ruang_rapat || "").trim();
+    if (ruang) rooms.set(ruang.toLowerCase(), ruang);
   });
-  select.length = 1;
-  [...daftar].sort().forEach(([nilai, nama]) => select.add(new Option(nama, nilai)));
-  select.value = daftar.has(terpilih) ? terpilih : "";
+
+  syncSelectOptions($("filterTahun"), years, "Semua tahun", true);
+  syncSelectOptions($("filterKategori"), categories, "Semua kategori", false);
+  syncSelectOptions($("filterRuangan"), rooms, "Semua ruangan", false);
+}
+
+function resetFilters() {
+  $("filterBulan").value = "";
+  $("filterTahun").value = "";
+  $("filterKategori").value = "";
+  $("filterRuangan").value = "";
+  $("searchInput").value = "";
+  renderMeetings();
 }
 
 function renderRightPanels() {
@@ -1037,19 +1091,32 @@ function renderRightPanels() {
 }
 
 function renderMeetings() {
-  isiKategori();
+  populateFilterOptions();
   renderRightPanels();
+
   const q = $("searchInput").value.trim().toLowerCase();
+  const bulan = $("filterBulan").value;
+  const tahun = $("filterTahun").value;
   const kat = $("filterKategori").value;
+  const ruang = $("filterRuangan").value;
   const isAdmin = Boolean(currentSession);
+
   const filtered = meetingsCache.filter((m) => {
+    const tgl = String(m.tanggal_acara || "").trim();
+    const mYear = tgl.slice(0, 4);
+    const mMonth = tgl.slice(5, 7);
+    const mKat = ((m.kategori || "").trim() || "Umum").toLowerCase();
+    const mRuang = (m.ruang_rapat || "").trim().toLowerCase();
+
+    if (bulan && mMonth !== bulan) return false;
+    if (tahun && mYear !== tahun) return false;
+    if (kat && mKat !== kat) return false;
+    if (ruang && mRuang !== ruang) return false;
+
     const teks = [m.nama_meeting, m.ruang_rapat, m.kategori, m.notulen_teks, m.pdf_name].join(" ").toLowerCase();
-    return (!kat || ((m.kategori || "").trim() || "Umum").toLowerCase() === kat) && teks.includes(q);
+    return teks.includes(q);
   });
 
-  $("statTotal").textContent = meetingsCache.length;
-  $("statPdf").textContent = meetingsCache.reduce((acc, m) => acc + countAllPdfs(m), 0);
-  $("statFiltered").textContent = filtered.length;
   $("totalCount").textContent = `${filtered.length} dari ${meetingsCache.length} data`;
 
   if (!filtered.length) {
@@ -1102,15 +1169,11 @@ function renderMeetings() {
   }).join("");
 }
 
-/* ---------- Detail, Card Copy, dan Salin ---------- */
+/* ---------- Detail, Card Copy, dan Salin (Tanpa URL Worker PDF) ---------- */
 function buildShareText(m) {
   const tautan = [];
   getMaterialPdfPairs(m).forEach((item) => {
-    if (item.link) tautan.push([`Lihat (${item.label})`, item.link]);
-    if (item.pdfFileId) {
-      const urls = getPdfUrlsById(item.pdfFileId, item.pdfName);
-      tautan.push([`Download PDF (${item.label})`, urls.downloadUrl]);
-    }
+    if (item.link) tautan.push([`Materi (${item.label})`, item.link]);
   });
   if (m.video_link) tautan.push(["Video Rapat", m.video_link]);
   if (m.notulen_link) tautan.push(["Notulen", m.notulen_link]);
@@ -1128,7 +1191,7 @@ function buildShareText(m) {
       `📍 Ruang: ${m.ruang_rapat || "-"}`,
       `🏷️ Kategori: ${m.kategori || "Umum"}`, "",
       "*Notulen*", m.notulen_teks || "-",
-      ...(tautan.length ? ["", "*Materi dan Arsip PDF*"] : []),
+      ...(tautan.length ? ["", "*Tautan*"] : []),
       ...tautan.map(([label, isi]) => `\n• ${label}:\n${isi}`),
     ].join("\n"),
   };
@@ -1146,7 +1209,7 @@ function openDetailModal(id) {
     ? `<a class="d-link" href="${escapeHtml(isi)}" target="_blank" rel="noopener noreferrer"><span class="font-medium text-slate-800">${escapeHtml(label)}</span><b>Buka →</b></a>`
     : `<div class="d-link text-xs text-slate-700">${escapeHtml(label)}: ${escapeHtml(isi)}</div>`).join("");
   $("detailBody").innerHTML = `
-    <div><div class="d-judul">Materi dan Arsip PDF</div>${baris || `<p class="text-xs text-slate-400">Tidak ada tautan.</p>`}</div>
+    <div><div class="d-judul">Tautan</div>${baris || `<p class="text-xs text-slate-400">Tidak ada tautan.</p>`}</div>
     <div><div class="d-judul">Notulen</div><div class="d-note">${escapeHtml(m.notulen_teks || "Belum ada catatan.")}</div></div>
     <button type="button" class="d-salin w-full text-sm" onclick="salinDetail(this)">Salin untuk WhatsApp</button>`;
 
