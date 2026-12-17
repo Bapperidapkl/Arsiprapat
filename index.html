@@ -24,16 +24,41 @@
   #sidebar nav a { display:flex; justify-content:space-between; padding:10px 12px; border-radius:8px; font-size:14px; }
   #sidebar nav a:hover, #sidebar nav a[href="#arsip-meeting"] { background:rgba(255,255,255,.1); color:#fff; }
   #sidebar nav a[href="#arsip-meeting"] { box-shadow:inset 3px 0 var(--brass); }
+  @media (min-width:1024px) {
+    .lg\:pl-64 { transition:padding-left .2s; }
+    body.nav-closed #sidebar { transform:translateX(-100%); }
+    body.nav-closed .lg\:pl-64 { padding-left:0; }
+  }
 
-  #meetingsTable th { background:var(--navy); color:#fff; font-size:12.5px; padding:13px 16px; }
-  #meetingsTable td { padding:18px 16px; vertical-align:top; line-height:1.6; border-bottom:1px solid var(--line); }
+  #meetingsTable th { background:var(--navy); color:#fff; font-size:12.5px; padding:12px 10px; }
+  #meetingsTable td { padding:14px 10px; vertical-align:top; line-height:1.6; border-bottom:1px solid var(--line); overflow:hidden; overflow-wrap:anywhere; }
   #meetingsTbody tr:nth-child(even) { background:#fafbfc; }
   #meetingsTbody tr:hover { background:#f7f3ea; }
-  #meetingsTbody td:nth-child(3) > span { background:none; border:1px solid #d9c9a3; color:#765a22; border-radius:999px; }
-  #meetingsTbody td:nth-child(4) ul { list-style:none; padding:6px 0 0; border-top:1px dashed var(--line); }
+  #meetingsTbody td:nth-child(2) > button { display:-webkit-box; width:100%; font-size:14px; }
+  #meetingsTbody td:nth-child(3) > span { max-width:100%; background:none; border:1px solid #d9c9a3; color:#765a22; border-radius:999px; }
   #meetingsTbody td:nth-child(5) .line-clamp-3 { -webkit-line-clamp:2; white-space:normal; }
+  #meetingsTbody td:nth-child(5) button { text-align:left; }
+  #meetingsTbody td:nth-child(6) span { white-space:normal; }
+  #meetingsTbody td:nth-child(6) .flex { flex-wrap:wrap; }
+  #meetingsTbody td:nth-child(6) a { padding:4px 8px; }
   #meetingsTbody td:nth-child(7) > div { flex-direction:column; }
 
+  #meetingsTbody td:nth-child(4) > div { display:flex; justify-content:space-between; align-items:center; gap:8px; margin:0 0 6px; padding:5px 6px 5px 10px; background:#fff; border:1px solid var(--line); border-radius:8px; }
+  #meetingsTbody td:nth-child(4) ul { list-style:none; margin:0; padding:0; }
+  #meetingsTbody td:nth-child(4) li { position:relative; margin:0 0 6px; padding:7px 62px 7px 10px; background:#fff; border:1px solid var(--line); border-radius:8px; }
+  #meetingsTbody td:nth-child(4) li a { position:absolute; right:6px; top:6px; }
+  #meetingsTbody td:nth-child(4) a { padding:2px 9px; border-radius:6px; background:#eef3fb; font-weight:600; text-decoration:none; }
+
+  @media (min-width:768px) {
+    body #meetingsTable { min-width:900px; }
+    #meetingsTable th:nth-child(1) { width:11%; }
+    #meetingsTable th:nth-child(2) { width:18%; }
+    #meetingsTable th:nth-child(3) { width:9%; }
+    #meetingsTable th:nth-child(4) { width:21%; }
+    #meetingsTable th:nth-child(5) { width:18%; }
+    #meetingsTable th:nth-child(6) { width:15%; }
+    #meetingsTable th:nth-child(7) { width:8%; }
+  }
   @media (max-width:767px) {
     body #meetingsTable { display:block; min-width:0; }
     #meetingsTable thead { display:none; }
@@ -62,11 +87,11 @@
 <div class="lg:pl-64 min-w-0">
 <header class="sticky top-0 z-20 bg-white border-b border-slate-200 px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
   <div class="flex items-center gap-3 min-w-0">
-    <button onclick="toggleSidebar(true)" class="btn lg:hidden">☰</button>
+    <button type="button" aria-label="Buka atau tutup menu" class="btn" onclick="innerWidth >= 1024 ? document.body.classList.toggle('nav-closed') : toggleSidebar(true)">☰</button>
     <h1 class="font-bold text-lg truncate">Portal Arsip Meeting</h1>
   </div>
   <div class="flex items-center gap-2 shrink-0">
-    <span id="adminBadge" class="hidden md:inline-flex text-xs text-emerald-700">● Admin Aktif</span>
+    <span id="adminBadge" class="hidden text-xs text-emerald-700">● Admin Aktif</span>
     <button id="btnNewMeeting" onclick="openFormModal()" class="hidden btn main">+ Meeting Baru</button>
     <button id="btnLoginOpen" onclick="openLoginModal()" class="btn main">Login Admin</button>
     <button id="btnLogout" onclick="logoutAdmin()" class="hidden btn text-rose-700">Logout</button>
@@ -90,11 +115,11 @@
   <div id="statusAlert" class="hidden"></div>
 
   <div class="box overflow-x-auto">
-    <table id="meetingsTable" class="w-full text-left text-sm table-fixed min-w-[960px]">
+    <table id="meetingsTable" class="w-full text-left text-sm table-fixed">
       <thead><tr>
-        <th class="w-28">Tanggal</th><th class="w-64">Meeting &amp; Ruang</th><th class="w-36">Kategori</th>
-        <th class="w-52">Paparan &amp; Tautan</th><th>Notulen</th><th class="w-44">Arsip PDF</th>
-        <th id="thAksi" class="hidden w-24">Aksi</th>
+        <th>Tanggal</th><th>Meeting &amp; Ruang</th><th>Kategori</th>
+        <th>Paparan &amp; Tautan</th><th>Notulen</th><th>Arsip PDF</th>
+        <th id="thAksi" class="hidden">Aksi</th>
       </tr></thead>
       <tbody id="meetingsTbody"><tr><td colspan="6">Memuat data meeting...</td></tr></tbody>
     </table>
@@ -105,8 +130,8 @@
 <div id="detailModal" class="modal hidden flex">
   <div class="panel space-y-4">
     <div id="detailMeta" class="text-xs text-slate-500"></div>
-    <h2 id="detailTitle" class="text-lg font-bold"></h2>
-    <div id="detailBody" class="space-y-4 text-sm"></div>
+    <h2 id="detailTitle" class="text-lg font-bold break-all"></h2>
+    <div id="detailBody" class="space-y-4 text-sm break-all"></div>
     <button onclick="closeDetailModal()" class="btn">Tutup</button>
   </div>
 </div>
@@ -151,7 +176,6 @@
     </form>
   </div>
 </div>
-
 
   <script>
     // =========================================================================
