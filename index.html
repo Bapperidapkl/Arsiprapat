@@ -40,17 +40,36 @@
   #meetingsTable td { padding:14px 10px; vertical-align:top; line-height:1.6; border-bottom:1px solid var(--line); overflow:hidden; overflow-wrap:anywhere; }
   #meetingsTbody tr:nth-child(even) { background:#fafbfc; }
   #meetingsTbody tr:hover { background:#f7f3ea; }
-  #meetingsTbody td:nth-child(2) > button { display:-webkit-box; width:100%; font-size:14px; }
+  #meetingsTbody td:nth-child(2) > button.judul-rapat { display:-webkit-box; width:100%; font-size:14px; }
   #meetingsTbody td:nth-child(3) > span { max-width:100%; background:none; border:1px solid #d9c9a3; color:#765a22; border-radius:999px; }
-  #meetingsTbody td:nth-child(4) > div { display:flex; justify-content:space-between; align-items:center; gap:8px; margin:0 0 6px; padding:5px 6px 5px 10px; background:#fff; border:1px solid var(--line); border-radius:8px; }
-  #meetingsTbody td:nth-child(4) ul { list-style:none; margin:0; padding:0; }
-  #meetingsTbody td:nth-child(4) li { position:relative; margin:0 0 6px; padding:7px 62px 7px 10px; background:#fff; border:1px solid var(--line); border-radius:8px; }
-  #meetingsTbody td:nth-child(4) li a { position:absolute; right:6px; top:6px; }
-  #meetingsTbody td:nth-child(4) a { padding:2px 9px; border-radius:6px; background:#eef3fb; font-weight:600; text-decoration:none; }
-  #meetingsTbody td:nth-child(5) > div, #meetingsTbody td:nth-child(5) > button { display:block; width:100%; background:#fff; border:1px solid var(--line); border-width:0 1px; padding:6px 12px; margin:0; text-align:left; }
-  #meetingsTbody td:nth-child(5) > :first-child { border-top-width:1px; border-radius:8px 8px 0 0; }
-  #meetingsTbody td:nth-child(5) > button { border-bottom-width:1px; border-radius:0 0 8px 8px; font-weight:600; }
-  #meetingsTbody td:nth-child(5) > .line-clamp-3 { display:-webkit-box; -webkit-line-clamp:2; white-space:normal; }
+
+  .icon-row { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+  .icon-btn {
+    width:32px; height:32px; display:inline-flex; align-items:center; justify-content:center;
+    border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--navy);
+    transition:.15s; text-decoration:none;
+  }
+  .icon-btn:hover { border-color:var(--brass); background:#fbf9f4; transform:translateY(-1px); }
+  .icon-btn.is-bapperida { color:#1f4e99; background:#eef3fb; border-color:#d5e1f5; }
+  .icon-btn.is-video { color:#0f766e; background:#ecfdf5; border-color:#ccfbf1; }
+  .icon-btn.is-extra { color:#765a22; background:#faf6ec; border-color:#eadec2; }
+
+  .notulen-card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 10px; }
+  .notulen-head { font-size:11px; font-weight:700; color:var(--navy); margin-bottom:4px; }
+  .notulen-btn-link {
+    display:inline-flex; align-items:center; gap:5px; margin-bottom:6px;
+    padding:4px 9px; border-radius:6px; background:#eef3fb; color:#1f4e99;
+    font-size:11.5px; font-weight:600; text-decoration:none; border:1px solid #d5e1f5;
+  }
+  .notulen-btn-link:hover { background:#e1ebfa; }
+
+  .aksi-rapat-btn {
+    display:inline-flex; align-items:center; gap:5px; margin-top:8px;
+    padding:4px 9px; border-radius:7px; background:#f8fafc; color:#334155;
+    border:1px solid #cbd5e1; font-size:11px; font-weight:600;
+  }
+  .aksi-rapat-btn:hover { border-color:var(--brass); background:#fbf9f4; color:var(--navy); }
+
   #meetingsTbody td:nth-child(6) a { padding:5px 9px; }
   #meetingsTbody td:nth-child(7) > div { flex-direction:column; }
 
@@ -70,10 +89,10 @@
   @media (min-width:768px) {
     body #meetingsTable { min-width:900px; }
     #meetingsTable th:nth-child(1) { width:11%; }
-    #meetingsTable th:nth-child(2) { width:19%; }
+    #meetingsTable th:nth-child(2) { width:20%; }
     #meetingsTable th:nth-child(3) { width:10%; }
-    #meetingsTable th:nth-child(4) { width:22%; }
-    #meetingsTable th:nth-child(5) { width:20%; }
+    #meetingsTable th:nth-child(4) { width:18%; }
+    #meetingsTable th:nth-child(5) { width:22%; }
     #meetingsTable th:nth-child(6) { width:13%; }
     #meetingsTable th:nth-child(7) { width:8%; }
   }
@@ -154,6 +173,28 @@
   </div>
 </div>
 
+<!-- Modal Card Copy Informasi Rapat -->
+<div id="copyCardModal" class="modal hidden flex">
+  <div class="panel !max-w-lg space-y-4">
+    <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-amber-700">Ringkasan Informasi Rapat</div>
+        <h2 id="copyCardTitle" class="text-lg font-bold text-slate-900 mt-0.5"></h2>
+      </div>
+      <button onclick="closeCopyCardModal()" class="text-slate-400 hover:text-slate-700 text-2xl leading-none">&times;</button>
+    </div>
+
+    <div id="copyCardPreview" class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-700 whitespace-pre-line leading-relaxed max-h-72 overflow-y-auto"></div>
+
+    <div class="flex flex-col sm:flex-row gap-2 justify-end pt-1">
+      <button type="button" onclick="closeCopyCardModal()" class="btn">Tutup</button>
+      <button type="button" id="btnCopyCardText" onclick="salinDariCard(this)" class="d-salin !w-auto px-5 py-2.5 text-sm">
+        Salin Informasi Rapat
+      </button>
+    </div>
+  </div>
+</div>
+
 <div id="loginModal" class="modal hidden flex">
   <div class="panel !max-w-sm">
     <div class="flex justify-between mb-4"><h2 class="font-bold text-lg">Login Admin</h2><button onclick="closeLoginModal()">&times;</button></div>
@@ -213,6 +254,15 @@ let teksWA = "";
 const $ = (id) => document.getElementById(id);
 const isUrl = (v) => /^https?:\/\//i.test(String(v || "").trim());
 
+const ICONS = {
+  bapperida: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>`,
+  video: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>`,
+  extra: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>`,
+  doc: `<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>`,
+  detail: `<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>`,
+  copy: `<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>`,
+};
+
 function toggleSidebar(open) {
   $("sidebar").classList.toggle("-translate-x-full", !open);
   $("sidebarOverlay").classList.toggle("hidden", !open);
@@ -231,6 +281,7 @@ function showAlert(message, type = "info") {
   };
   $("statusAlert").className = `p-3.5 rounded-xl text-sm ${styles[type]}`;
   $("statusAlert").textContent = message;
+  $("statusAlert").classList.remove("hidden");
 }
 
 /* ---------- Login ---------- */
@@ -361,11 +412,33 @@ function renderPdfCell(row) {
   </div>`;
 }
 
-function formatLink(val, label) {
-  if (!val) return `<span class="text-slate-400">-</span>`;
-  return isUrl(val)
-    ? `<a href="${escapeHtml(val.trim())}" target="_blank" rel="noopener noreferrer" class="text-blue-600">${label}</a>`
-    : `<span>${escapeHtml(val)}</span>`;
+function renderIconLink(val, title, variantClass, svgIcon) {
+  if (!val) return "";
+  const trimmed = String(val).trim();
+  const safeTitle = escapeHtml(title);
+  if (isUrl(trimmed)) {
+    return `<a href="${escapeHtml(trimmed)}" target="_blank" rel="noopener noreferrer" title="${safeTitle}" aria-label="${safeTitle}" class="icon-btn ${variantClass}">${svgIcon}</a>`;
+  }
+  return `<span title="${safeTitle}: ${escapeHtml(trimmed)}" aria-label="${safeTitle}" class="icon-btn ${variantClass} opacity-65 cursor-default">${svgIcon}</span>`;
+}
+
+function renderPaparanIcons(m) {
+  const icons = [];
+  if (m.paparan_bapperida) {
+    icons.push(renderIconLink(m.paparan_bapperida, "Paparan Bapperida", "is-bapperida", ICONS.bapperida));
+  }
+  if (m.video_link) {
+    icons.push(renderIconLink(m.video_link, "Video Rapat (OneDrive)", "is-video", ICONS.video));
+  }
+  const list = Array.isArray(m.paparan_lainnya) ? m.paparan_lainnya : [];
+  list.forEach((p, idx) => {
+    const label = p.judul || p.sumber || `Paparan Lainnya ${idx + 1}`;
+    const link = p.link || p.url || label;
+    icons.push(renderIconLink(link, label, "is-extra", ICONS.extra));
+  });
+
+  if (!icons.length) return `<span class="text-slate-400">-</span>`;
+  return `<div class="icon-row">${icons.join("")}</div>`;
 }
 
 function isiKategori() {
@@ -402,33 +475,33 @@ function renderMeetings() {
   }
 
   $("meetingsTbody").innerHTML = filtered.map((m) => {
-    const list = Array.isArray(m.paparan_lainnya) ? m.paparan_lainnya : [];
-    const paparan = list.slice(0, 2).map((p) => {
-      const link = p.link || p.url || "";
-      return `<li class="truncate">${escapeHtml(p.judul || p.sumber || "Paparan")} ${isUrl(link) ? formatLink(link, "Link") : ""}</li>`;
-    }).join("");
     const aksi = isAdmin ? `<td><div class="flex gap-1">
       <button onclick="editMeeting('${m.id}')" class="btn text-amber-700">Edit</button>
       <button onclick="deleteMeeting('${m.id}')" class="btn text-rose-700">Hapus</button>
     </div></td>` : "";
 
+    const tombolNotulenLink = m.notulen_link && isUrl(m.notulen_link)
+      ? `<a href="${escapeHtml(m.notulen_link.trim())}" target="_blank" rel="noopener noreferrer" class="notulen-btn-link">${ICONS.doc}<span>Lihat Notulen</span></a>`
+      : (m.notulen_link ? `<div class="text-xs text-slate-600 mb-1">${escapeHtml(m.notulen_link)}</div>` : "");
+
     return `<tr>
       <td class="text-xs font-medium">${escapeHtml(m.tanggal_acara || "-")}</td>
       <td>
-        <button type="button" onclick="openDetailModal('${m.id}')" class="text-left font-semibold line-clamp-2">${escapeHtml(m.nama_meeting)}</button>
-        <div class="text-xs text-slate-500 truncate">Ruang: ${escapeHtml(m.ruang_rapat || "-")}</div>
+        <button type="button" onclick="openDetailModal('${m.id}')" class="judul-rapat text-left font-semibold line-clamp-2">${escapeHtml(m.nama_meeting)}</button>
+        <div class="text-xs text-slate-500 truncate mt-0.5">Ruang: ${escapeHtml(m.ruang_rapat || "-")}</div>
+        <div class="flex flex-wrap gap-1.5 mt-2">
+          <button type="button" onclick="openDetailModal('${m.id}')" class="aksi-rapat-btn">${ICONS.detail}<span>Lihat selengkapnya</span></button>
+          <button type="button" onclick="openCopyCardModal('${m.id}')" class="aksi-rapat-btn">${ICONS.copy}<span>Copy Info</span></button>
+        </div>
       </td>
       <td><span class="inline-block text-xs font-medium px-2.5 py-1 truncate">${escapeHtml(m.kategori || "Umum")}</span></td>
+      <td>${renderPaparanIcons(m)}</td>
       <td class="text-xs">
-        <div><span class="text-slate-400">Bapperida</span>${formatLink(m.paparan_bapperida, "Materi")}</div>
-        <div><span class="text-slate-400">Video</span>${formatLink(m.video_link, "OneDrive")}</div>
-        <ul>${paparan}</ul>
-        ${list.length > 2 ? `<small>+${list.length - 2} lainnya</small>` : ""}
-      </td>
-      <td class="text-xs">
-        ${m.notulen_link ? `<div class="truncate">${formatLink(m.notulen_link, "Dokumen Notulen")}</div>` : ""}
-        <div class="line-clamp-2">${escapeHtml(m.notulen_teks || "-")}</div>
-        <button type="button" onclick="openDetailModal('${m.id}')" class="text-blue-600">Lihat selengkapnya</button>
+        <div class="notulen-card space-y-1">
+          <div class="notulen-head">Dokumen Notulen</div>
+          ${tombolNotulenLink}
+          <div class="text-slate-600 whitespace-pre-line line-clamp-3">${escapeHtml(m.notulen_teks || "-")}</div>
+        </div>
       </td>
       <td>${renderPdfCell(m)}</td>
       ${aksi}
@@ -436,10 +509,8 @@ function renderMeetings() {
   }).join("");
 }
 
-/* ---------- Detail dan salin ---------- */
-function openDetailModal(id) {
-  const m = meetingsCache.find((x) => String(x.id) === String(id));
-  if (!m) return;
+/* ---------- Detail, Card Copy, dan Salin ---------- */
+function buildShareText(m) {
   const tautan = [
     ["Paparan Bapperida", m.paparan_bapperida],
     ["Video Rapat", m.video_link],
@@ -455,6 +526,27 @@ function openDetailModal(id) {
     ? new Date(m.tanggal_acara + "T00:00:00").toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" })
     : "-";
 
+  return {
+    tanggal,
+    ada,
+    text: [
+      `*${(m.nama_meeting || "Meeting").toUpperCase()}*`, "",
+      `📅 Tanggal: ${tanggal}`,
+      `📍 Ruang: ${m.ruang_rapat || "-"}`,
+      `🏷️ Kategori: ${m.kategori || "Umum"}`, "",
+      "*Notulen*", m.notulen_teks || "-",
+      ...(ada.length ? ["", "*Materi dan Tautan*"] : []),
+      ...ada.map(([label, isi]) => `\n• ${label}:\n${isi}`),
+    ].join("\n"),
+  };
+}
+
+function openDetailModal(id) {
+  const m = meetingsCache.find((x) => String(x.id) === String(id));
+  if (!m) return;
+  const { tanggal, ada, text } = buildShareText(m);
+  teksWA = text;
+
   $("detailMeta").textContent = `${tanggal} • Ruang ${m.ruang_rapat || "-"} • ${m.kategori || "Umum"}`;
   $("detailTitle").textContent = m.nama_meeting || "Detail Meeting";
   const baris = ada.map(([label, isi]) => isUrl(isi)
@@ -465,15 +557,6 @@ function openDetailModal(id) {
     <div><div class="d-judul">Notulen</div><div class="d-note">${escapeHtml(m.notulen_teks || "Belum ada catatan.")}</div></div>
     <button type="button" class="d-salin" onclick="salinDetail(this)">Salin untuk WhatsApp</button>`;
 
-  teksWA = [
-    `*${(m.nama_meeting || "Meeting").toUpperCase()}*`, "",
-    `📅 Tanggal: ${tanggal}`,
-    `📍 Ruang: ${m.ruang_rapat || "-"}`,
-    `🏷️ Kategori: ${m.kategori || "Umum"}`, "",
-    "*Notulen*", m.notulen_teks || "-",
-    ...(ada.length ? ["", "*Materi dan Tautan*"] : []),
-    ...ada.map(([label, isi]) => `\n• ${label}:\n${isi}`),
-  ].join("\n");
   $("detailModal").classList.remove("hidden");
 }
 
@@ -481,19 +564,42 @@ function closeDetailModal() {
   $("detailModal").classList.add("hidden");
 }
 
-async function salinDetail(tombol) {
+function openCopyCardModal(id) {
+  const m = meetingsCache.find((x) => String(x.id) === String(id));
+  if (!m) return;
+  const { text } = buildShareText(m);
+  teksWA = text;
+
+  $("copyCardTitle").textContent = m.nama_meeting || "Informasi Rapat";
+  $("copyCardPreview").textContent = text;
+  const btn = $("btnCopyCardText");
+  btn.textContent = "Salin Informasi Rapat";
+  $("copyCardModal").classList.remove("hidden");
+}
+
+function closeCopyCardModal() {
+  $("copyCardModal").classList.add("hidden");
+}
+
+async function copyToClipboard(text, tombol, defaultLabel) {
   try {
-    await navigator.clipboard.writeText(teksWA);
-    tombol.textContent = "✓ Tersalin, tempel di WhatsApp";
+    await navigator.clipboard.writeText(text);
+    tombol.textContent = "✓ Tersalin ke clipboard";
   } catch {
     tombol.textContent = "Gagal menyalin, coba lagi";
   }
-  setTimeout(() => (tombol.textContent = "Salin untuk WhatsApp"), 2500);
+  setTimeout(() => (tombol.textContent = defaultLabel), 2500);
 }
 
+async function salinDetail(tombol) {
+  await copyToClipboard(teksWA, tombol, "Salin untuk WhatsApp");
+}
 
+async function salinDariCard(tombol) {
+  await copyToClipboard(teksWA, tombol, "Salin Informasi Rapat");
+}
 
-  /* ---------- Form ---------- */
+/* ---------- Form ---------- */
 function addPaparanRow(judul = "", link = "") {
   const row = document.createElement("div");
   row.className = "paparan-row flex flex-col sm:flex-row gap-2";
