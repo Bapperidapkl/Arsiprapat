@@ -185,9 +185,9 @@
     border-radius: 18px;
     padding: 16px 20px;
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.15fr) auto;
     gap: 18px;
-    align-items: start;
+    align-items: center;
     transition: all 0.16s ease;
   }
 
@@ -200,6 +200,7 @@
     .meeting-card {
       grid-template-columns: minmax(0, 1fr);
       gap: 12px;
+      align-items: start;
     }
   }
 
@@ -250,38 +251,42 @@
     color: #b45309;
   }
 
-  /* Tombol Unduh Ringkas (tanpa 'lihat 1 / lihat 2') */
-  .pdf-dl-col {
-    display: inline-flex;
+  /* Pop-up Kecil Melayang: Lihat atau Download */
+  .mini-popover {
+    position: fixed;
+    z-index: 60;
+    min-width: 152px;
+    background: #ffffff;
+    border: 1px solid #dbe4ec;
+    border-radius: 14px;
+    padding: 6px;
+    box-shadow: 0 14px 30px -10px rgba(15, 23, 42, 0.22);
+    display: flex;
     flex-direction: column;
-    align-items: center;
     gap: 2px;
-    text-decoration: none;
-    flex: 0 0 auto;
-    transition: transform 0.15s ease;
   }
 
-  .pdf-dl-col:hover {
-    transform: translateY(-2px);
-  }
-
-  .pdf-dl-btn {
-    width: 38px;
-    height: 38px;
-    border-radius: 11px;
-    display: inline-flex;
+  .mini-pop-item {
+    display: flex;
     align-items: center;
-    justify-content: center;
-    background: #eafaf2;
-    border: 1px solid #c6eed9;
-    color: #047857;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #1e293b;
+    text-decoration: none;
+    transition: background 0.14s ease;
   }
 
-  .pdf-sublabel {
-    font-size: 10px;
-    font-weight: 700;
-    line-height: 1.1;
-    color: #047857;
+  .mini-pop-item:hover {
+    background: #f1f7fa;
+    color: #166a82;
+  }
+
+  .mini-pop-item.is-disabled {
+    opacity: 0.45;
+    pointer-events: none;
   }
 
   .notulen-wrap {
@@ -314,11 +319,22 @@
 
   .btn-notulen:hover { opacity: 0.9; }
 
-  .pill-btn {
+  /* Baris Aksi Sejajar: Detail, Copy Informasi, Edit, Hapus */
+  .action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .act-chip {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 5px;
-    padding: 4px 10px;
+    height: 30px;
+    padding: 0 9px;
     border-radius: 999px;
     border: 1px solid #dbe4ec;
     background: #f8fbfd;
@@ -326,13 +342,34 @@
     font-size: 11px;
     font-weight: 600;
     cursor: pointer;
+    white-space: nowrap;
     transition: all 0.15s ease;
   }
 
-  .pill-btn:hover {
+  .act-chip:hover {
     background: var(--teal-light);
     border-color: #b7dce3;
     color: var(--teal-dark);
+  }
+
+  .act-chip.is-edit {
+    background: #fffbeb;
+    border-color: #fde68a;
+    color: #92400e;
+  }
+
+  .act-chip.is-edit:hover {
+    background: #fef3c7;
+  }
+
+  .act-chip.is-del {
+    background: #fff1f2;
+    border-color: #fecdd3;
+    color: #be123c;
+  }
+
+  .act-chip.is-del:hover {
+    background: #ffe4e6;
   }
 
   .modal {
@@ -355,25 +392,6 @@
     overflow-y: auto;
     padding: 24px;
     box-shadow: 0 28px 60px -16px rgba(15, 23, 42, 0.28);
-  }
-
-  .choice-card {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    padding: 14px 16px;
-    border-radius: 14px;
-    border: 1px solid var(--line);
-    background: #f8fbfd;
-    text-decoration: none;
-    transition: all 0.15s ease;
-  }
-
-  .choice-card:hover {
-    border-color: var(--teal);
-    background: var(--teal-light);
-    transform: translateY(-1px);
   }
 
   .d-judul {
@@ -475,7 +493,7 @@
   </nav>
 
   <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15 text-[11px] text-cyan-50/90 leading-relaxed">
-    Klik ikon dokumen/materi untuk memilih buka Canva atau download PDF.
+    Klik ikon materi untuk memilih Lihat atau Download.
   </div>
 </aside>
 
@@ -509,7 +527,7 @@
         <div class="relative z-10 max-w-lg">
           <div class="text-xs font-semibold uppercase tracking-wider text-cyan-100">Workspace Arsip</div>
           <h1 class="text-xl sm:text-2xl font-extrabold mt-1">Portal Arsip Meeting</h1>
-          <p class="text-xs sm:text-sm text-cyan-50/90 mt-1">Tautan materi berjajar ringkas; klik dokumen untuk buka Canva atau download PDF.</p>
+          <p class="text-xs sm:text-sm text-cyan-50/90 mt-1">Tautan materi berjajar ringkas; klik dokumen untuk Lihat (Canva) atau Download (PDF).</p>
         </div>
         <div class="relative z-10 flex items-center gap-2 shrink-0">
           <select id="filterKategori" class="in !bg-white/95 !border-white/40 !text-slate-800 !w-auto min-w-[150px] !py-2 !rounded-xl" onchange="renderMeetings()">
@@ -587,22 +605,8 @@
   </main>
 </div>
 
-<!-- Modal 2 Pilihan: Lihat (Canva) & Download (PDF) saat Klik Dokumen -->
-<div id="docChoiceModal" class="modal hidden flex">
-  <div class="panel !max-w-md space-y-4">
-    <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
-      <div class="min-w-0">
-        <div class="text-[11px] font-bold uppercase tracking-wider text-[#166a82]">Akses Dokumen Materi</div>
-        <h2 id="docChoiceTitle" class="text-lg font-bold text-slate-900 mt-0.5 truncate"></h2>
-      </div>
-      <button onclick="closeDocChoiceModal()" class="text-slate-400 hover:text-slate-800 text-2xl leading-none">&times;</button>
-    </div>
-    <div id="docChoiceBody" class="space-y-2.5"></div>
-    <div class="flex justify-end pt-1">
-      <button type="button" onclick="closeDocChoiceModal()" class="btn">Tutup</button>
-    </div>
-  </div>
-</div>
+<!-- Pop-up Kecil Melayang: Lihat atau Download -->
+<div id="miniDocPopover" class="mini-popover hidden" role="menu"></div>
 
 <!-- Modal Detail Rapat -->
 <div id="detailModal" class="modal hidden flex">
@@ -729,10 +733,12 @@ const ICONS = {
   doc: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>`,
   vid: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>`,
   link: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>`,
-  eye: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>`,
-  download: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/></svg>`,
+  eye: `<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>`,
+  download: `<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/></svg>`,
   ext: `<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>`,
   copy: `<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>`,
+  edit: `<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>`,
+  trash: `<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>`,
 };
 
 function toggleSidebar(open) {
@@ -754,6 +760,50 @@ function showAlert(message, type = "info") {
   $("statusAlert").className = `p-3.5 rounded-2xl text-sm font-medium ${styles[type]}`;
   $("statusAlert").textContent = message;
   $("statusAlert").classList.remove("hidden");
+}
+
+/* ---------- Pop-up Kecil Melayang (Lihat / Download) ---------- */
+function closeMiniPopover() {
+  $("miniDocPopover").classList.add("hidden");
+}
+
+document.addEventListener("click", (e) => {
+  const pop = $("miniDocPopover");
+  if (!pop.classList.contains("hidden") && !pop.contains(e.target) && !e.target.closest("[data-doc-trigger]")) {
+    closeMiniPopover();
+  }
+});
+
+function openMiniDocPopover(ev, meetingId, pairIndex) {
+  ev.stopPropagation();
+  const trigger = ev.currentTarget;
+  const m = meetingsCache.find((x) => String(x.id) === String(meetingId));
+  if (!m) return;
+  const item = getMaterialPdfPairs(m)[pairIndex];
+  if (!item) return;
+
+  const canvaLink = isUrl(item.link) ? item.link : "";
+  const pdfUrls = item.pdfFileId ? getPdfUrlsById(item.pdfFileId, item.pdfName) : null;
+
+  const pop = $("miniDocPopover");
+  pop.innerHTML = `
+    <a href="${canvaLink ? escapeHtml(canvaLink) : "#"}" target="_blank" rel="noopener noreferrer" onclick="closeMiniPopover()" class="mini-pop-item ${canvaLink ? "" : "is-disabled"}">
+      ${ICONS.eye}
+      <span>Lihat</span>
+    </a>
+    <a href="${pdfUrls ? pdfUrls.downloadUrl : "#"}" onclick="closeMiniPopover()" class="mini-pop-item ${pdfUrls ? "" : "is-disabled"}">
+      ${ICONS.download}
+      <span>Download</span>
+    </a>
+  `;
+
+  pop.classList.remove("hidden");
+  const rect = trigger.getBoundingClientRect();
+  const popRect = pop.getBoundingClientRect();
+  const left = Math.min(Math.max(12, rect.left), window.innerWidth - popRect.width - 12);
+  const top = Math.min(rect.bottom + 6, window.innerHeight - popRect.height - 12);
+  pop.style.left = `${left}px`;
+  pop.style.top = `${top}px`;
 }
 
 /* ---------- Login ---------- */
@@ -910,84 +960,6 @@ function countAllPdfs(m) {
   return count;
 }
 
-/* Modal 2 Pilihan: Lihat (Canva) & Download (PDF) */
-function openDocChoiceModal(meetingId, pairIndex) {
-  const m = meetingsCache.find((x) => String(x.id) === String(meetingId));
-  if (!m) return;
-  const pairs = getMaterialPdfPairs(m);
-  const item = pairs[pairIndex];
-  if (!item) return;
-
-  const canvaLink = isUrl(item.link) ? item.link : "";
-  const pdfUrls = item.pdfFileId ? getPdfUrlsById(item.pdfFileId, item.pdfName) : null;
-
-  $("docChoiceTitle").textContent = item.label || "Dokumen Materi";
-
-  const cards = [];
-
-  if (canvaLink) {
-    cards.push(`
-      <a href="${escapeHtml(canvaLink)}" target="_blank" rel="noopener noreferrer" class="choice-card">
-        <div class="flex items-center gap-3 min-w-0">
-          <span class="w-10 h-10 rounded-xl bg-[#e9f4f7] text-[#166a82] grid place-content-center shrink-0">${ICONS.eye}</span>
-          <div class="min-w-0">
-            <div class="text-sm font-bold text-slate-900">Lihat (Canva)</div>
-            <div class="text-xs text-slate-500 truncate">${escapeHtml(canvaLink)}</div>
-          </div>
-        </div>
-        <span class="text-xs font-bold text-[#166a82] shrink-0">Buka →</span>
-      </a>
-    `);
-  } else {
-    cards.push(`
-      <div class="choice-card opacity-55 cursor-not-allowed">
-        <div class="flex items-center gap-3">
-          <span class="w-10 h-10 rounded-xl bg-slate-100 text-slate-400 grid place-content-center shrink-0">${ICONS.eye}</span>
-          <div>
-            <div class="text-sm font-bold text-slate-500">Lihat (Canva)</div>
-            <div class="text-xs text-slate-400">Tautan Canva belum tersedia</div>
-          </div>
-        </div>
-      </div>
-    `);
-  }
-
-  if (pdfUrls) {
-    cards.push(`
-      <a href="${pdfUrls.downloadUrl}" class="choice-card">
-        <div class="flex items-center gap-3 min-w-0">
-          <span class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 grid place-content-center shrink-0">${ICONS.download}</span>
-          <div class="min-w-0">
-            <div class="text-sm font-bold text-slate-900">Download (PDF)</div>
-            <div class="text-xs text-slate-500 truncate">${escapeHtml(item.pdfName)}</div>
-          </div>
-        </div>
-        <span class="text-xs font-bold text-emerald-700 shrink-0">Unduh ↓</span>
-      </a>
-    `);
-  } else {
-    cards.push(`
-      <div class="choice-card opacity-55 cursor-not-allowed">
-        <div class="flex items-center gap-3">
-          <span class="w-10 h-10 rounded-xl bg-slate-100 text-slate-400 grid place-content-center shrink-0">${ICONS.download}</span>
-          <div>
-            <div class="text-sm font-bold text-slate-500">Download (PDF)</div>
-            <div class="text-xs text-slate-400">File PDF belum tersedia</div>
-          </div>
-        </div>
-      </div>
-    `);
-  }
-
-  $("docChoiceBody").innerHTML = cards.join("");
-  $("docChoiceModal").classList.remove("hidden");
-}
-
-function closeDocChoiceModal() {
-  $("docChoiceModal").classList.add("hidden");
-}
-
-/* 1. Paparan & Tautan: Berjajar Ke Samping; Klik Dokumen Buka 2 Pilihan */
 function renderPaparanRow(m) {
   const boxes = [];
   const pairs = getMaterialPdfPairs(m);
@@ -996,9 +968,8 @@ function renderPaparanRow(m) {
     const isFirst = idx === 0 && Boolean(m.paparan_bapperida || m.pdf_file_id);
     const boxClass = isFirst ? "box-doc" : "box-link";
     const svgIcon = isFirst ? ICONS.doc : ICONS.link;
-    const tip = `${item.label} — Klik untuk pilih Lihat (Canva) atau Download (PDF)`;
     boxes.push(`
-      <button type="button" onclick="openDocChoiceModal('${m.id}', ${idx})" title="${escapeHtml(tip)}" aria-label="${escapeHtml(tip)}" class="icon-box ${boxClass}">
+      <button type="button" data-doc-trigger="1" onclick="openMiniDocPopover(event, '${m.id}', ${idx})" title="${escapeHtml(item.label)}" aria-label="${escapeHtml(item.label)}" class="icon-box ${boxClass}">
         ${svgIcon}
       </button>
     `);
@@ -1013,25 +984,6 @@ function renderPaparanRow(m) {
 
   if (!boxes.length) return `<span class="text-xs text-slate-400">—</span>`;
   return `<div class="row-icons">${boxes.join("")}</div>`;
-}
-
-/* 2. Arsip PDF: Ringkas Berjajar Ke Samping, Hanya Ikon + Tulisan 'unduh' */
-function renderPdfRow(m) {
-  const pairs = getMaterialPdfPairs(m).filter((item) => item.pdfFileId);
-  if (!pairs.length) return `<span class="text-xs text-slate-400">Tidak ada PDF</span>`;
-
-  const btns = pairs.map((item) => {
-    const urls = getPdfUrlsById(item.pdfFileId, item.pdfName);
-    const tip = `Download PDF: ${item.label} (${item.pdfName})`;
-    return `
-      <a href="${urls.downloadUrl}" title="${escapeHtml(tip)}" aria-label="${escapeHtml(tip)}" class="pdf-dl-col">
-        <span class="pdf-dl-btn">${ICONS.download}</span>
-        <span class="pdf-sublabel">unduh</span>
-      </a>
-    `;
-  });
-
-  return `<div class="row-icons">${btns.join("")}</div>`;
 }
 
 function isiKategori() {
@@ -1110,11 +1062,11 @@ function renderMeetings() {
       ? `<a href="${escapeHtml(m.notulen_link.trim())}" target="_blank" rel="noopener noreferrer" class="btn-notulen">${ICONS.ext}<span>Lihat Notulen</span></a>`
       : (m.notulen_link ? `<div class="text-xs text-slate-600 mb-1 break-all">${escapeHtml(m.notulen_link)}</div>` : "");
 
-    const adminActions = isAdmin
-      ? `<div class="flex items-center gap-1.5 pt-2 mt-1 border-t border-slate-100">
-          <button onclick="editMeeting('${m.id}')" class="btn !py-1 !px-2.5 !text-xs text-amber-800 bg-amber-50 border-amber-200 hover:bg-amber-100">Edit</button>
-          <button onclick="deleteMeeting('${m.id}')" class="btn !py-1 !px-2.5 !text-xs text-rose-700 bg-rose-50 border-rose-200 hover:bg-rose-100">Hapus</button>
-        </div>`
+    const adminChips = isAdmin
+      ? `
+        <button type="button" onclick="editMeeting('${m.id}')" title="Edit" aria-label="Edit" class="act-chip is-edit">${ICONS.edit}<span>Edit</span></button>
+        <button type="button" onclick="deleteMeeting('${m.id}')" title="Hapus" aria-label="Hapus" class="act-chip is-del">${ICONS.trash}<span>Hapus</span></button>
+      `
       : "";
 
     return `
@@ -1126,9 +1078,10 @@ function renderMeetings() {
           </div>
           <h3 class="text-base font-bold text-slate-900 leading-snug break-words">${escapeHtml(m.nama_meeting)}</h3>
           <div class="text-xs text-slate-500 mt-1 truncate">Ruang: <span class="font-medium text-slate-700">${escapeHtml(m.ruang_rapat || "-")}</span></div>
-          <div class="flex flex-wrap items-center gap-1.5 mt-3">
-            <button type="button" onclick="openDetailModal('${m.id}')" class="pill-btn">${ICONS.eye}<span>Lihat selengkapnya</span></button>
-            <button type="button" onclick="openCopyCardModal('${m.id}')" class="pill-btn">${ICONS.copy}<span>Copy Info</span></button>
+          <div class="action-bar">
+            <button type="button" onclick="openDetailModal('${m.id}')" title="Detail" aria-label="Detail" class="act-chip">${ICONS.eye}<span>Detail</span></button>
+            <button type="button" onclick="openCopyCardModal('${m.id}')" title="Copy Informasi" aria-label="Copy Informasi" class="act-chip">${ICONS.copy}<span>Copy Informasi</span></button>
+            ${adminChips}
           </div>
         </div>
 
@@ -1140,16 +1093,9 @@ function renderMeetings() {
           <div class="text-xs text-slate-600 whitespace-pre-line line-clamp-3 leading-relaxed" style="overflow-wrap:anywhere;">${escapeHtml(m.notulen_teks || "Belum ada catatan notulen.")}</div>
         </div>
 
-        <div class="min-w-0 flex flex-col gap-3">
-          <div>
-            <div class="text-xs font-semibold text-slate-400 mb-1.5">Paparan &amp; Tautan</div>
-            ${renderPaparanRow(m)}
-          </div>
-          <div>
-            <div class="text-xs font-semibold text-slate-400 mb-1.5">Arsip PDF</div>
-            ${renderPdfRow(m)}
-          </div>
-          ${adminActions}
+        <div class="min-w-0">
+          <div class="text-xs font-semibold text-slate-400 mb-1.5">Paparan &amp; Tautan</div>
+          ${renderPaparanRow(m)}
         </div>
       </article>
     `;
@@ -1160,7 +1106,7 @@ function renderMeetings() {
 function buildShareText(m) {
   const tautan = [];
   getMaterialPdfPairs(m).forEach((item) => {
-    if (item.link) tautan.push([`Canva (${item.label})`, item.link]);
+    if (item.link) tautan.push([`Lihat (${item.label})`, item.link]);
     if (item.pdfFileId) {
       const urls = getPdfUrlsById(item.pdfFileId, item.pdfName);
       tautan.push([`Download PDF (${item.label})`, urls.downloadUrl]);
