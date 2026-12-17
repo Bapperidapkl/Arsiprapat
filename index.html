@@ -203,95 +203,121 @@
     }
   }
 
-  /* Pasangan Materi <-> PDF per item */
+  /* Icon Box Gaya Referensi */
+  .icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: all 0.15s ease;
+  }
+
+  .icon-box:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.18);
+  }
+
+  .box-doc {
+    background: #e9f4f7;
+    border-color: #c8e3ea;
+    color: #166a82;
+  }
+
+  .box-vid {
+    background: #eafaf2;
+    border-color: #c6eed9;
+    color: #0f766e;
+  }
+
+  .box-link {
+    background: #fff7e6;
+    border-color: #fbe1ad;
+    color: #b45309;
+  }
+
+  /* Pasangan Materi + Icon Lihat & Icon Unduh (dengan teks 'unduh' di bawah ikon) */
   .pair-list {
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 8px;
   }
 
-  .pair-item {
+  .pair-card {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    padding: 8px 10px;
-    border-radius: 12px;
+    gap: 10px;
+    padding: 8px 11px;
+    border-radius: 14px;
     background: #f8fbfd;
     border: 1px solid #e6edf3;
     min-width: 0;
   }
 
-  .pair-materi {
+  .pair-left {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
     min-width: 0;
     flex: 1;
   }
 
-  .materi-badge {
-    width: 30px;
-    height: 30px;
-    border-radius: 9px;
-    display: inline-flex;
+  .pdf-icon-group {
+    display: flex;
     align-items: center;
-    justify-content: center;
+    gap: 8px;
     flex-shrink: 0;
+  }
+
+  .pdf-action-col {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
     text-decoration: none;
     transition: transform 0.15s ease;
   }
 
-  .materi-badge:hover { transform: translateY(-1px); }
-
-  .badge-canva {
-    background: #e6f4f6;
-    color: #166a82;
-    border: 1px solid #c5e6ec;
+  .pdf-action-col:hover {
+    transform: translateY(-1px);
   }
 
-  .badge-extra {
-    background: #fff8e6;
-    color: #b45309;
-    border: 1px solid #fde68a;
-  }
-
-  .badge-video {
-    background: #ecfdf5;
-    color: #0f766e;
-    border: 1px solid #bbf7d0;
-  }
-
-  .pair-pdf-actions {
-    display: flex;
+  .pdf-icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: inline-flex;
     align-items: center;
-    gap: 5px;
-    flex-shrink: 0;
-  }
-
-  .mini-pdf-btn {
-    padding: 4px 8px;
-    border-radius: 7px;
-    font-size: 11px;
-    font-weight: 600;
-    text-decoration: none;
+    justify-content: center;
     border: 1px solid transparent;
-    transition: background 0.15s ease;
   }
 
-  .mini-view {
+  .pdf-view-btn {
+    background: #e9f4f7;
+    border-color: #c8e3ea;
     color: #0369a1;
-    background: #f0f9ff;
-    border-color: #bae6fd;
   }
-  .mini-view:hover { background: #e0f2fe; }
 
-  .mini-dl {
+  .pdf-dl-btn {
+    background: #eafaf2;
+    border-color: #c6eed9;
     color: #047857;
-    background: #ecfdf5;
-    border-color: #a7f3d0;
   }
-  .mini-dl:hover { background: #d1fae5; }
+
+  .pdf-sublabel {
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+  }
+
+  .pdf-sublabel-view { color: #0369a1; }
+  .pdf-sublabel-dl { color: #047857; }
 
   .notulen-wrap {
     background: #f6fafc;
@@ -465,7 +491,7 @@
   </nav>
 
   <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15 text-[11px] text-cyan-50/90 leading-relaxed">
-    Setiap materi/Canva dipasangkan langsung dengan arsip PDF-nya agar tidak tertukar.
+    Setiap materi/Canva dipasangkan dengan ikon lihat &amp; ikon unduh PDF-nya.
   </div>
 </aside>
 
@@ -604,7 +630,7 @@
       </div>
       <button onclick="closeCopyCardModal()" class="text-slate-400 hover:text-slate-800 text-2xl leading-none">&times;</button>
     </div>
-    <div id="copyCardPreview" class="bg-[#f6fafc] border border-[#e3eef3] rounded-xl p-4 text-xs text-slate-700 whitespace-pre-line overflow-wrap-anywhere leading-relaxed max-h-72 overflow-y-auto"></div>
+    <div id="copyCardPreview" class="bg-[#f6fafc] border border-[#e3eef3] rounded-xl p-4 text-xs text-slate-700 whitespace-pre-line leading-relaxed max-h-72 overflow-y-auto" style="overflow-wrap:anywhere;"></div>
     <div class="flex flex-col sm:flex-row gap-2 justify-end pt-1">
       <button type="button" onclick="closeCopyCardModal()" class="btn">Tutup</button>
       <button type="button" id="btnCopyCardText" onclick="salinDariCard(this)" class="d-salin text-sm">
@@ -646,7 +672,6 @@
         <label class="lbl">Kategori<input id="kategori" class="in mt-1"></label>
       </div>
 
-      <!-- Pasangan 1: Paparan Utama (Canva) + PDF 1 -->
       <div class="p-3.5 rounded-xl bg-[#f6fafc] border border-[#e3eef3] space-y-3">
         <div class="text-xs font-bold text-[#166a82]">Materi 1 (Paparan Utama / Canva) &amp; Pasangan PDF-nya</div>
         <div class="grid md:grid-cols-2 gap-3">
@@ -656,7 +681,6 @@
         <p id="currentPdfStatus" class="text-xs text-slate-500"></p>
       </div>
 
-      <!-- Pasangan ke-2, ke-3, dst: Materi Lainnya + PDF Pasangannya -->
       <div class="p-3.5 rounded-xl bg-[#f6fafc] border border-[#e3eef3] space-y-2.5">
         <div class="flex justify-between items-center">
           <div>
@@ -701,11 +725,12 @@ const $ = (id) => document.getElementById(id);
 const isUrl = (v) => /^https?:\/\//i.test(String(v || "").trim());
 
 const ICONS = {
-  canva: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>`,
-  extra: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>`,
-  video: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>`,
-  doc: `<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>`,
-  detail: `<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>`,
+  doc: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>`,
+  vid: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>`,
+  link: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>`,
+  eye: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>`,
+  download: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/></svg>`,
+  ext: `<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>`,
   copy: `<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>`,
 };
 
@@ -850,46 +875,40 @@ function getPdfUrlsById(fileId, fileName = "dokumen.pdf") {
   return { viewUrl: `${base}/?${query}&mode=view`, downloadUrl: `${base}/?${query}&mode=download` };
 }
 
-/**
- * Mengembalikan daftar pasangan { label, link, type, pdfFileId, pdfName }
- * Materi 1 (paparan_bapperida) berpasangan dengan pdf_file_id utama.
- * Materi ke-2, ke-3, dst (paparan_lainnya) berpasangan dengan pdf_file_id masing-masing jika ada.
- */
 function getMaterialPdfPairs(m) {
   const pairs = [];
   if (m.paparan_bapperida) {
     pairs.push({
       label: "Materi 1 (Paparan Utama)",
       link: String(m.paparan_bapperida).trim(),
-      badgeClass: "badge-canva",
-      icon: ICONS.canva,
+      boxClass: "box-doc",
+      icon: ICONS.doc,
       pdfFileId: m.pdf_file_id || "",
       pdfName: m.pdf_name || "materi-1.pdf",
     });
   }
 
   const extras = Array.isArray(m.paparan_lainnya) ? m.paparan_lainnya : [];
-  extras.forEach((p, idx) => {
+  extras.forEach((p) => {
     const link = String(p.link || p.url || "").trim();
     const label = String(p.judul || p.sumber || `Materi ${pairs.length + 1}`).trim();
     if (!link && !label && !p.pdf_file_id) return;
     pairs.push({
       label,
       link,
-      badgeClass: "badge-extra",
-      icon: ICONS.extra,
+      boxClass: "box-link",
+      icon: ICONS.link,
       pdfFileId: p.pdf_file_id || "",
       pdfName: p.pdf_name || `${label.toLowerCase().replace(/[^a-z0-9]+/g, "-") || "materi"}.pdf`,
     });
   });
 
-  // Jika tidak ada paparan_bapperida namun ada pdf_file_id utama
   if (!pairs.length && m.pdf_file_id) {
     pairs.push({
       label: "Arsip PDF Utama",
       link: "",
-      badgeClass: "badge-canva",
-      icon: ICONS.canva,
+      boxClass: "box-doc",
+      icon: ICONS.doc,
       pdfFileId: m.pdf_file_id,
       pdfName: m.pdf_name || "dokumen.pdf",
     });
@@ -905,19 +924,33 @@ function countAllPdfs(m) {
   return count;
 }
 
+function renderPdfIconPair(pdfUrls, pdfName) {
+  if (!pdfUrls) return `<span class="text-[11px] text-slate-400 shrink-0">Tanpa PDF</span>`;
+  return `
+    <div class="pdf-icon-group">
+      <a href="${pdfUrls.viewUrl}" target="_blank" rel="noopener noreferrer" title="Lihat ${escapeHtml(pdfName)}" aria-label="Lihat PDF" class="pdf-action-col">
+        <span class="pdf-icon-btn pdf-view-btn">${ICONS.eye}</span>
+        <span class="pdf-sublabel pdf-sublabel-view">lihat</span>
+      </a>
+      <a href="${pdfUrls.downloadUrl}" title="Unduh ${escapeHtml(pdfName)}" aria-label="Unduh PDF" class="pdf-action-col">
+        <span class="pdf-icon-btn pdf-dl-btn">${ICONS.download}</span>
+        <span class="pdf-sublabel pdf-sublabel-dl">unduh</span>
+      </a>
+    </div>
+  `;
+}
+
 function renderPairsColumn(m) {
   const pairs = getMaterialPdfPairs(m);
   const videoHtml = m.video_link
-    ? `<div class="pair-item">
-        <div class="pair-materi">
+    ? `<div class="pair-card">
+        <div class="pair-left">
           ${isUrl(m.video_link)
-            ? `<a href="${escapeHtml(m.video_link.trim())}" target="_blank" rel="noopener noreferrer" class="materi-badge badge-video" title="Buka Video Rapat">${ICONS.video}</a>`
-            : `<span class="materi-badge badge-video opacity-60">${ICONS.video}</span>`}
+            ? `<a href="${escapeHtml(m.video_link.trim())}" target="_blank" rel="noopener noreferrer" title="Video Rapat" aria-label="Video Rapat" class="icon-box box-vid">${ICONS.vid}</a>`
+            : `<span class="icon-box box-vid opacity-60">${ICONS.vid}</span>`}
           <span class="text-xs font-semibold text-slate-700 truncate">Video Rapat</span>
         </div>
-        ${isUrl(m.video_link)
-          ? `<a href="${escapeHtml(m.video_link.trim())}" target="_blank" rel="noopener noreferrer" class="mini-pdf-btn mini-view">Putar</a>`
-          : `<span class="text-[11px] text-slate-400">—</span>`}
+        <span class="text-[11px] text-slate-400 shrink-0">Video</span>
       </div>`
     : "";
 
@@ -926,25 +959,19 @@ function renderPairsColumn(m) {
   }
 
   const rowsHtml = pairs.map((item) => {
-    const linkBtn = isUrl(item.link)
-      ? `<a href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer" class="materi-badge ${item.badgeClass}" title="Buka ${escapeHtml(item.label)}">${item.icon}</a>`
-      : `<span class="materi-badge ${item.badgeClass} opacity-60" title="${escapeHtml(item.label)}">${item.icon}</span>`;
+    const materiIcon = isUrl(item.link)
+      ? `<a href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer" title="Buka ${escapeHtml(item.label)}" aria-label="${escapeHtml(item.label)}" class="icon-box ${item.boxClass}">${item.icon}</a>`
+      : `<span class="icon-box ${item.boxClass} opacity-60" title="${escapeHtml(item.label)}">${item.icon}</span>`;
 
     const pdfUrls = getPdfUrlsById(item.pdfFileId, item.pdfName);
-    const pdfControl = pdfUrls
-      ? `<div class="pair-pdf-actions">
-          <a href="${pdfUrls.viewUrl}" target="_blank" rel="noopener noreferrer" class="mini-pdf-btn mini-view" title="${escapeHtml(item.pdfName)}">Lihat PDF</a>
-          <a href="${pdfUrls.downloadUrl}" class="mini-pdf-btn mini-dl" title="Unduh ${escapeHtml(item.pdfName)}">Unduh</a>
-        </div>`
-      : `<span class="text-[11px] text-slate-400 shrink-0">Tanpa PDF</span>`;
 
     return `
-      <div class="pair-item">
-        <div class="pair-materi">
-          ${linkBtn}
+      <div class="pair-card">
+        <div class="pair-left">
+          ${materiIcon}
           <span class="text-xs font-semibold text-slate-800 truncate" title="${escapeHtml(item.label)}">${escapeHtml(item.label)}</span>
         </div>
-        ${pdfControl}
+        ${renderPdfIconPair(pdfUrls, item.pdfName)}
       </div>
     `;
   }).join("");
@@ -1025,7 +1052,7 @@ function renderMeetings() {
 
   $("meetingsList").innerHTML = filtered.map((m) => {
     const tombolNotulenLink = m.notulen_link && isUrl(m.notulen_link)
-      ? `<a href="${escapeHtml(m.notulen_link.trim())}" target="_blank" rel="noopener noreferrer" class="btn-notulen">${ICONS.doc}<span>Lihat Notulen</span></a>`
+      ? `<a href="${escapeHtml(m.notulen_link.trim())}" target="_blank" rel="noopener noreferrer" class="btn-notulen">${ICONS.ext}<span>Lihat Notulen</span></a>`
       : (m.notulen_link ? `<div class="text-xs text-slate-600 mb-1 break-all">${escapeHtml(m.notulen_link)}</div>` : "");
 
     const adminActions = isAdmin
@@ -1037,7 +1064,6 @@ function renderMeetings() {
 
     return `
       <article class="meeting-card">
-        <!-- Meeting & Ruang -->
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-1.5 mb-2">
             <span class="px-2.5 py-0.5 rounded-full bg-[#e6f4f6] text-[#166a82] text-[11px] font-bold">${escapeHtml(m.tanggal_acara || "-")}</span>
@@ -1046,12 +1072,11 @@ function renderMeetings() {
           <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug break-words">${escapeHtml(m.nama_meeting)}</h3>
           <div class="text-xs text-slate-500 mt-1 truncate">Ruang: <span class="font-medium text-slate-700">${escapeHtml(m.ruang_rapat || "-")}</span></div>
           <div class="flex flex-wrap items-center gap-1.5 mt-3">
-            <button type="button" onclick="openDetailModal('${m.id}')" class="pill-btn">${ICONS.detail}<span>Lihat selengkapnya</span></button>
+            <button type="button" onclick="openDetailModal('${m.id}')" class="pill-btn">${ICONS.eye}<span>Lihat selengkapnya</span></button>
             <button type="button" onclick="openCopyCardModal('${m.id}')" class="pill-btn">${ICONS.copy}<span>Copy Info</span></button>
           </div>
         </div>
 
-        <!-- Notulen -->
         <div class="notulen-wrap space-y-2">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <span class="notulen-static">Dokumen Notulen</span>
@@ -1060,7 +1085,6 @@ function renderMeetings() {
           <div class="text-xs text-slate-600 whitespace-pre-line line-clamp-3 leading-relaxed" style="overflow-wrap:anywhere;">${escapeHtml(m.notulen_teks || "Belum ada catatan notulen.")}</div>
         </div>
 
-        <!-- Pasangan Materi <-> Arsip PDF -->
         <div class="min-w-0 flex flex-col gap-2">
           <div class="text-[11px] font-semibold text-slate-400">Materi &amp; Pasangan Arsip PDF</div>
           ${renderPairsColumn(m)}
@@ -1150,7 +1174,7 @@ async function copyToClipboard(text, tombol, defaultLabel) {
 async function salinDetail(tombol) { await copyToClipboard(teksWA, tombol, "Salin untuk WhatsApp"); }
 async function salinDariCard(tombol) { await copyToClipboard(teksWA, tombol, "Salin Informasi Rapat"); }
 
-/* ---------- Form (Materi + PDF Pasangan) ---------- */
+/* ---------- Form ---------- */
 function addPaparanRow(data = {}) {
   const row = document.createElement("div");
   row.className = "paparan-row p-2.5 rounded-xl bg-white border border-[#e6edf3] space-y-2";
@@ -1233,7 +1257,6 @@ async function saveMeeting(e) {
     const payload = {};
     FIELDS.forEach((f) => (payload[f] = $(f).value.trim() || null));
 
-    // Upload PDF Materi 1 jika dipilih
     const mainFile = $("pdfFile").files[0];
     if (mainFile) {
       btn.textContent = "Mengirim PDF Materi 1...";
@@ -1241,7 +1264,6 @@ async function saveMeeting(e) {
       Object.assign(payload, await uploadPdfToWorker(mainFile, caption));
     }
 
-    // Proses materi tambahan & PDF pasangannya masing-masing
     const rows = [...document.querySelectorAll(".paparan-row")];
     const extras = [];
     for (let i = 0; i < rows.length; i += 1) {
