@@ -679,7 +679,7 @@
 
           <div>
             <label for="filterKategori" class="filter-lbl">Kategori</label>
-            <select id="filterKategori" class="filter-select" onchange="onFilterChange()">
+            <select id="filterKategori" class="filter-select" onchange="onCategoryFilterChange()">
               <option value="">Semua kategori</option>
             </select>
           </div>
@@ -708,18 +708,8 @@
       </div>
     </div>
 
-    <!-- Baris Kanan: Rapat Terbaru + Kalender Rapat -->
+    <!-- Baris Kanan: Kalender Rapat (Atas) + Rapat Terbaru (Bawah) -->
     <aside class="space-y-4">
-      <div class="ui-card p-4 space-y-3">
-        <div class="flex items-center justify-between">
-          <h3 class="text-sm font-bold text-slate-900">Rapat Terbaru</h3>
-          <span class="text-[11px] font-semibold text-[#166a82]">Terbaru</span>
-        </div>
-        <div id="recentPanel" class="space-y-2.5">
-          <div class="text-xs text-slate-400">Memuat...</div>
-        </div>
-      </div>
-
       <div class="ui-card p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <h3 class="text-sm font-bold text-slate-900">Kalender Rapat</h3>
@@ -738,6 +728,16 @@
 
         <div id="calendarContainer" class="space-y-2">
           <div class="text-xs text-slate-400">Memuat kalender...</div>
+        </div>
+      </div>
+
+      <div class="ui-card p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-900">Rapat Terbaru</h3>
+          <span class="text-[11px] font-semibold text-[#166a82]">Terbaru</span>
+        </div>
+        <div id="recentPanel" class="space-y-2.5">
+          <div class="text-xs text-slate-400">Memuat...</div>
         </div>
       </div>
     </aside>
@@ -1176,6 +1176,13 @@ function populateFilterOptions() {
   syncSelectOptions($("filterRuangan"), rooms, "Semua ruangan", false);
 }
 
+function onCategoryFilterChange() {
+  if ($("filterKategori").value === "") {
+    selectedDateFilter = "";
+  }
+  renderMeetings({ syncCalendarToFirstMatch: true });
+}
+
 function onFilterChange() {
   renderMeetings({ syncCalendarToFirstMatch: true });
 }
@@ -1277,6 +1284,8 @@ function renderCalendarPanel(sourceMeetings = currentFilteredMeetings) {
 }
 
 function renderRightPanels(filteredMeetings = currentFilteredMeetings) {
+  renderCalendarPanel(filteredMeetings);
+
   const recent = meetingsCache.slice(0, 4);
   $("recentPanel").innerHTML = recent.length
     ? recent.map((m) => {
@@ -1292,8 +1301,6 @@ function renderRightPanels(filteredMeetings = currentFilteredMeetings) {
       `;
     }).join("")
     : `<div class="text-xs text-slate-400">Belum ada data.</div>`;
-
-  renderCalendarPanel(filteredMeetings);
 }
 
 function renderMeetings({ syncCalendarToFirstMatch = false } = {}) {
@@ -1306,7 +1313,6 @@ function renderMeetings({ syncCalendarToFirstMatch = false } = {}) {
   const ruang = $("filterRuangan").value;
   const isAdmin = Boolean(currentSession);
 
-  // Rapat yang cocok dengan filter utama (selain tanggal spesifik) agar kalender menampilkan semua tanggal yang cocok filter
   const matchedByCriteria = meetingsCache.filter((m) => {
     const tgl = String(m.tanggal_acara || "").trim();
     const mYear = tgl.slice(0, 4);
