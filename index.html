@@ -198,49 +198,17 @@
     </div>
   </div>
 
-
-
-
-  
   <script>
-
-    const SESSION_MAX_MS = 12 * 60 * 60 * 1000; // 12 jam
-const LOGIN_TIME_KEY = "admin_login_time";
-
-// Panggil ini tepat setelah signInWithPassword berhasil
-function markAdminLoginTime() {
-  localStorage.setItem(LOGIN_TIME_KEY, Date.now().toString());
-}
-
-// Panggil ini saat halaman dimuat dan sebelum simpan/edit/hapus/upload
-async function enforceSessionTimeout(supabaseClient) {
-  const { data: { session } } = await supabaseClient.auth.getSession();
-  if (!session) return false;
-
-  const loginTime = Number(localStorage.getItem(LOGIN_TIME_KEY));
-  // Jika belum ada catatan waktu login atau sudah lewat 12 jam
-  if (!loginTime || Date.now() - loginTime > SESSION_MAX_MS) {
-    localStorage.removeItem(LOGIN_TIME_KEY);
-    await supabaseClient.auth.signOut();
-    alert("Sesi admin telah berakhir (lebih dari 12 jam). Silakan login kembali.");
-    return false;
-  }
-
-  return true;
-}
-
-// Panggil ini saat tombol Logout diklik
-function clearAdminLoginTime() {
-  localStorage.removeItem(LOGIN_TIME_KEY);
-}
-
     // =========================================================================
-    // KONFIGURASI (GANTI TURNSTILE_SITE_KEY DENGAN SITE KEY ANDA)
+    // KONFIGURASI
     // =========================================================================
     const SUPABASE_URL = "https://awufrvovmmfnxrvmqthl.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_a2TXbvvWGYSvzMxx3EfGMw_ox6dLE8K";
     const TELEGRAM_WORKER_URL = "https://notes-meeting-pdf-worker.uploadfilesementara.workers.dev/";
     const TURNSTILE_SITE_KEY = "0x4AAAAAAGyQJoSOH78TC-fT";
+
+    const SESSION_MAX_MS = 12 * 60 * 60 * 1000; // 12 jam
+    const LOGIN_TIME_KEY = "admin_login_time";
     // =========================================================================
 
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -249,6 +217,37 @@ function clearAdminLoginTime() {
     let meetingsCache = [];
     let turnstileWidgetId = null;
     let turnstileToken = "";
+
+    function markAdminLoginTime() {
+      localStorage.setItem(LOGIN_TIME_KEY, Date.now().toString());
+    }
+
+    function clearAdminLoginTime() {
+      localStorage.removeItem(LOGIN_TIME_KEY);
+    }
+
+    async function enforceSessionTimeout() {
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      if (!session) {
+        currentSession = null;
+        updateAdminUI();
+        return false;
+      }
+
+      const loginTime = Number(localStorage.getItem(LOGIN_TIME_KEY));
+      if (!loginTime || Date.now() - loginTime > SESSION_MAX_MS) {
+        clearAdminLoginTime();
+        await supabaseClient.auth.signOut();
+        currentSession = null;
+        updateAdminUI();
+        renderMeetings();
+        showAlert("Sesi admin telah berakhir (lebih dari 12 jam). Silakan login kembali.", "info");
+        return false;
+      }
+
+      currentSession = session;
+      return true;
+    }
 
     function showAlert(message, type = "info") {
       const el = document.getElementById("statusAlert");
@@ -281,6 +280,39 @@ function clearAdminLoginTime() {
       return `<span class="break-words">${escapeHtml(trimmed)}</span>`;
     }
 
+    function renderPdfCell(row) {
+      const workerBase = TELEGRAM_WORKER_URL.replace(/\/+$/, "");
+
+      if (row.pdf_file_id) {
+        const safeName = encodeURIComponent(row.pdf_name || "dokumen.pdf");
+        const safeId = encodeURIComponent(row.pdf_file_id);
+        const viewUrl = `${workerBase}/?file_id=${safeId}&mode=view&name=${safeName}`;
+        const downloadUrl = `${workerBase}/?file_id=${safeId}&mode=download&name=${safeName}`;
+
+        return `
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap gap-1.5">
+              <a href="${viewUrl}" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center px-2.5 py-1 rounded bg-sky-100 hover:bg-sky-200 text-sky-800 text-xs font-medium transition">
+                Lihat PDF
+              </a>
+              <a href="${downloadUrl}"
+                 class="inline-flex items-center px-2.5 py-1 rounded bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-xs font-medium transition">
+                Unduh
+              </a>
+            </div>
+            <div class="text-[11px] text-slate-500 break-all">${escapeHtml(row.pdf_name || "dokumen.pdf")}</div>
+          </div>
+        `;
+      }
+
+      return `
+        <span class="inline-block px-2 py-1 rounded bg-slate-100 text-slate-700 text-xs">
+          ${escapeHtml(row.status_pdf || "Belum ada PDF")}
+        </span>
+      `;
+    }
+
     function renderTurnstile() {
       turnstileToken = "";
       const container = document.getElementById("turnstileWidget");
@@ -307,12 +339,21 @@ function clearAdminLoginTime() {
 
     // Cek sesi login Admin
     async function initAuth() {
-      const { data } = await supabaseClient.auth.getSession();
-      currentSession = data.session;
+      await enforceSessionTimeout();
       updateAdminUI();
 
-      supabaseClient.auth.onAuthStateChange((_event, session) => {
-        currentSession = session;
+      supabaseClient.auth.onAuthStateChange((event, session) => {
+        if (event === "SIGNED_IN" && session) {
+          if (!localStorage.getItem(LOGIN_TIME_KEY)) {
+            markAdminLoginTime();
+          }
+          currentSession = session;
+        } else if (event === "SIGNED_OUT") {
+          clearAdminLoginTime();
+          currentSession = null;
+        } else {
+          currentSession = session;
+        }
         updateAdminUI();
         renderMeetings();
       });
@@ -356,7 +397,7 @@ function clearAdminLoginTime() {
       const email = document.getElementById("loginEmail").value.trim();
       const password = document.getElementById("loginPassword").value;
 
-      const { error } = await supabaseClient.auth.signInWithPassword({
+      const { data, error } = await supabaseClient.auth.signInWithPassword({
         email,
         password,
         options: {
@@ -377,12 +418,20 @@ function clearAdminLoginTime() {
         return;
       }
 
+      markAdminLoginTime();
+      currentSession = data.session;
+      updateAdminUI();
+      renderMeetings();
       closeLoginModal();
-      showAlert("Berhasil login sebagai Admin.", "success");
+      showAlert("Berhasil login sebagai Admin (sesi berlaku maksimal 12 jam).", "success");
     }
 
     async function logoutAdmin() {
+      clearAdminLoginTime();
       await supabaseClient.auth.signOut();
+      currentSession = null;
+      updateAdminUI();
+      renderMeetings();
       showAlert("Anda telah keluar dari mode Admin.", "info");
     }
 
@@ -420,6 +469,7 @@ function clearAdminLoginTime() {
           item.ruang_rapat,
           item.kategori,
           item.notulen_teks,
+          item.pdf_name,
         ]
           .filter(Boolean)
           .join(" ")
@@ -486,9 +536,7 @@ function clearAdminLoginTime() {
                 <div class="text-slate-600 whitespace-pre-line line-clamp-4">${escapeHtml(m.notulen_teks || "-")}</div>
               </td>
               <td class="py-3 px-4 text-xs">
-                <span class="inline-block px-2 py-1 rounded bg-slate-100 text-slate-700">
-                  ${escapeHtml(m.status_pdf || "Belum ada PDF")}
-                </span>
+                ${renderPdfCell(m)}
               </td>
               ${aksiCell}
             </tr>
@@ -523,8 +571,9 @@ function clearAdminLoginTime() {
       return result;
     }
 
-    function openFormModal(existing = null) {
-      if (!currentSession) {
+    async function openFormModal(existing = null) {
+      const validSession = await enforceSessionTimeout();
+      if (!validSession) {
         showAlert("Silakan login Admin terlebih dahulu.", "error");
         return;
       }
@@ -544,7 +593,10 @@ function clearAdminLoginTime() {
         document.getElementById("video_link").value = existing.video_link || "";
         document.getElementById("notulen_link").value = existing.notulen_link || "";
         document.getElementById("notulen_teks").value = existing.notulen_teks || "";
-        document.getElementById("currentPdfStatus").textContent = `Status PDF saat ini: ${existing.status_pdf || "Belum ada PDF"}`;
+        document.getElementById("currentPdfStatus").textContent =
+          existing.pdf_name
+            ? `File PDF saat ini: ${existing.pdf_name}`
+            : `Status PDF saat ini: ${existing.status_pdf || "Belum ada PDF"}`;
 
         const list = Array.isArray(existing.paparan_lainnya) ? existing.paparan_lainnya : [];
         if (list.length > 0) {
@@ -572,7 +624,12 @@ function clearAdminLoginTime() {
     }
 
     async function deleteMeeting(id) {
-      if (!currentSession) return;
+      const validSession = await enforceSessionTimeout();
+      if (!validSession) {
+        showAlert("Sesi admin tidak aktif atau sudah berakhir.", "error");
+        return;
+      }
+
       const yakin = confirm("Yakin ingin menghapus data meeting ini?");
       if (!yakin) return;
 
@@ -605,17 +662,22 @@ function clearAdminLoginTime() {
       });
 
       const result = await response.json().catch(() => ({}));
-      if (!response.ok || !result.success) {
+      if (!response.ok || !result.success || !result.file_id) {
         throw new Error(result.error || result.detail || "Gagal mengunggah PDF ke Worker.");
       }
 
-      return `Terkirim ke Telegram (${result.file_name || file.name})`;
+      return {
+        file_name: result.file_name || file.name,
+        file_id: result.file_id,
+        status_pdf: `Terkirim ke Telegram (${result.file_name || file.name})`,
+      };
     }
 
     async function saveMeeting(e) {
       e.preventDefault();
-      if (!currentSession) {
-        showAlert("Silakan login Admin terlebih dahulu.", "error");
+      const validSession = await enforceSessionTimeout();
+      if (!validSession) {
+        showAlert("Sesi admin telah berakhir. Silakan login kembali.", "error");
         return;
       }
 
@@ -637,6 +699,8 @@ function clearAdminLoginTime() {
 
         const existingData = id ? meetingsCache.find((m) => String(m.id) === String(id)) : null;
         let status_pdf = existingData?.status_pdf || null;
+        let pdf_file_id = existingData?.pdf_file_id || null;
+        let pdf_name = existingData?.pdf_name || null;
 
         const pdfInput = document.getElementById("pdfFile");
         const pdfFile = pdfInput.files && pdfInput.files[0];
@@ -644,7 +708,10 @@ function clearAdminLoginTime() {
         if (pdfFile) {
           btn.textContent = "Mengirim PDF ke Telegram...";
           const caption = `${nama_meeting} (${tanggal_acara}) - ${ruang_rapat}`;
-          status_pdf = await uploadPdfToWorker(pdfFile, caption);
+          const uploaded = await uploadPdfToWorker(pdfFile, caption);
+          status_pdf = uploaded.status_pdf;
+          pdf_file_id = uploaded.file_id;
+          pdf_name = uploaded.file_name;
         }
 
         btn.textContent = "Menyimpan ke Database...";
@@ -659,6 +726,8 @@ function clearAdminLoginTime() {
           notulen_link,
           video_link,
           status_pdf,
+          pdf_file_id,
+          pdf_name,
         };
 
         let dbError = null;
