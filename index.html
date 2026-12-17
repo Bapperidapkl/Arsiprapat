@@ -198,7 +198,42 @@
     </div>
   </div>
 
+
+
+
+  
   <script>
+
+    const SESSION_MAX_MS = 12 * 60 * 60 * 1000; // 12 jam
+const LOGIN_TIME_KEY = "admin_login_time";
+
+// Panggil ini tepat setelah signInWithPassword berhasil
+function markAdminLoginTime() {
+  localStorage.setItem(LOGIN_TIME_KEY, Date.now().toString());
+}
+
+// Panggil ini saat halaman dimuat dan sebelum simpan/edit/hapus/upload
+async function enforceSessionTimeout(supabaseClient) {
+  const { data: { session } } = await supabaseClient.auth.getSession();
+  if (!session) return false;
+
+  const loginTime = Number(localStorage.getItem(LOGIN_TIME_KEY));
+  // Jika belum ada catatan waktu login atau sudah lewat 12 jam
+  if (!loginTime || Date.now() - loginTime > SESSION_MAX_MS) {
+    localStorage.removeItem(LOGIN_TIME_KEY);
+    await supabaseClient.auth.signOut();
+    alert("Sesi admin telah berakhir (lebih dari 12 jam). Silakan login kembali.");
+    return false;
+  }
+
+  return true;
+}
+
+// Panggil ini saat tombol Logout diklik
+function clearAdminLoginTime() {
+  localStorage.removeItem(LOGIN_TIME_KEY);
+}
+
     // =========================================================================
     // KONFIGURASI (GANTI TURNSTILE_SITE_KEY DENGAN SITE KEY ANDA)
     // =========================================================================
