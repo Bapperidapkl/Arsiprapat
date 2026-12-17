@@ -183,10 +183,10 @@
     background: #ffffff;
     border: 1px solid var(--line);
     border-radius: 18px;
-    padding: 16px 18px;
+    padding: 16px 20px;
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1.35fr);
-    gap: 16px;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 18px;
     align-items: start;
     transition: all 0.16s ease;
   }
@@ -203,17 +203,26 @@
     }
   }
 
-  /* Icon Box Gaya Referensi */
+  /* Baris Berjajar Menyamping */
+  .row-icons {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+
   .icon-box {
-    width: 44px;
-    height: 44px;
-    border-radius: 13px;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     border: 1px solid transparent;
     text-decoration: none;
-    flex-shrink: 0;
+    flex: 0 0 auto;
     transition: all 0.15s ease;
   }
 
@@ -240,38 +249,16 @@
     color: #b45309;
   }
 
-  /* Pasangan Materi + Icon Lihat & Icon Unduh (dengan teks 'unduh' di bawah ikon) */
-  .pair-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .pair-card {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 8px 11px;
-    border-radius: 14px;
+  /* Pasangan Icon Lihat & Icon Unduh (label 'unduh' di bawah ikon) */
+  .pdf-pair-unit {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 6px;
+    flex: 0 0 auto;
+    padding: 4px 6px;
+    border-radius: 12px;
     background: #f8fbfd;
     border: 1px solid #e6edf3;
-    min-width: 0;
-  }
-
-  .pair-left {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    min-width: 0;
-    flex: 1;
-  }
-
-  .pdf-icon-group {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
   }
 
   .pdf-action-col {
@@ -313,11 +300,12 @@
     font-size: 10px;
     font-weight: 700;
     line-height: 1.1;
-    letter-spacing: 0.01em;
+    color: #047857;
   }
 
-  .pdf-sublabel-view { color: #0369a1; }
-  .pdf-sublabel-dl { color: #047857; }
+  .pdf-sublabel-view {
+    color: #0369a1;
+  }
 
   .notulen-wrap {
     background: #f6fafc;
@@ -491,7 +479,7 @@
   </nav>
 
   <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15 text-[11px] text-cyan-50/90 leading-relaxed">
-    Setiap materi/Canva dipasangkan dengan ikon lihat &amp; ikon unduh PDF-nya.
+    Materi/tautan berjajar ke samping; arsip PDF berjajar sesuai jumlah materi.
   </div>
 </aside>
 
@@ -525,7 +513,7 @@
         <div class="relative z-10 max-w-lg">
           <div class="text-xs font-semibold uppercase tracking-wider text-cyan-100">Workspace Arsip</div>
           <h1 class="text-xl sm:text-2xl font-extrabold mt-1">Portal Arsip Meeting</h1>
-          <p class="text-xs sm:text-sm text-cyan-50/90 mt-1">Materi presentasi (Canva/tautan) tampil berdampingan dengan arsip PDF pasangannya.</p>
+          <p class="text-xs sm:text-sm text-cyan-50/90 mt-1">Tautan materi berjajar ringkas dan pasangan arsip PDF tampil sejajar sesuai urutan materi.</p>
         </div>
         <div class="relative z-10 flex items-center gap-2 shrink-0">
           <select id="filterKategori" class="in !bg-white/95 !border-white/40 !text-slate-800 !w-auto min-w-[150px] !py-2 !rounded-xl" onchange="renderMeetings()">
@@ -854,7 +842,7 @@ async function logoutAdmin() {
   showAlert("Anda telah keluar dari mode Admin.");
 }
 
-/* ---------- Data & Pasangan Materi <-> PDF ---------- */
+/* ---------- Data & Render Berjajar ---------- */
 async function loadMeetings() {
   $("totalCount").textContent = "Memuat data...";
   const { data, error } = await supabaseClient.from("meetings").select("*")
@@ -881,8 +869,6 @@ function getMaterialPdfPairs(m) {
     pairs.push({
       label: "Materi 1 (Paparan Utama)",
       link: String(m.paparan_bapperida).trim(),
-      boxClass: "box-doc",
-      icon: ICONS.doc,
       pdfFileId: m.pdf_file_id || "",
       pdfName: m.pdf_name || "materi-1.pdf",
     });
@@ -896,8 +882,6 @@ function getMaterialPdfPairs(m) {
     pairs.push({
       label,
       link,
-      boxClass: "box-link",
-      icon: ICONS.link,
       pdfFileId: p.pdf_file_id || "",
       pdfName: p.pdf_name || `${label.toLowerCase().replace(/[^a-z0-9]+/g, "-") || "materi"}.pdf`,
     });
@@ -907,8 +891,6 @@ function getMaterialPdfPairs(m) {
     pairs.push({
       label: "Arsip PDF Utama",
       link: "",
-      boxClass: "box-doc",
-      icon: ICONS.doc,
       pdfFileId: m.pdf_file_id,
       pdfName: m.pdf_name || "dokumen.pdf",
     });
@@ -924,59 +906,53 @@ function countAllPdfs(m) {
   return count;
 }
 
-function renderPdfIconPair(pdfUrls, pdfName) {
-  if (!pdfUrls) return `<span class="text-[11px] text-slate-400 shrink-0">Tanpa PDF</span>`;
-  return `
-    <div class="pdf-icon-group">
-      <a href="${pdfUrls.viewUrl}" target="_blank" rel="noopener noreferrer" title="Lihat ${escapeHtml(pdfName)}" aria-label="Lihat PDF" class="pdf-action-col">
-        <span class="pdf-icon-btn pdf-view-btn">${ICONS.eye}</span>
-        <span class="pdf-sublabel pdf-sublabel-view">lihat</span>
-      </a>
-      <a href="${pdfUrls.downloadUrl}" title="Unduh ${escapeHtml(pdfName)}" aria-label="Unduh PDF" class="pdf-action-col">
-        <span class="pdf-icon-btn pdf-dl-btn">${ICONS.download}</span>
-        <span class="pdf-sublabel pdf-sublabel-dl">unduh</span>
-      </a>
-    </div>
-  `;
+function renderIconBox(val, title, boxClass, svgIcon) {
+  if (!val) return "";
+  const trimmed = String(val).trim();
+  const safeTitle = escapeHtml(title);
+  if (isUrl(trimmed)) {
+    return `<a href="${escapeHtml(trimmed)}" target="_blank" rel="noopener noreferrer" title="${safeTitle}" aria-label="${safeTitle}" class="icon-box ${boxClass}">${svgIcon}</a>`;
+  }
+  return `<span title="${safeTitle}: ${escapeHtml(trimmed)}" aria-label="${safeTitle}" class="icon-box ${boxClass} opacity-60 cursor-default">${svgIcon}</span>`;
 }
 
-function renderPairsColumn(m) {
-  const pairs = getMaterialPdfPairs(m);
-  const videoHtml = m.video_link
-    ? `<div class="pair-card">
-        <div class="pair-left">
-          ${isUrl(m.video_link)
-            ? `<a href="${escapeHtml(m.video_link.trim())}" target="_blank" rel="noopener noreferrer" title="Video Rapat" aria-label="Video Rapat" class="icon-box box-vid">${ICONS.vid}</a>`
-            : `<span class="icon-box box-vid opacity-60">${ICONS.vid}</span>`}
-          <span class="text-xs font-semibold text-slate-700 truncate">Video Rapat</span>
-        </div>
-        <span class="text-[11px] text-slate-400 shrink-0">Video</span>
-      </div>`
-    : "";
+/* 1. Paparan & Tautan: Berjajar Ke Samping */
+function renderPaparanRow(m) {
+  const boxes = [];
+  if (m.paparan_bapperida) boxes.push(renderIconBox(m.paparan_bapperida, "Materi 1 (Paparan Utama)", "box-doc", ICONS.doc));
+  if (m.video_link) boxes.push(renderIconBox(m.video_link, "Video Rapat", "box-vid", ICONS.vid));
+  const extras = Array.isArray(m.paparan_lainnya) ? m.paparan_lainnya : [];
+  extras.forEach((p, idx) => {
+    const label = p.judul || p.sumber || `Materi ${idx + 2}`;
+    boxes.push(renderIconBox(p.link || p.url || label, label, "box-link", ICONS.link));
+  });
+  if (!boxes.length) return `<span class="text-xs text-slate-400">—</span>`;
+  return `<div class="row-icons">${boxes.join("")}</div>`;
+}
 
-  if (!pairs.length && !videoHtml) {
-    return `<span class="text-xs text-slate-400">Belum ada materi atau PDF.</span>`;
-  }
+/* 2. Arsip PDF: Berjajar Ke Samping Sesuai Jumlah Materi, Icon Lihat & Icon Unduh + Tulisan 'unduh' di bawah ikon */
+function renderPdfRow(m) {
+  const pairs = getMaterialPdfPairs(m).filter((item) => item.pdfFileId);
+  if (!pairs.length) return `<span class="text-xs text-slate-400">Tidak ada PDF</span>`;
 
-  const rowsHtml = pairs.map((item) => {
-    const materiIcon = isUrl(item.link)
-      ? `<a href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer" title="Buka ${escapeHtml(item.label)}" aria-label="${escapeHtml(item.label)}" class="icon-box ${item.boxClass}">${item.icon}</a>`
-      : `<span class="icon-box ${item.boxClass} opacity-60" title="${escapeHtml(item.label)}">${item.icon}</span>`;
-
-    const pdfUrls = getPdfUrlsById(item.pdfFileId, item.pdfName);
-
+  const units = pairs.map((item, idx) => {
+    const urls = getPdfUrlsById(item.pdfFileId, item.pdfName);
+    const tip = `${item.label} (${item.pdfName})`;
     return `
-      <div class="pair-card">
-        <div class="pair-left">
-          ${materiIcon}
-          <span class="text-xs font-semibold text-slate-800 truncate" title="${escapeHtml(item.label)}">${escapeHtml(item.label)}</span>
-        </div>
-        ${renderPdfIconPair(pdfUrls, item.pdfName)}
+      <div class="pdf-pair-unit" title="${escapeHtml(tip)}">
+        <a href="${urls.viewUrl}" target="_blank" rel="noopener noreferrer" title="Lihat ${escapeHtml(tip)}" aria-label="Lihat ${escapeHtml(tip)}" class="pdf-action-col">
+          <span class="pdf-icon-btn pdf-view-btn">${ICONS.eye}</span>
+          <span class="pdf-sublabel pdf-sublabel-view">lihat${pairs.length > 1 ? ` ${idx + 1}` : ""}</span>
+        </a>
+        <a href="${urls.downloadUrl}" title="Unduh ${escapeHtml(tip)}" aria-label="Unduh ${escapeHtml(tip)}" class="pdf-action-col">
+          <span class="pdf-icon-btn pdf-dl-btn">${ICONS.download}</span>
+          <span class="pdf-sublabel">unduh</span>
+        </a>
       </div>
     `;
-  }).join("");
+  });
 
-  return `<div class="pair-list">${rowsHtml}${videoHtml}</div>`;
+  return `<div class="row-icons">${units.join("")}</div>`;
 }
 
 function isiKategori() {
@@ -1069,7 +1045,7 @@ function renderMeetings() {
             <span class="px-2.5 py-0.5 rounded-full bg-[#e6f4f6] text-[#166a82] text-[11px] font-bold">${escapeHtml(m.tanggal_acara || "-")}</span>
             <span class="px-2.5 py-0.5 rounded-full bg-[#fff8e6] text-[#b45309] border border-[#fde68a] text-[11px] font-semibold truncate max-w-[160px]" title="${escapeHtml(m.kategori || "Umum")}">${escapeHtml(m.kategori || "Umum")}</span>
           </div>
-          <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug break-words">${escapeHtml(m.nama_meeting)}</h3>
+          <h3 class="text-base font-bold text-slate-900 leading-snug break-words">${escapeHtml(m.nama_meeting)}</h3>
           <div class="text-xs text-slate-500 mt-1 truncate">Ruang: <span class="font-medium text-slate-700">${escapeHtml(m.ruang_rapat || "-")}</span></div>
           <div class="flex flex-wrap items-center gap-1.5 mt-3">
             <button type="button" onclick="openDetailModal('${m.id}')" class="pill-btn">${ICONS.eye}<span>Lihat selengkapnya</span></button>
@@ -1085,9 +1061,15 @@ function renderMeetings() {
           <div class="text-xs text-slate-600 whitespace-pre-line line-clamp-3 leading-relaxed" style="overflow-wrap:anywhere;">${escapeHtml(m.notulen_teks || "Belum ada catatan notulen.")}</div>
         </div>
 
-        <div class="min-w-0 flex flex-col gap-2">
-          <div class="text-[11px] font-semibold text-slate-400">Materi &amp; Pasangan Arsip PDF</div>
-          ${renderPairsColumn(m)}
+        <div class="min-w-0 flex flex-col gap-3">
+          <div>
+            <div class="text-xs font-semibold text-slate-400 mb-1.5">Paparan &amp; Tautan</div>
+            ${renderPaparanRow(m)}
+          </div>
+          <div>
+            <div class="text-xs font-semibold text-slate-400 mb-1.5">Arsip PDF</div>
+            ${renderPdfRow(m)}
+          </div>
           ${adminActions}
         </div>
       </article>
