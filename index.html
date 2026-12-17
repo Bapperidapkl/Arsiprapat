@@ -195,15 +195,16 @@
     outline: none;
   }
 
+  /* Grid 3 kolom konsisten per baris: Info Rapat | Dokumen Notulen | Paparan & Tautan */
   .meeting-card {
     background: #ffffff;
     border: 1px solid var(--line);
     border-radius: 18px;
     padding: 16px 20px;
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.15fr) auto;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.25fr) 144px;
     gap: 18px;
-    align-items: center;
+    align-items: stretch;
     transition: all 0.16s ease;
   }
 
@@ -220,13 +221,34 @@
     }
   }
 
-  /* Maksimal 2 baris ikon agar tidak memanjang ke samping */
+  .col-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+  }
+
+  .col-media {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    width: 144px;
+    min-width: 0;
+  }
+
+  @media (max-width: 1279px) {
+    .col-media {
+      width: 100%;
+    }
+  }
+
+  /* Maksimal 2 baris ikon (3 ikon per baris = lebar 126px) */
   .row-icons {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-content: flex-start;
     gap: 6px;
-    max-width: 150px;
+    width: 126px;
     max-height: 82px;
     overflow: hidden;
   }
@@ -314,7 +336,6 @@
   }
 
   .cal-day.is-selected {
-    ring: 2px solid var(--teal-dark);
     box-shadow: inset 0 0 0 2px var(--teal-dark);
     font-weight: 800;
   }
@@ -370,12 +391,18 @@
     pointer-events: none;
   }
 
+  /* Tinggi kolom notulen seragam antar kartu */
   .notulen-wrap {
     background: #f6fafc;
     border: 1px solid #e3eef3;
     border-radius: 14px;
     padding: 11px 13px;
     min-width: 0;
+    min-height: 98px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
   }
 
   .notulen-static {
@@ -586,7 +613,7 @@
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
       <div class="relative flex-1 min-w-0">
-        <input id="searchInput" class="in !pl-9 !py-2 !rounded-full" oninput="renderMeetings()" placeholder="Cari rapat, ruang, notulen, atau file PDF...">
+        <input id="searchInput" class="in !pl-9 !py-2 !rounded-full" oninput="onFilterChange()" placeholder="Cari rapat, ruang, notulen, atau file PDF...">
         <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
       </div>
     </div>
@@ -626,7 +653,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div>
             <label for="filterBulan" class="filter-lbl">Bulan</label>
-            <select id="filterBulan" class="filter-select" onchange="renderMeetings()">
+            <select id="filterBulan" class="filter-select" onchange="onFilterChange()">
               <option value="">Semua bulan</option>
               <option value="01">Januari</option>
               <option value="02">Februari</option>
@@ -645,21 +672,21 @@
 
           <div>
             <label for="filterTahun" class="filter-lbl">Tahun</label>
-            <select id="filterTahun" class="filter-select" onchange="renderMeetings()">
+            <select id="filterTahun" class="filter-select" onchange="onFilterChange()">
               <option value="">Semua tahun</option>
             </select>
           </div>
 
           <div>
             <label for="filterKategori" class="filter-lbl">Kategori</label>
-            <select id="filterKategori" class="filter-select" onchange="renderMeetings()">
+            <select id="filterKategori" class="filter-select" onchange="onFilterChange()">
               <option value="">Semua kategori</option>
             </select>
           </div>
 
           <div>
             <label for="filterRuangan" class="filter-lbl">Ruangan</label>
-            <select id="filterRuangan" class="filter-select" onchange="renderMeetings()">
+            <select id="filterRuangan" class="filter-select" onchange="onFilterChange()">
               <option value="">Semua ruangan</option>
             </select>
           </div>
@@ -834,6 +861,7 @@ const LOGIN_TIME_KEY = "admin_login_time";
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let currentSession = null;
 let meetingsCache = [];
+let currentFilteredMeetings = [];
 let turnstileWidgetId = null;
 let turnstileToken = "";
 let teksWA = "";
@@ -1052,7 +1080,7 @@ async function loadMeetings() {
     const [y, m] = String(meetingsCache[0].tanggal_acara).split("-").map(Number);
     if (y && m) calendarCursor = new Date(y, m - 1, 1);
   }
-  renderMeetings();
+  renderMeetings({ syncCalendarToFirstMatch: true });
 }
 
 function getPdfUrlsById(fileId, fileName = "dokumen.pdf") {
@@ -1111,7 +1139,7 @@ function renderPaparanRow(m) {
       : `<span title="${escapeHtml(v)}" class="icon-box box-vid opacity-60">${ICONS.vid}</span>`);
   }
 
-  if (!boxes.length) return `<span class="text-xs text-slate-400">—</span>`;
+  if (!boxes.length) return `<div class="row-icons"><span class="text-xs text-slate-400 py-2">—</span></div>`;
   return `<div class="row-icons">${boxes.join("")}</div>`;
 }
 
@@ -1148,6 +1176,10 @@ function populateFilterOptions() {
   syncSelectOptions($("filterRuangan"), rooms, "Semua ruangan", false);
 }
 
+function onFilterChange() {
+  renderMeetings({ syncCalendarToFirstMatch: true });
+}
+
 function resetFilters() {
   $("filterBulan").value = "";
   $("filterTahun").value = "";
@@ -1155,7 +1187,7 @@ function resetFilters() {
   $("filterRuangan").value = "";
   $("searchInput").value = "";
   selectedDateFilter = "";
-  renderMeetings();
+  renderMeetings({ syncCalendarToFirstMatch: true });
 }
 
 function clearDateFilter() {
@@ -1170,10 +1202,10 @@ function selectCalendarDate(dateStr) {
 
 function shiftCalendarMonth(delta) {
   calendarCursor = new Date(calendarCursor.getFullYear(), calendarCursor.getMonth() + delta, 1);
-  renderCalendarPanel();
+  renderCalendarPanel(currentFilteredMeetings);
 }
 
-function renderCalendarPanel() {
+function renderCalendarPanel(sourceMeetings = currentFilteredMeetings) {
   const year = calendarCursor.getFullYear();
   const monthIdx = calendarCursor.getMonth();
   const monthLabel = calendarCursor.toLocaleDateString("id-ID", { month: "long", year: "numeric" });
@@ -1182,7 +1214,7 @@ function renderCalendarPanel() {
   const byDate = new Map();
   const legendMap = new Map();
 
-  meetingsCache.forEach((m) => {
+  (sourceMeetings || []).forEach((m) => {
     const tgl = String(m.tanggal_acara || "").trim();
     if (!tgl) return;
     const kat = (m.kategori || "").trim() || "Umum";
@@ -1238,11 +1270,13 @@ function renderCalendarPanel() {
 
   $("calendarContainer").innerHTML = `
     <div class="cal-grid">${cells.join("")}</div>
-    ${legendItems ? `<div class="pt-2 border-t border-slate-100 flex flex-wrap gap-1.5">${legendItems}</div>` : `<div class="text-[11px] text-slate-400">Belum ada jadwal bertanggal.</div>`}
+    ${legendItems
+      ? `<div class="pt-2 border-t border-slate-100 flex flex-wrap gap-1.5">${legendItems}</div>`
+      : `<div class="text-[11px] text-slate-400">Tidak ada jadwal sesuai filter aktif.</div>`}
   `;
 }
 
-function renderRightPanels() {
+function renderRightPanels(filteredMeetings = currentFilteredMeetings) {
   const recent = meetingsCache.slice(0, 4);
   $("recentPanel").innerHTML = recent.length
     ? recent.map((m) => {
@@ -1259,12 +1293,11 @@ function renderRightPanels() {
     }).join("")
     : `<div class="text-xs text-slate-400">Belum ada data.</div>`;
 
-  renderCalendarPanel();
+  renderCalendarPanel(filteredMeetings);
 }
 
-function renderMeetings() {
+function renderMeetings({ syncCalendarToFirstMatch = false } = {}) {
   populateFilterOptions();
-  renderRightPanels();
 
   const q = $("searchInput").value.trim().toLowerCase();
   const bulan = $("filterBulan").value;
@@ -1272,6 +1305,37 @@ function renderMeetings() {
   const kat = $("filterKategori").value;
   const ruang = $("filterRuangan").value;
   const isAdmin = Boolean(currentSession);
+
+  // Rapat yang cocok dengan filter utama (selain tanggal spesifik) agar kalender menampilkan semua tanggal yang cocok filter
+  const matchedByCriteria = meetingsCache.filter((m) => {
+    const tgl = String(m.tanggal_acara || "").trim();
+    const mYear = tgl.slice(0, 4);
+    const mMonth = tgl.slice(5, 7);
+    const mKat = ((m.kategori || "").trim() || "Umum").toLowerCase();
+    const mRuang = (m.ruang_rapat || "").trim().toLowerCase();
+
+    if (bulan && mMonth !== bulan) return false;
+    if (tahun && mYear !== tahun) return false;
+    if (kat && mKat !== kat) return false;
+    if (ruang && mRuang !== ruang) return false;
+
+    const teks = [m.nama_meeting, m.ruang_rapat, m.kategori, m.notulen_teks, m.pdf_name].join(" ").toLowerCase();
+    return teks.includes(q);
+  });
+
+  if (syncCalendarToFirstMatch) {
+    const firstDated = matchedByCriteria.find((m) => /^\d{4}-\d{2}-\d{2}/.test(String(m.tanggal_acara || "").trim()));
+    if (firstDated) {
+      const [y, mm] = String(firstDated.tanggal_acara).trim().split("-").map(Number);
+      if (y && mm) calendarCursor = new Date(y, mm - 1, 1);
+    }
+  }
+
+  const filtered = selectedDateFilter
+    ? matchedByCriteria.filter((m) => String(m.tanggal_acara || "").trim() === selectedDateFilter)
+    : matchedByCriteria;
+
+  currentFilteredMeetings = matchedByCriteria;
 
   if (selectedDateFilter) {
     $("selectedDatePill").classList.remove("hidden");
@@ -1282,22 +1346,7 @@ function renderMeetings() {
     $("selectedDatePill").classList.remove("inline-flex");
   }
 
-  const filtered = meetingsCache.filter((m) => {
-    const tgl = String(m.tanggal_acara || "").trim();
-    const mYear = tgl.slice(0, 4);
-    const mMonth = tgl.slice(5, 7);
-    const mKat = ((m.kategori || "").trim() || "Umum").toLowerCase();
-    const mRuang = (m.ruang_rapat || "").trim().toLowerCase();
-
-    if (selectedDateFilter && tgl !== selectedDateFilter) return false;
-    if (bulan && mMonth !== bulan) return false;
-    if (tahun && mYear !== tahun) return false;
-    if (kat && mKat !== kat) return false;
-    if (ruang && mRuang !== ruang) return false;
-
-    const teks = [m.nama_meeting, m.ruang_rapat, m.kategori, m.notulen_teks, m.pdf_name].join(" ").toLowerCase();
-    return teks.includes(q);
-  });
+  renderRightPanels(matchedByCriteria);
 
   $("totalCount").textContent = `${filtered.length} dari ${meetingsCache.length} data`;
 
@@ -1310,7 +1359,7 @@ function renderMeetings() {
     const style = getCategoryStyle(m.kategori);
     const tombolNotulenLink = m.notulen_link && isUrl(m.notulen_link)
       ? `<a href="${escapeHtml(m.notulen_link.trim())}" target="_blank" rel="noopener noreferrer" class="btn-notulen">${ICONS.ext}<span>Lihat Notulen</span></a>`
-      : (m.notulen_link ? `<div class="text-xs text-slate-600 mb-1 break-all">${escapeHtml(m.notulen_link)}</div>` : "");
+      : (m.notulen_link ? `<div class="text-xs text-slate-600 truncate max-w-[160px]" title="${escapeHtml(m.notulen_link)}">${escapeHtml(m.notulen_link)}</div>` : "");
 
     const adminChips = isAdmin
       ? `
@@ -1321,13 +1370,15 @@ function renderMeetings() {
 
     return `
       <article class="meeting-card">
-        <div class="min-w-0">
-          <div class="flex flex-wrap items-center gap-1.5 mb-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold" style="background:${style.bg};color:${style.text};">${escapeHtml(m.tanggal_acara || "-")}</span>
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold truncate max-w-[160px]" style="background:${style.bg};color:${style.text};border:1px solid ${style.dot}33;" title="${escapeHtml(m.kategori || "Umum")}">${escapeHtml(m.kategori || "Umum")}</span>
+        <div class="col-info">
+          <div>
+            <div class="flex flex-wrap items-center gap-1.5 mb-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold" style="background:${style.bg};color:${style.text};">${escapeHtml(m.tanggal_acara || "-")}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold truncate max-w-[150px]" style="background:${style.bg};color:${style.text};border:1px solid ${style.dot}33;" title="${escapeHtml(m.kategori || "Umum")}">${escapeHtml(m.kategori || "Umum")}</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 leading-snug line-clamp-2" style="overflow-wrap:anywhere;" title="${escapeHtml(m.nama_meeting)}">${escapeHtml(m.nama_meeting)}</h3>
+            <div class="text-xs text-slate-500 mt-1 truncate">Ruang: <span class="font-medium text-slate-700">${escapeHtml(m.ruang_rapat || "-")}</span></div>
           </div>
-          <h3 class="text-base font-bold text-slate-900 leading-snug break-words">${escapeHtml(m.nama_meeting)}</h3>
-          <div class="text-xs text-slate-500 mt-1 truncate">Ruang: <span class="font-medium text-slate-700">${escapeHtml(m.ruang_rapat || "-")}</span></div>
           <div class="action-bar">
             <button type="button" onclick="openDetailModal('${m.id}')" title="Detail" aria-label="Detail" class="act-chip">${ICONS.eye}<span>Detail</span></button>
             <button type="button" onclick="openCopyCardModal('${m.id}')" title="Copy Informasi" aria-label="Copy Informasi" class="act-chip">${ICONS.copy}<span>Copy Informasi</span></button>
@@ -1343,8 +1394,8 @@ function renderMeetings() {
           <div class="text-xs text-slate-600 whitespace-pre-line line-clamp-3 leading-relaxed" style="overflow-wrap:anywhere;">${escapeHtml(m.notulen_teks || "Belum ada catatan notulen.")}</div>
         </div>
 
-        <div class="min-w-0">
-          <div class="text-xs font-semibold text-slate-400 mb-1.5">Paparan &amp; Tautan</div>
+        <div class="col-media">
+          <div class="text-xs font-semibold text-slate-400 mb-2">Paparan &amp; Tautan</div>
           ${renderPaparanRow(m)}
         </div>
       </article>
