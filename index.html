@@ -3,94 +3,222 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arsip & Manajemen Meeting</title>
+  <title>Arsip &amp; Manajemen Meeting</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen">
+<body class="bg-slate-50 text-slate-800 antialiased">
 
-  <!-- Header -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-20">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <h1 class="text-xl font-bold text-slate-900">Portal Arsip Meeting</h1>
-        <p class="text-xs text-slate-500">Akses publik (baca saja) &amp; panel input admin</p>
+  <!-- Overlay Sidebar Mobile -->
+  <div id="sidebarOverlay" onclick="toggleSidebar(false)" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] z-30 lg:hidden"></div>
+
+  <div class="min-h-screen flex">
+    <!-- Sidebar Navigasi -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-slate-200 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out flex flex-col">
+      <!-- Brand Sidebar -->
+      <div class="h-16 px-5 border-b border-slate-100 flex items-center justify-between">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-sm font-bold text-slate-900 truncate">Arsip Meeting</div>
+            <div class="text-[11px] text-slate-400 truncate">Repositori Dokumen</div>
+          </div>
+        </div>
+        <button onclick="toggleSidebar(false)" class="lg:hidden text-slate-400 hover:text-slate-700 p-1 rounded-md">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
       </div>
-      <div class="flex items-center gap-2">
-        <span id="adminBadge" class="hidden text-xs font-medium bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">
-          Mode Admin Aktif
-        </span>
-        <button id="btnNewMeeting" onclick="openFormModal()" class="hidden bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition">
-          + New Meeting
-        </button>
-        <button id="btnLoginOpen" onclick="openLoginModal()" class="bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium px-4 py-2 rounded-lg transition">
-          Login Admin
-        </button>
-        <button id="btnLogout" onclick="logoutAdmin()" class="hidden bg-rose-100 hover:bg-rose-200 text-rose-700 text-sm font-medium px-3 py-2 rounded-lg transition">
-          Logout
+
+      <!-- Menu Navigasi -->
+      <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+        <div class="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+          Navigasi
+        </div>
+
+        <a href="#arsip-meeting" onclick="toggleSidebar(false)" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium bg-slate-900 text-white">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+          </svg>
+          <span class="truncate">Arsip Meeting</span>
+        </a>
+
+        <a href="#" onclick="toggleSidebar(false)" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
+          <span class="flex items-center gap-3 min-w-0">
+            <svg class="w-4 h-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+            <span class="truncate">Menu 2</span>
+          </span>
+          <span class="text-[10px] font-medium bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded">Segera</span>
+        </a>
+
+        <a href="#" onclick="toggleSidebar(false)" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
+          <span class="flex items-center gap-3 min-w-0">
+            <svg class="w-4 h-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span class="truncate">Menu 3</span>
+          </span>
+          <span class="text-[10px] font-medium bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded">Segera</span>
+        </a>
+      </nav>
+
+      <!-- Catatan Kaki Sidebar -->
+      <div class="p-4 border-t border-slate-100 bg-slate-50/60">
+        <div class="text-[11px] font-medium text-slate-600">Akses Publik &amp; Admin</div>
+        <div class="text-[11px] text-slate-400 mt-0.5">Arsip PDF tersimpan aman melalui Worker &amp; Telegram.</div>
+      </div>
+    </aside>
+
+    <!-- Area Konten Kanan -->
+    <div class="flex-1 lg:pl-64 min-w-0 flex flex-col">
+      <!-- Topbar -->
+      <header class="h-16 bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-20 px-4 sm:px-6 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button onclick="toggleSidebar(true)" class="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate">Portal Arsip Meeting</h1>
+            <p class="hidden sm:block text-xs text-slate-500 truncate">Penelusuran arsip rapat, tautan materi, notulen, dan dokumen PDF</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="adminBadge" class="hidden md:inline-flex items-center gap-1.5 text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            Admin Aktif
+          </span>
+          <button id="btnNewMeeting" onclick="openFormModal()" class="hidden bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg shadow-2xs transition">
+            + Meeting Baru
+          </button>
+          <button id="btnLoginOpen" onclick="openLoginModal()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg transition">
+            Login Admin
+          </button>
+          <button id="btnLogout" onclick="logoutAdmin()" class="hidden bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs sm:text-sm font-medium px-3 py-2 rounded-lg transition">
+            Logout
+          </button>
+        </div>
+      </header>
+
+      <!-- Main -->
+      <main id="arsip-meeting" class="flex-1 p-4 sm:p-6 max-w-[1440px] w-full mx-auto space-y-5">
+        <!-- Ringkasan Singkat -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="bg-white border border-slate-200/90 rounded-xl p-4">
+            <div class="text-xs font-medium text-slate-500">Total Arsip Meeting</div>
+            <div id="statTotal" class="text-2xl font-bold text-slate-900 mt-1">-</div>
+          </div>
+          <div class="bg-white border border-slate-200/90 rounded-xl p-4">
+            <div class="text-xs font-medium text-slate-500">Tersedia Arsip PDF</div>
+            <div id="statPdf" class="text-2xl font-bold text-emerald-700 mt-1">-</div>
+          </div>
+          <div class="bg-white border border-slate-200/90 rounded-xl p-4">
+            <div class="text-xs font-medium text-slate-500">Ditampilkan Saat Ini</div>
+            <div id="statFiltered" class="text-2xl font-bold text-blue-700 mt-1">-</div>
+          </div>
+        </div>
+
+        <!-- Filter & Pencarian -->
+        <div class="bg-white border border-slate-200/90 rounded-xl p-4">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+            <div class="md:col-span-5 relative">
+              <input
+                id="searchInput"
+                type="text"
+                oninput="renderMeetings()"
+                placeholder="Cari judul rapat, ruang, notulen, atau nama PDF..."
+                class="w-full border border-slate-200 bg-slate-50/50 focus:bg-white rounded-lg px-3.5 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition"
+              />
+            </div>
+            <div class="md:col-span-4">
+              <input
+                id="filterKategori"
+                type="text"
+                oninput="renderMeetings()"
+                placeholder="Filter kategori..."
+                class="w-full border border-slate-200 bg-slate-50/50 focus:bg-white rounded-lg px-3.5 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition"
+              />
+            </div>
+            <div class="md:col-span-3 flex items-center justify-between md:justify-end gap-2">
+              <span id="totalCount" class="text-xs text-slate-500 truncate">Memuat data...</span>
+              <button onclick="loadMeetings()" class="shrink-0 text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-lg transition">
+                Refresh
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Status / Alert -->
+        <div id="statusAlert" class="hidden p-3.5 rounded-xl text-sm"></div>
+
+        <!-- Tabel Meeting (Lebar Terkontrol) -->
+        <div class="bg-white border border-slate-200/90 rounded-xl overflow-hidden shadow-2xs">
+          <div class="overflow-x-auto">
+            <table id="meetingsTable" class="w-full text-left border-collapse text-sm table-fixed min-w-[960px]">
+              <thead class="bg-slate-50/90 text-slate-600 border-b border-slate-200 text-xs uppercase tracking-wider">
+                <tr>
+                  <th class="w-28 py-3 px-4 font-semibold">Tanggal</th>
+                  <th class="w-60 py-3 px-4 font-semibold">Meeting &amp; Ruang</th>
+                  <th class="w-32 py-3 px-4 font-semibold">Kategori</th>
+                  <th class="w-52 py-3 px-4 font-semibold">Paparan &amp; Tautan</th>
+                  <th class="w-64 py-3 px-4 font-semibold">Notulen</th>
+                  <th class="w-44 py-3 px-4 font-semibold">Arsip PDF</th>
+                  <th id="thAksi" class="hidden w-28 py-3 px-4 font-semibold text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="meetingsTbody" class="divide-y divide-slate-100">
+                <tr>
+                  <td colspan="6" class="py-10 text-center text-slate-400">Memuat data meeting...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Detail Meeting -->
+  <div id="detailModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-[1px] z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 max-h-[88vh] overflow-y-auto space-y-4">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-3">
+        <div class="min-w-0">
+          <div id="detailMeta" class="text-xs font-medium text-blue-600"></div>
+          <h2 id="detailTitle" class="text-lg font-bold text-slate-900 mt-0.5 break-words"></h2>
+        </div>
+        <button onclick="closeDetailModal()" class="text-slate-400 hover:text-slate-700 text-xl leading-none p-1">&times;</button>
+      </div>
+
+      <div id="detailBody" class="space-y-4 text-sm text-slate-700"></div>
+
+      <div class="pt-2 border-t border-slate-100 flex justify-end">
+        <button onclick="closeDetailModal()" class="px-4 py-2 rounded-lg text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+          Tutup
         </button>
       </div>
     </div>
-  </header>
-
-  <!-- Konten Utama -->
-  <main class="max-w-6xl mx-auto px-4 py-6">
-    <!-- Filter & Pencarian -->
-    <div class="bg-white border border-slate-200 rounded-xl p-4 mb-6 grid grid-cols-1 md:grid-cols-3 gap-3">
-      <input
-        id="searchInput"
-        type="text"
-        oninput="renderMeetings()"
-        placeholder="Cari nama meeting, ruang rapat, atau notulen..."
-        class="border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-      />
-      <input
-        id="filterKategori"
-        type="text"
-        oninput="renderMeetings()"
-        placeholder="Filter kategori (opsional)..."
-        class="border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-      />
-      <div class="flex items-center justify-between md:justify-end gap-2">
-        <span id="totalCount" class="text-xs text-slate-500">Memuat data...</span>
-        <button onclick="loadMeetings()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-lg font-medium">
-          Refresh
-        </button>
-      </div>
-    </div>
-
-    <!-- Status / Alert -->
-    <div id="statusAlert" class="hidden mb-4 p-3 rounded-lg text-sm"></div>
-
-    <!-- Daftar / Tabel Meeting -->
-    <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse text-sm">
-          <thead class="bg-slate-100 text-slate-700 border-b border-slate-200">
-            <tr>
-              <th class="py-3 px-4 font-semibold">Tanggal</th>
-              <th class="py-3 px-4 font-semibold">Nama Meeting &amp; Ruang</th>
-              <th class="py-3 px-4 font-semibold">Kategori</th>
-              <th class="py-3 px-4 font-semibold">Paparan &amp; Tautan</th>
-              <th class="py-3 px-4 font-semibold">Notulen</th>
-              <th class="py-3 px-4 font-semibold">Arsip PDF</th>
-              <th id="thAksi" class="hidden py-3 px-4 font-semibold text-right">Aksi</th>
-            </tr>
-          </thead>
-          <tbody id="meetingsTbody" class="divide-y divide-slate-100">
-            <tr>
-              <td colspan="6" class="py-8 text-center text-slate-400">Memuat data meeting...</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </main>
+  </div>
 
   <!-- Modal Login Admin -->
-  <div id="loginModal" class="hidden fixed inset-0 bg-black/50 z-40 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl">
+  <div id="loginModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-[1px] z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200">
       <div class="flex items-center justify-between mb-4">
         <h2 class="text-lg font-bold text-slate-900">Login Admin</h2>
         <button onclick="closeLoginModal()" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
@@ -98,16 +226,16 @@
       <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
         <div>
           <label class="block text-xs font-medium text-slate-700 mb-1">Email Admin</label>
-          <input id="loginEmail" type="email" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          <input id="loginEmail" type="email" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30" />
         </div>
         <div>
           <label class="block text-xs font-medium text-slate-700 mb-1">Password</label>
-          <input id="loginPassword" type="password" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          <input id="loginPassword" type="password" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30" />
         </div>
         <div class="flex justify-center">
           <div id="turnstileWidget"></div>
         </div>
-        <button type="submit" id="btnLoginSubmit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-medium py-2 rounded-lg text-sm">
+        <button type="submit" id="btnLoginSubmit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-medium py-2.5 rounded-lg text-sm transition">
           Masuk
         </button>
       </form>
@@ -115,9 +243,9 @@
   </div>
 
   <!-- Modal Tambah / Edit Meeting -->
-  <div id="formModal" class="hidden fixed inset-0 bg-black/50 z-40 flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-xl my-8 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between mb-4">
+  <div id="formModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-[1px] z-50 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 my-8 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
         <h2 id="formModalTitle" class="text-lg font-bold text-slate-900">Tambah Meeting Baru</h2>
         <button onclick="closeFormModal()" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
       </div>
@@ -153,13 +281,13 @@
             <input id="paparan_bapperida" type="text" placeholder="https://..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-700 mb-1">Link Video Rapat</label>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Link Video Rapat (OneDrive)</label>
             <input id="video_link" type="url" placeholder="https://..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
           </div>
         </div>
 
         <!-- Paparan Lainnya (JSONB Dinamis) -->
-        <div class="border border-slate-200 rounded-xl p-3 bg-slate-50">
+        <div class="border border-slate-200 rounded-xl p-3.5 bg-slate-50">
           <div class="flex items-center justify-between mb-2">
             <label class="text-xs font-semibold text-slate-700">Paparan Lainnya (Narasumber / Instansi)</label>
             <button type="button" onclick="addPaparanRow()" class="text-xs bg-white border border-slate-300 hover:bg-slate-100 px-2.5 py-1 rounded-md font-medium">
@@ -180,8 +308,8 @@
         </div>
 
         <!-- Upload PDF ke Telegram via Cloudflare Worker -->
-        <div class="border border-slate-200 rounded-xl p-3 bg-blue-50/50">
-          <label class="block text-xs font-semibold text-slate-800 mb-1">Arsip Dokumen PDF ke Private Channel Telegram (Opsional)</label>
+        <div class="border border-blue-100 rounded-xl p-3.5 bg-blue-50/60">
+          <label class="block text-xs font-semibold text-slate-800 mb-1">Arsip Dokumen PDF (Opsional)</label>
           <input id="pdfFile" type="file" accept="application/pdf" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-blue-600 file:text-white hover:file:bg-blue-700" />
           <p id="currentPdfStatus" class="text-xs text-slate-500 mt-1.5"></p>
         </div>
@@ -217,6 +345,18 @@
     let meetingsCache = [];
     let turnstileWidgetId = null;
     let turnstileToken = "";
+
+    function toggleSidebar(open) {
+      const sidebar = document.getElementById("sidebar");
+      const overlay = document.getElementById("sidebarOverlay");
+      if (open) {
+        sidebar.classList.remove("-translate-x-full");
+        overlay.classList.remove("hidden");
+      } else {
+        sidebar.classList.add("-translate-x-full");
+        overlay.classList.add("hidden");
+      }
+    }
 
     function markAdminLoginTime() {
       localStorage.setItem(LOGIN_TIME_KEY, Date.now().toString());
@@ -256,7 +396,7 @@
         success: "bg-emerald-50 text-emerald-800 border border-emerald-200",
         error: "bg-rose-50 text-rose-800 border border-rose-200",
       };
-      el.className = `mb-4 p-3 rounded-lg text-sm ${styles[type] || styles.info}`;
+      el.className = `p-3.5 rounded-xl text-sm ${styles[type] || styles.info}`;
       el.textContent = message;
       el.classList.remove("hidden");
     }
@@ -272,45 +412,127 @@
     }
 
     function formatLinkOrText(val, label = "Buka Link") {
-      if (!val) return "-";
+      if (!val) return `<span class="text-slate-400">-</span>`;
       const trimmed = String(val).trim();
       if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
-        return `<a href="${escapeHtml(trimmed)}" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline break-all">${escapeHtml(label)}</a>`;
+        return `<a href="${escapeHtml(trimmed)}" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-700 hover:underline font-medium inline-block truncate max-w-full">${escapeHtml(label)}</a>`;
       }
-      return `<span class="break-words">${escapeHtml(trimmed)}</span>`;
+      return `<span class="text-slate-600 break-words">${escapeHtml(trimmed)}</span>`;
+    }
+
+    function getPdfUrls(row) {
+      const workerBase = TELEGRAM_WORKER_URL.replace(/\/+$/, "");
+      const safeName = encodeURIComponent(row.pdf_name || "dokumen.pdf");
+      const safeId = encodeURIComponent(row.pdf_file_id);
+      return {
+        viewUrl: `${workerBase}/?file_id=${safeId}&mode=view&name=${safeName}`,
+        downloadUrl: `${workerBase}/?file_id=${safeId}&mode=download&name=${safeName}`,
+      };
     }
 
     function renderPdfCell(row) {
-      const workerBase = TELEGRAM_WORKER_URL.replace(/\/+$/, "");
-
       if (row.pdf_file_id) {
-        const safeName = encodeURIComponent(row.pdf_name || "dokumen.pdf");
-        const safeId = encodeURIComponent(row.pdf_file_id);
-        const viewUrl = `${workerBase}/?file_id=${safeId}&mode=view&name=${safeName}`;
-        const downloadUrl = `${workerBase}/?file_id=${safeId}&mode=download&name=${safeName}`;
-
+        const { viewUrl, downloadUrl } = getPdfUrls(row);
         return `
-          <div class="space-y-1.5">
-            <div class="flex flex-wrap gap-1.5">
+          <div class="space-y-1.5 min-w-0">
+            <div class="flex items-center gap-1.5">
               <a href="${viewUrl}" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center px-2.5 py-1 rounded bg-sky-100 hover:bg-sky-200 text-sky-800 text-xs font-medium transition">
-                Lihat PDF
+                 class="inline-flex items-center px-2.5 py-1 rounded-md bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200/80 text-xs font-medium transition">
+                Lihat
               </a>
               <a href="${downloadUrl}"
-                 class="inline-flex items-center px-2.5 py-1 rounded bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-xs font-medium transition">
+                 class="inline-flex items-center px-2.5 py-1 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200/80 text-xs font-medium transition">
                 Unduh
               </a>
             </div>
-            <div class="text-[11px] text-slate-500 break-all">${escapeHtml(row.pdf_name || "dokumen.pdf")}</div>
+            <div class="text-[11px] text-slate-500 truncate" title="${escapeHtml(row.pdf_name || "dokumen.pdf")}">
+              ${escapeHtml(row.pdf_name || "dokumen.pdf")}
+            </div>
           </div>
         `;
       }
 
       return `
-        <span class="inline-block px-2 py-1 rounded bg-slate-100 text-slate-700 text-xs">
+        <span class="inline-block px-2 py-1 rounded-md bg-slate-100 text-slate-500 text-xs truncate max-w-full" title="${escapeHtml(row.status_pdf || "Belum ada PDF")}">
           ${escapeHtml(row.status_pdf || "Belum ada PDF")}
         </span>
       `;
+    }
+
+    function openDetailModal(id) {
+      const m = meetingsCache.find((item) => String(item.id) === String(id));
+      if (!m) return;
+
+      const paparanList = Array.isArray(m.paparan_lainnya) ? m.paparan_lainnya : [];
+      const paparanItemsHtml = paparanList.length
+        ? `<ul class="list-disc pl-5 space-y-1 text-slate-700">${
+            paparanList
+              .map((p) => {
+                const judul = escapeHtml(p.judul || p.sumber || "Paparan");
+                const link = p.link || p.url || "";
+                return link
+                  ? `<li>${judul} — <a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline break-all">${escapeHtml(link)}</a></li>`
+                  : `<li>${judul}</li>`;
+              })
+              .join("")
+          }</ul>`
+        : `<p class="text-slate-400 text-xs">Tidak ada paparan tambahan.</p>`;
+
+      let pdfSectionHtml = `<span class="text-slate-400 text-xs">${escapeHtml(m.status_pdf || "Belum ada PDF")}</span>`;
+      if (m.pdf_file_id) {
+        const { viewUrl, downloadUrl } = getPdfUrls(m);
+        pdfSectionHtml = `
+          <div class="flex flex-wrap items-center gap-2">
+            <a href="${viewUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-medium">
+              Lihat PDF
+            </a>
+            <a href="${downloadUrl}" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium">
+              Unduh PDF
+            </a>
+            <span class="text-xs text-slate-500 break-all">${escapeHtml(m.pdf_name || "dokumen.pdf")}</span>
+          </div>
+        `;
+      }
+
+      document.getElementById("detailMeta").textContent = `${m.tanggal_acara || "-"} • Ruang: ${m.ruang_rapat || "-"} • ${m.kategori || "Umum"}`;
+      document.getElementById("detailTitle").textContent = m.nama_meeting || "Detail Meeting";
+      document.getElementById("detailBody").innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200/70 text-xs">
+          <div>
+            <div class="text-slate-400 mb-0.5">Paparan Bapperida</div>
+            <div>${formatLinkOrText(m.paparan_bapperida, m.paparan_bapperida)}</div>
+          </div>
+          <div>
+            <div class="text-slate-400 mb-0.5">Link Video Rapat</div>
+            <div>${formatLinkOrText(m.video_link, m.video_link)}</div>
+          </div>
+          <div class="sm:col-span-2">
+            <div class="text-slate-400 mb-0.5">Link Notulen Eksternal</div>
+            <div>${formatLinkOrText(m.notulen_link, m.notulen_link)}</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="text-xs font-semibold text-slate-700 mb-1.5">Paparan Lainnya</div>
+          ${paparanItemsHtml}
+        </div>
+
+        <div>
+          <div class="text-xs font-semibold text-slate-700 mb-1.5">Ringkasan / Teks Notulen</div>
+          <div class="bg-slate-50 border border-slate-200/70 rounded-xl p-3.5 text-xs text-slate-700 whitespace-pre-line leading-relaxed">${escapeHtml(m.notulen_teks || "Tidak ada catatan notulen.")}</div>
+        </div>
+
+        <div>
+          <div class="text-xs font-semibold text-slate-700 mb-1.5">Dokumen PDF</div>
+          ${pdfSectionHtml}
+        </div>
+      `;
+
+      document.getElementById("detailModal").classList.remove("hidden");
+    }
+
+    function closeDetailModal() {
+      document.getElementById("detailModal").classList.add("hidden");
     }
 
     function renderTurnstile() {
@@ -337,7 +559,6 @@
       });
     }
 
-    // Cek sesi login Admin
     async function initAuth() {
       await enforceSessionTimeout();
       updateAdminUI();
@@ -366,6 +587,12 @@
       document.getElementById("btnLogout").classList.toggle("hidden", !isAdmin);
       document.getElementById("btnLoginOpen").classList.toggle("hidden", isAdmin);
       document.getElementById("thAksi").classList.toggle("hidden", !isAdmin);
+
+      const table = document.getElementById("meetingsTable");
+      if (table) {
+        table.classList.toggle("min-w-[1080px]", isAdmin);
+        table.classList.toggle("min-w-[960px]", !isAdmin);
+      }
     }
 
     function openLoginModal() {
@@ -435,7 +662,6 @@
       showAlert("Anda telah keluar dari mode Admin.", "info");
     }
 
-    // Muat data dari tabel meetings
     async function loadMeetings() {
       document.getElementById("totalCount").textContent = "Memuat data...";
       const { data, error } = await supabaseClient
@@ -450,11 +676,22 @@
           <tr><td colspan="7" class="py-8 text-center text-rose-500">Gagal memuat data.</td></tr>
         `;
         document.getElementById("totalCount").textContent = "0 data";
+        document.getElementById("statTotal").textContent = "0";
+        document.getElementById("statPdf").textContent = "0";
+        document.getElementById("statFiltered").textContent = "0";
         return;
       }
 
       meetingsCache = data || [];
       renderMeetings();
+    }
+
+    function updateStats(filteredCount) {
+      const totalAll = meetingsCache.length;
+      const totalPdf = meetingsCache.filter((item) => Boolean(item.pdf_file_id)).length;
+      document.getElementById("statTotal").textContent = totalAll;
+      document.getElementById("statPdf").textContent = totalPdf;
+      document.getElementById("statFiltered").textContent = filteredCount;
     }
 
     function renderMeetings() {
@@ -478,12 +715,13 @@
         return cocokKat && cocokCari;
       });
 
-      document.getElementById("totalCount").textContent = `${filtered.length} meeting ditampilkan`;
+      updateStats(filtered.length);
+      document.getElementById("totalCount").textContent = `${filtered.length} dari ${meetingsCache.length} data`;
 
       const tbody = document.getElementById("meetingsTbody");
       if (filtered.length === 0) {
         tbody.innerHTML = `
-          <tr><td colspan="${isAdmin ? 7 : 6}" class="py-8 text-center text-slate-400">Belum ada data meeting yang cocok.</td></tr>
+          <tr><td colspan="${isAdmin ? 7 : 6}" class="py-10 text-center text-slate-400">Belum ada data meeting yang cocok.</td></tr>
         `;
         return;
       }
@@ -492,50 +730,72 @@
         .map((m) => {
           const paparanList = Array.isArray(m.paparan_lainnya) ? m.paparan_lainnya : [];
           const paparanHtml = paparanList
+            .slice(0, 2)
             .map((p) => {
               const judul = escapeHtml(p.judul || p.sumber || "Paparan");
               const link = p.link || p.url || "";
               return link
-                ? `<li>${judul}: <a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">Link</a></li>`
-                : `<li>${judul}</li>`;
+                ? `<li class="truncate">${judul}: <a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">Link</a></li>`
+                : `<li class="truncate">${judul}</li>`;
             })
             .join("");
 
+          const extraPaparan = paparanList.length > 2
+            ? `<div class="text-[11px] text-slate-400">+${paparanList.length - 2} lainnya</div>`
+            : "";
+
           const aksiCell = isAdmin
             ? `
-              <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
-                <button onclick="editMeeting('${m.id}')" class="bg-amber-100 hover:bg-amber-200 text-amber-800 px-2.5 py-1 rounded text-xs font-medium">
-                  Edit
-                </button>
-                <button onclick="deleteMeeting('${m.id}')" class="bg-rose-100 hover:bg-rose-200 text-rose-700 px-2.5 py-1 rounded text-xs font-medium">
-                  Hapus
-                </button>
+              <td class="py-3.5 px-4 text-right whitespace-nowrap align-top">
+                <div class="inline-flex items-center gap-1">
+                  <button onclick="editMeeting('${m.id}')" class="bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200/80 px-2.5 py-1 rounded-md text-xs font-medium transition">
+                    Edit
+                  </button>
+                  <button onclick="deleteMeeting('${m.id}')" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/80 px-2.5 py-1 rounded-md text-xs font-medium transition">
+                    Hapus
+                  </button>
+                </div>
               </td>
             `
             : "";
 
           return `
-            <tr class="hover:bg-slate-50/80 align-top">
-              <td class="py-3 px-4 whitespace-nowrap font-medium text-slate-700">${escapeHtml(m.tanggal_acara || "-")}</td>
-              <td class="py-3 px-4">
-                <div class="font-semibold text-slate-900">${escapeHtml(m.nama_meeting)}</div>
-                <div class="text-xs text-slate-500 mt-0.5">Ruang: ${escapeHtml(m.ruang_rapat || "-")}</div>
+            <tr class="hover:bg-slate-50/70 transition align-top">
+              <td class="py-3.5 px-4 whitespace-nowrap text-xs font-medium text-slate-700">
+                ${escapeHtml(m.tanggal_acara || "-")}
               </td>
-              <td class="py-3 px-4">
-                <span class="inline-block bg-slate-100 text-slate-700 text-xs px-2.5 py-1 rounded-md">
+              <td class="py-3.5 px-4 min-w-0">
+                <button type="button" onclick="openDetailModal('${m.id}')" class="text-left font-semibold text-slate-900 hover:text-blue-600 transition line-clamp-2 break-words" title="Klik untuk lihat detail">
+                  ${escapeHtml(m.nama_meeting)}
+                </button>
+                <div class="text-xs text-slate-500 mt-0.5 truncate" title="${escapeHtml(m.ruang_rapat || "-")}">
+                  Ruang: ${escapeHtml(m.ruang_rapat || "-")}
+                </div>
+              </td>
+              <td class="py-3.5 px-4 min-w-0">
+                <span class="inline-block bg-slate-100 text-slate-700 text-xs font-medium px-2.5 py-1 rounded-md truncate max-w-full" title="${escapeHtml(m.kategori || "Umum")}">
                   ${escapeHtml(m.kategori || "Umum")}
                 </span>
               </td>
-              <td class="py-3 px-4 text-xs space-y-1">
-                <div><strong>Bapperida:</strong> ${formatLinkOrText(m.paparan_bapperida, "Lihat Paparan")}</div>
-                <div><strong>Video:</strong> ${formatLinkOrText(m.video_link, "Tonton Video")}</div>
-                ${paparanHtml ? `<ul class="list-disc pl-4 text-slate-600">${paparanHtml}</ul>` : ""}
+              <td class="py-3.5 px-4 text-xs min-w-0 space-y-1">
+                <div class="truncate">
+                  <span class="text-slate-400">Bapperida:</span>
+                  ${formatLinkOrText(m.paparan_bapperida, "Materi")}
+                </div>
+                <div class="truncate">
+                  <span class="text-slate-400">Video:</span>
+                  ${formatLinkOrText(m.video_link, "OneDrive")}
+                </div>
+                ${paparanHtml ? `<ul class="list-disc pl-4 text-slate-600 space-y-0.5">${paparanHtml}</ul>${extraPaparan}` : ""}
               </td>
-              <td class="py-3 px-4 text-xs max-w-xs">
-                ${m.notulen_link ? `<div class="mb-1">${formatLinkOrText(m.notulen_link, "Buka Dokumen Notulen")}</div>` : ""}
-                <div class="text-slate-600 whitespace-pre-line line-clamp-4">${escapeHtml(m.notulen_teks || "-")}</div>
+              <td class="py-3.5 px-4 text-xs min-w-0">
+                ${m.notulen_link ? `<div class="mb-1 truncate">${formatLinkOrText(m.notulen_link, "Dokumen Notulen")}</div>` : ""}
+                <div class="text-slate-600 whitespace-pre-line line-clamp-3 break-words">${escapeHtml(m.notulen_teks || "-")}</div>
+                <button type="button" onclick="openDetailModal('${m.id}')" class="mt-1 text-[11px] font-medium text-blue-600 hover:underline">
+                  Lihat selengkapnya
+                </button>
               </td>
-              <td class="py-3 px-4 text-xs">
+              <td class="py-3.5 px-4 text-xs min-w-0">
                 ${renderPdfCell(m)}
               </td>
               ${aksiCell}
@@ -545,7 +805,6 @@
         .join("");
     }
 
-    // Baris dinamis paparan_lainnya
     function addPaparanRow(judul = "", link = "") {
       const container = document.getElementById("paparanLainnyaContainer");
       const row = document.createElement("div");
@@ -754,7 +1013,6 @@
       }
     }
 
-    // Jalankan inisialisasi
     (async function start() {
       await initAuth();
       await loadMeetings();
