@@ -24,10 +24,16 @@
   #sidebar nav a { display:flex; justify-content:space-between; padding:10px 12px; border-radius:8px; font-size:14px; }
   #sidebar nav a:hover, #sidebar nav a[href="#arsip-meeting"] { background:rgba(255,255,255,.1); color:#fff; }
   #sidebar nav a[href="#arsip-meeting"] { box-shadow:inset 3px 0 var(--brass); }
+
+  .burger { width:40px; height:40px; display:grid; place-content:center; gap:5px; border:1px solid var(--line); border-radius:10px; }
+  .burger i { display:block; width:18px; height:2px; background:var(--navy); transition:.25s; }
   @media (min-width:1024px) {
     .lg\:pl-64 { transition:padding-left .2s; }
     body.nav-closed #sidebar { transform:translateX(-100%); }
     body.nav-closed .lg\:pl-64 { padding-left:0; }
+    body:not(.nav-closed) .burger i:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+    body:not(.nav-closed) .burger i:nth-child(2) { opacity:0; }
+    body:not(.nav-closed) .burger i:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
   }
 
   #meetingsTable th { background:var(--navy); color:#fff; font-size:12.5px; padding:12px 10px; }
@@ -36,35 +42,47 @@
   #meetingsTbody tr:hover { background:#f7f3ea; }
   #meetingsTbody td:nth-child(2) > button { display:-webkit-box; width:100%; font-size:14px; }
   #meetingsTbody td:nth-child(3) > span { max-width:100%; background:none; border:1px solid #d9c9a3; color:#765a22; border-radius:999px; }
-  #meetingsTbody td:nth-child(5) .line-clamp-3 { -webkit-line-clamp:2; white-space:normal; }
-  #meetingsTbody td:nth-child(5) button { text-align:left; }
-  #meetingsTbody td:nth-child(6) span { white-space:normal; }
-  #meetingsTbody td:nth-child(6) .flex { flex-wrap:wrap; }
-  #meetingsTbody td:nth-child(6) a { padding:4px 8px; }
-  #meetingsTbody td:nth-child(7) > div { flex-direction:column; }
-
   #meetingsTbody td:nth-child(4) > div { display:flex; justify-content:space-between; align-items:center; gap:8px; margin:0 0 6px; padding:5px 6px 5px 10px; background:#fff; border:1px solid var(--line); border-radius:8px; }
   #meetingsTbody td:nth-child(4) ul { list-style:none; margin:0; padding:0; }
   #meetingsTbody td:nth-child(4) li { position:relative; margin:0 0 6px; padding:7px 62px 7px 10px; background:#fff; border:1px solid var(--line); border-radius:8px; }
   #meetingsTbody td:nth-child(4) li a { position:absolute; right:6px; top:6px; }
   #meetingsTbody td:nth-child(4) a { padding:2px 9px; border-radius:6px; background:#eef3fb; font-weight:600; text-decoration:none; }
+  #meetingsTbody td:nth-child(5) > div, #meetingsTbody td:nth-child(5) > button { display:block; width:100%; background:#fff; border:1px solid var(--line); border-width:0 1px; padding:6px 12px; margin:0; text-align:left; }
+  #meetingsTbody td:nth-child(5) > :first-child { border-top-width:1px; border-radius:8px 8px 0 0; }
+  #meetingsTbody td:nth-child(5) > button { border-bottom-width:1px; border-radius:0 0 8px 8px; font-weight:600; }
+  #meetingsTbody td:nth-child(5) > .line-clamp-3 { display:-webkit-box; -webkit-line-clamp:2; white-space:normal; }
+  #meetingsTbody td:nth-child(6) a { padding:5px 9px; }
+  #meetingsTbody td:nth-child(7) > div { flex-direction:column; }
+
+  #detailModal .panel { padding:0; max-width:36rem; }
+  #detailModal .panel > * { margin:0; }
+  #detailMeta { background:var(--navy); color:#c3cada; padding:22px 24px 4px; }
+  #detailTitle { background:var(--navy); color:#fff; font-size:20px; padding:0 24px 20px; border-bottom:3px solid var(--brass); overflow-wrap:anywhere; }
+  #detailBody { padding:20px 24px 12px; overflow-wrap:anywhere; }
+  #detailModal .panel > button { margin:0 24px 22px; width:calc(100% - 48px); }
+  .d-judul { font-size:13px; font-weight:700; color:var(--navy); margin-bottom:6px; }
+  .d-link { display:flex; justify-content:space-between; gap:12px; border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin-bottom:6px; }
+  .d-link:hover { border-color:var(--brass); background:#fbf9f4; }
+  .d-link b { color:#1f4e99; }
+  .d-note { background:var(--paper); border-radius:10px; padding:14px; white-space:pre-line; }
+  .d-salin { width:100%; background:#128c4a; color:#fff; font-weight:700; padding:12px; border-radius:10px; }
 
   @media (min-width:768px) {
     body #meetingsTable { min-width:900px; }
     #meetingsTable th:nth-child(1) { width:11%; }
-    #meetingsTable th:nth-child(2) { width:18%; }
-    #meetingsTable th:nth-child(3) { width:9%; }
-    #meetingsTable th:nth-child(4) { width:21%; }
-    #meetingsTable th:nth-child(5) { width:18%; }
-    #meetingsTable th:nth-child(6) { width:15%; }
+    #meetingsTable th:nth-child(2) { width:19%; }
+    #meetingsTable th:nth-child(3) { width:10%; }
+    #meetingsTable th:nth-child(4) { width:22%; }
+    #meetingsTable th:nth-child(5) { width:20%; }
+    #meetingsTable th:nth-child(6) { width:13%; }
     #meetingsTable th:nth-child(7) { width:8%; }
   }
   @media (max-width:767px) {
-    body #meetingsTable { display:block; min-width:0; }
+    body #meetingsTable { display:block; }
     #meetingsTable thead { display:none; }
     #meetingsTable tbody, #meetingsTable tr, #meetingsTable td { display:block; width:100%; }
     #meetingsTable tr { padding:10px 0; border-bottom:8px solid var(--paper); }
-    #meetingsTable td { border:0; padding:6px 16px; text-align:left; }
+    #meetingsTable td { border:0; padding:6px 16px; }
   }
 </style>
 </head>
@@ -87,7 +105,7 @@
 <div class="lg:pl-64 min-w-0">
 <header class="sticky top-0 z-20 bg-white border-b border-slate-200 px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
   <div class="flex items-center gap-3 min-w-0">
-    <button type="button" aria-label="Buka atau tutup menu" class="btn" onclick="innerWidth >= 1024 ? document.body.classList.toggle('nav-closed') : toggleSidebar(true)">☰</button>
+    <button type="button" aria-label="Buka atau tutup menu" class="burger shrink-0" onclick="innerWidth >= 1024 ? document.body.classList.toggle('nav-closed') : toggleSidebar(true)"><i></i><i></i><i></i></button>
     <h1 class="font-bold text-lg truncate">Portal Arsip Meeting</h1>
   </div>
   <div class="flex items-center gap-2 shrink-0">
@@ -107,7 +125,7 @@
 
   <div class="box p-4 flex flex-col md:flex-row gap-3 md:items-center">
     <input id="searchInput" class="in" oninput="renderMeetings()" placeholder="Cari judul, ruang, notulen, atau nama PDF...">
-    <input id="filterKategori" class="in" oninput="renderMeetings()" placeholder="Filter kategori...">
+    <select id="filterKategori" class="in" onchange="renderMeetings()"><option value="">Semua kategori</option></select>
     <span id="totalCount" class="text-xs text-slate-500 whitespace-nowrap">Memuat data...</span>
     <button onclick="loadMeetings()" class="btn">Refresh</button>
   </div>
@@ -128,10 +146,10 @@
 </div>
 
 <div id="detailModal" class="modal hidden flex">
-  <div class="panel space-y-4">
-    <div id="detailMeta" class="text-xs text-slate-500"></div>
-    <h2 id="detailTitle" class="text-lg font-bold break-all"></h2>
-    <div id="detailBody" class="space-y-4 text-sm break-all"></div>
+  <div class="panel">
+    <div id="detailMeta" class="text-xs"></div>
+    <h2 id="detailTitle" class="font-bold"></h2>
+    <div id="detailBody" class="space-y-4 text-sm"></div>
     <button onclick="closeDetailModal()" class="btn">Tutup</button>
   </div>
 </div>
@@ -177,697 +195,411 @@
   </div>
 </div>
 
-  <script>
-    // =========================================================================
-    // KONFIGURASI
-    // =========================================================================
-    const SUPABASE_URL = "https://awufrvovmmfnxrvmqthl.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_a2TXbvvWGYSvzMxx3EfGMw_ox6dLE8K";
-    const TELEGRAM_WORKER_URL = "https://notes-meeting-pdf-worker.uploadfilesementara.workers.dev/";
-    const TURNSTILE_SITE_KEY = "0x4AAAAAAGyQJoSOH78TC-fT";
+<script>
+const SUPABASE_URL = "https://awufrvovmmfnxrvmqthl.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_a2TXbvvWGYSvzMxx3EfGMw_ox6dLE8K";
+const TELEGRAM_WORKER_URL = "https://notes-meeting-pdf-worker.uploadfilesementara.workers.dev/";
+const TURNSTILE_SITE_KEY = "0x4AAAAAAGyQJoSOH78TC-fT";
+const SESSION_MAX_MS = 12 * 60 * 60 * 1000;
+const LOGIN_TIME_KEY = "admin_login_time";
 
-    const SESSION_MAX_MS = 12 * 60 * 60 * 1000; // 12 jam
-    const LOGIN_TIME_KEY = "admin_login_time";
-    // =========================================================================
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+let currentSession = null;
+let meetingsCache = [];
+let turnstileWidgetId = null;
+let turnstileToken = "";
+let teksWA = "";
 
-    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const $ = (id) => document.getElementById(id);
+const isUrl = (v) => /^https?:\/\//i.test(String(v || "").trim());
 
-    let currentSession = null;
-    let meetingsCache = [];
-    let turnstileWidgetId = null;
-    let turnstileToken = "";
+function toggleSidebar(open) {
+  $("sidebar").classList.toggle("-translate-x-full", !open);
+  $("sidebarOverlay").classList.toggle("hidden", !open);
+}
 
-    function toggleSidebar(open) {
-      const sidebar = document.getElementById("sidebar");
-      const overlay = document.getElementById("sidebarOverlay");
-      if (open) {
-        sidebar.classList.remove("-translate-x-full");
-        overlay.classList.remove("hidden");
-      } else {
-        sidebar.classList.add("-translate-x-full");
-        overlay.classList.add("hidden");
-      }
-    }
+function escapeHtml(str) {
+  return String(str || "").replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#039;");
+}
 
-    function markAdminLoginTime() {
+function showAlert(message, type = "info") {
+  const styles = {
+    info: "bg-blue-50 text-blue-800 border border-blue-200",
+    success: "bg-emerald-50 text-emerald-800 border border-emerald-200",
+    error: "bg-rose-50 text-rose-800 border border-rose-200",
+  };
+  $("statusAlert").className = `p-3.5 rounded-xl text-sm ${styles[type]}`;
+  $("statusAlert").textContent = message;
+}
+
+/* ---------- Login ---------- */
+async function enforceSessionTimeout() {
+  const { data: { session } } = await supabaseClient.auth.getSession();
+  if (!session) {
+    currentSession = null;
+    updateAdminUI();
+    return false;
+  }
+  const loginTime = Number(localStorage.getItem(LOGIN_TIME_KEY));
+  if (!loginTime || Date.now() - loginTime > SESSION_MAX_MS) {
+    localStorage.removeItem(LOGIN_TIME_KEY);
+    await supabaseClient.auth.signOut();
+    currentSession = null;
+    updateAdminUI();
+    renderMeetings();
+    showAlert("Sesi admin telah berakhir (lebih dari 12 jam). Silakan login kembali.");
+    return false;
+  }
+  currentSession = session;
+  return true;
+}
+
+function updateAdminUI() {
+  const isAdmin = Boolean(currentSession);
+  ["adminBadge", "btnNewMeeting", "btnLogout", "thAksi"].forEach((id) => $(id).classList.toggle("hidden", !isAdmin));
+  $("btnLoginOpen").classList.toggle("hidden", isAdmin);
+}
+
+async function initAuth() {
+  await enforceSessionTimeout();
+  updateAdminUI();
+  supabaseClient.auth.onAuthStateChange((event, session) => {
+    if (event === "SIGNED_IN" && session && !localStorage.getItem(LOGIN_TIME_KEY)) {
       localStorage.setItem(LOGIN_TIME_KEY, Date.now().toString());
     }
+    if (event === "SIGNED_OUT") localStorage.removeItem(LOGIN_TIME_KEY);
+    currentSession = session;
+    updateAdminUI();
+    renderMeetings();
+  });
+}
 
-    function clearAdminLoginTime() {
-      localStorage.removeItem(LOGIN_TIME_KEY);
+function renderTurnstile() {
+  turnstileToken = "";
+  if (!window.turnstile) return;
+  if (turnstileWidgetId !== null) return window.turnstile.reset(turnstileWidgetId);
+  turnstileWidgetId = window.turnstile.render("#turnstileWidget", {
+    sitekey: TURNSTILE_SITE_KEY,
+    callback: (token) => (turnstileToken = token),
+    "expired-callback": () => (turnstileToken = ""),
+    "error-callback": () => (turnstileToken = ""),
+  });
+}
+
+function openLoginModal() {
+  $("loginModal").classList.remove("hidden");
+  renderTurnstile();
+}
+
+function closeLoginModal() {
+  $("loginModal").classList.add("hidden");
+  $("loginForm").reset();
+  turnstileToken = "";
+  if (window.turnstile && turnstileWidgetId !== null) window.turnstile.reset(turnstileWidgetId);
+}
+
+async function handleLogin(e) {
+  e.preventDefault();
+  if (!turnstileToken) return alert("Selesaikan verifikasi keamanan (CAPTCHA) terlebih dahulu.");
+  const btn = $("btnLoginSubmit");
+  btn.disabled = true;
+  btn.textContent = "Memproses...";
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email: $("loginEmail").value.trim(),
+    password: $("loginPassword").value,
+    options: { captchaToken: turnstileToken },
+  });
+  turnstileToken = "";
+  window.turnstile.reset(turnstileWidgetId);
+  btn.disabled = false;
+  btn.textContent = "Masuk";
+  if (error) return alert("Login gagal: " + error.message);
+  localStorage.setItem(LOGIN_TIME_KEY, Date.now().toString());
+  currentSession = data.session;
+  updateAdminUI();
+  renderMeetings();
+  closeLoginModal();
+  showAlert("Berhasil login sebagai Admin (sesi berlaku maksimal 12 jam).", "success");
+}
+
+async function logoutAdmin() {
+  localStorage.removeItem(LOGIN_TIME_KEY);
+  await supabaseClient.auth.signOut();
+  currentSession = null;
+  updateAdminUI();
+  renderMeetings();
+  showAlert("Anda telah keluar dari mode Admin.");
+}
+
+/* ---------- Tabel ---------- */
+async function loadMeetings() {
+  $("totalCount").textContent = "Memuat data...";
+  const { data, error } = await supabaseClient.from("meetings").select("*")
+    .order("tanggal_acara", { ascending: false })
+    .order("created_at", { ascending: false });
+  if (error) {
+    $("totalCount").textContent = "0 data";
+    return showAlert("Gagal memuat data meetings: " + error.message, "error");
+  }
+  meetingsCache = data || [];
+  renderMeetings();
+}
+
+function getPdfUrls(row) {
+  const base = TELEGRAM_WORKER_URL.replace(/\/+$/, "");
+  const query = `file_id=${encodeURIComponent(row.pdf_file_id)}&name=${encodeURIComponent(row.pdf_name || "dokumen.pdf")}`;
+  return { viewUrl: `${base}/?${query}&mode=view`, downloadUrl: `${base}/?${query}&mode=download` };
+}
+
+function renderPdfCell(row) {
+  if (!row.pdf_file_id) return `<span class="text-slate-400">-</span>`;
+  const { viewUrl, downloadUrl } = getPdfUrls(row);
+  return `<div class="flex flex-wrap gap-1.5">
+    <a href="${viewUrl}" target="_blank" rel="noopener noreferrer" class="rounded-md bg-sky-50 text-sky-700 border border-sky-200 text-xs font-semibold">Lihat</a>
+    <a href="${downloadUrl}" class="rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold">Unduh</a>
+  </div>`;
+}
+
+function formatLink(val, label) {
+  if (!val) return `<span class="text-slate-400">-</span>`;
+  return isUrl(val)
+    ? `<a href="${escapeHtml(val.trim())}" target="_blank" rel="noopener noreferrer" class="text-blue-600">${label}</a>`
+    : `<span>${escapeHtml(val)}</span>`;
+}
+
+function isiKategori() {
+  const select = $("filterKategori");
+  const terpilih = select.value;
+  const daftar = new Map();
+  meetingsCache.forEach((m) => {
+    const nama = (m.kategori || "").trim() || "Umum";
+    daftar.set(nama.toLowerCase(), nama);
+  });
+  select.length = 1;
+  [...daftar].sort().forEach(([nilai, nama]) => select.add(new Option(nama, nilai)));
+  select.value = daftar.has(terpilih) ? terpilih : "";
+}
+
+function renderMeetings() {
+  isiKategori();
+  const q = $("searchInput").value.trim().toLowerCase();
+  const kat = $("filterKategori").value;
+  const isAdmin = Boolean(currentSession);
+  const filtered = meetingsCache.filter((m) => {
+    const teks = [m.nama_meeting, m.ruang_rapat, m.kategori, m.notulen_teks, m.pdf_name].join(" ").toLowerCase();
+    return (!kat || ((m.kategori || "").trim() || "Umum").toLowerCase() === kat) && teks.includes(q);
+  });
+
+  $("statTotal").textContent = meetingsCache.length;
+  $("statPdf").textContent = meetingsCache.filter((m) => m.pdf_file_id).length;
+  $("statFiltered").textContent = filtered.length;
+  $("totalCount").textContent = `${filtered.length} dari ${meetingsCache.length} data`;
+
+  if (!filtered.length) {
+    $("meetingsTbody").innerHTML = `<tr><td colspan="${isAdmin ? 7 : 6}">Belum ada data meeting yang cocok.</td></tr>`;
+    return;
+  }
+
+  $("meetingsTbody").innerHTML = filtered.map((m) => {
+    const list = Array.isArray(m.paparan_lainnya) ? m.paparan_lainnya : [];
+    const paparan = list.slice(0, 2).map((p) => {
+      const link = p.link || p.url || "";
+      return `<li class="truncate">${escapeHtml(p.judul || p.sumber || "Paparan")} ${isUrl(link) ? formatLink(link, "Link") : ""}</li>`;
+    }).join("");
+    const aksi = isAdmin ? `<td><div class="flex gap-1">
+      <button onclick="editMeeting('${m.id}')" class="btn text-amber-700">Edit</button>
+      <button onclick="deleteMeeting('${m.id}')" class="btn text-rose-700">Hapus</button>
+    </div></td>` : "";
+
+    return `<tr>
+      <td class="text-xs font-medium">${escapeHtml(m.tanggal_acara || "-")}</td>
+      <td>
+        <button type="button" onclick="openDetailModal('${m.id}')" class="text-left font-semibold line-clamp-2">${escapeHtml(m.nama_meeting)}</button>
+        <div class="text-xs text-slate-500 truncate">Ruang: ${escapeHtml(m.ruang_rapat || "-")}</div>
+      </td>
+      <td><span class="inline-block text-xs font-medium px-2.5 py-1 truncate">${escapeHtml(m.kategori || "Umum")}</span></td>
+      <td class="text-xs">
+        <div><span class="text-slate-400">Bapperida</span>${formatLink(m.paparan_bapperida, "Materi")}</div>
+        <div><span class="text-slate-400">Video</span>${formatLink(m.video_link, "OneDrive")}</div>
+        <ul>${paparan}</ul>
+        ${list.length > 2 ? `<small>+${list.length - 2} lainnya</small>` : ""}
+      </td>
+      <td class="text-xs">
+        ${m.notulen_link ? `<div class="truncate">${formatLink(m.notulen_link, "Dokumen Notulen")}</div>` : ""}
+        <div class="line-clamp-2">${escapeHtml(m.notulen_teks || "-")}</div>
+        <button type="button" onclick="openDetailModal('${m.id}')" class="text-blue-600">Lihat selengkapnya</button>
+      </td>
+      <td>${renderPdfCell(m)}</td>
+      ${aksi}
+    </tr>`;
+  }).join("");
+}
+
+/* ---------- Detail dan salin ---------- */
+function openDetailModal(id) {
+  const m = meetingsCache.find((x) => String(x.id) === String(id));
+  if (!m) return;
+  const tautan = [
+    ["Paparan Bapperida", m.paparan_bapperida],
+    ["Video Rapat", m.video_link],
+    ["Notulen", m.notulen_link],
+    ...(Array.isArray(m.paparan_lainnya) ? m.paparan_lainnya : []).map((p) => [p.judul || p.sumber || "Paparan", p.link || p.url]),
+  ];
+  if (m.pdf_file_id) {
+    const { viewUrl, downloadUrl } = getPdfUrls(m);
+    tautan.push(["Lihat PDF", viewUrl], ["Unduh PDF", downloadUrl]);
+  }
+  const ada = tautan.filter(([, isi]) => isi);
+  const tanggal = m.tanggal_acara
+    ? new Date(m.tanggal_acara + "T00:00:00").toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" })
+    : "-";
+
+  $("detailMeta").textContent = `${tanggal} • Ruang ${m.ruang_rapat || "-"} • ${m.kategori || "Umum"}`;
+  $("detailTitle").textContent = m.nama_meeting || "Detail Meeting";
+  const baris = ada.map(([label, isi]) => isUrl(isi)
+    ? `<a class="d-link" href="${escapeHtml(isi)}" target="_blank" rel="noopener noreferrer"><span>${escapeHtml(label)}</span><b>Buka</b></a>`
+    : `<div class="d-link">${escapeHtml(label)}: ${escapeHtml(isi)}</div>`).join("");
+  $("detailBody").innerHTML = `
+    <div><div class="d-judul">Materi dan tautan</div>${baris || "-"}</div>
+    <div><div class="d-judul">Notulen</div><div class="d-note">${escapeHtml(m.notulen_teks || "Belum ada catatan.")}</div></div>
+    <button type="button" class="d-salin" onclick="salinDetail(this)">Salin untuk WhatsApp</button>`;
+
+  teksWA = [
+    `*${(m.nama_meeting || "Meeting").toUpperCase()}*`, "",
+    `📅 Tanggal: ${tanggal}`,
+    `📍 Ruang: ${m.ruang_rapat || "-"}`,
+    `🏷️ Kategori: ${m.kategori || "Umum"}`, "",
+    "*Notulen*", m.notulen_teks || "-",
+    ...(ada.length ? ["", "*Materi dan Tautan*"] : []),
+    ...ada.map(([label, isi]) => `\n• ${label}:\n${isi}`),
+  ].join("\n");
+  $("detailModal").classList.remove("hidden");
+}
+
+function closeDetailModal() {
+  $("detailModal").classList.add("hidden");
+}
+
+async function salinDetail(tombol) {
+  try {
+    await navigator.clipboard.writeText(teksWA);
+    tombol.textContent = "✓ Tersalin, tempel di WhatsApp";
+  } catch {
+    tombol.textContent = "Gagal menyalin, coba lagi";
+  }
+  setTimeout(() => (tombol.textContent = "Salin untuk WhatsApp"), 2500);
+}
+
+
+
+  /* ---------- Form ---------- */
+function addPaparanRow(judul = "", link = "") {
+  const row = document.createElement("div");
+  row.className = "paparan-row flex flex-col sm:flex-row gap-2";
+  row.innerHTML = `
+    <input placeholder="Judul / Instansi" value="${escapeHtml(judul)}" class="paparan-judul in">
+    <input type="url" placeholder="https://..." value="${escapeHtml(link)}" class="paparan-link in">
+    <button type="button" onclick="this.parentElement.remove()" class="btn text-rose-600">&times;</button>`;
+  $("paparanLainnyaContainer").appendChild(row);
+}
+
+const FIELDS = ["nama_meeting", "tanggal_acara", "ruang_rapat", "kategori", "paparan_bapperida",
+  "video_link", "notulen_link", "notulen_teks"];
+
+async function openFormModal(existing = null) {
+  if (!(await enforceSessionTimeout())) return showAlert("Silakan login Admin terlebih dahulu.", "error");
+  $("meetingForm").reset();
+  $("paparanLainnyaContainer").innerHTML = "";
+  $("meetingId").value = existing?.id || "";
+  $("formModalTitle").textContent = existing ? "Edit Meeting" : "Tambah Meeting Baru";
+  FIELDS.forEach((f) => ($(f).value = existing?.[f] || ""));
+  $("currentPdfStatus").textContent = existing?.pdf_name
+    ? `File PDF saat ini: ${existing.pdf_name}`
+    : "Opsional: pilih file PDF untuk dikirim ke Telegram.";
+  const list = Array.isArray(existing?.paparan_lainnya) ? existing.paparan_lainnya : [];
+  list.forEach((p) => addPaparanRow(p.judul || p.sumber || "", p.link || p.url || ""));
+  if (!list.length) addPaparanRow();
+  $("formModal").classList.remove("hidden");
+}
+
+function closeFormModal() {
+  $("formModal").classList.add("hidden");
+}
+
+function editMeeting(id) {
+  const found = meetingsCache.find((m) => String(m.id) === String(id));
+  if (found) openFormModal(found);
+}
+
+async function deleteMeeting(id) {
+  if (!(await enforceSessionTimeout())) return showAlert("Sesi admin sudah berakhir.", "error");
+  if (!confirm("Yakin ingin menghapus data meeting ini?")) return;
+  const { error } = await supabaseClient.from("meetings").delete().eq("id", id);
+  if (error) return showAlert("Gagal menghapus data: " + error.message, "error");
+  showAlert("Data meeting berhasil dihapus.", "success");
+  loadMeetings();
+}
+
+async function uploadPdfToWorker(file, caption) {
+  const formData = new FormData();
+  formData.append("document", file);
+  formData.append("caption", caption);
+  const response = await fetch(TELEGRAM_WORKER_URL, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${currentSession.access_token}` },
+    body: formData,
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok || !result.success || !result.file_id) {
+    throw new Error(result.error || result.detail || "Gagal mengunggah PDF ke Worker.");
+  }
+  const name = result.file_name || file.name;
+  return { pdf_name: name, pdf_file_id: result.file_id, status_pdf: `Terkirim ke Telegram (${name})` };
+}
+
+async function saveMeeting(e) {
+  e.preventDefault();
+  if (!(await enforceSessionTimeout())) return showAlert("Sesi admin telah berakhir. Silakan login kembali.", "error");
+  const btn = $("btnSaveMeeting");
+  btn.disabled = true;
+  btn.textContent = "Menyimpan...";
+  try {
+    const id = $("meetingId").value;
+    const payload = {};
+    FIELDS.forEach((f) => (payload[f] = $(f).value.trim() || null));
+    payload.paparan_lainnya = [...document.querySelectorAll(".paparan-row")]
+      .map((r) => ({
+        judul: r.querySelector(".paparan-judul").value.trim(),
+        link: r.querySelector(".paparan-link").value.trim(),
+      }))
+      .filter((p) => p.judul || p.link);
+
+    const file = $("pdfFile").files[0];
+    if (file) {
+      btn.textContent = "Mengirim PDF...";
+      const caption = `${payload.nama_meeting} (${payload.tanggal_acara}) - ${payload.ruang_rapat}`;
+      Object.assign(payload, await uploadPdfToWorker(file, caption));
     }
 
-    async function enforceSessionTimeout() {
-      const { data: { session } } = await supabaseClient.auth.getSession();
-      if (!session) {
-        currentSession = null;
-        updateAdminUI();
-        return false;
-      }
-
-      const loginTime = Number(localStorage.getItem(LOGIN_TIME_KEY));
-      if (!loginTime || Date.now() - loginTime > SESSION_MAX_MS) {
-        clearAdminLoginTime();
-        await supabaseClient.auth.signOut();
-        currentSession = null;
-        updateAdminUI();
-        renderMeetings();
-        showAlert("Sesi admin telah berakhir (lebih dari 12 jam). Silakan login kembali.", "info");
-        return false;
-      }
-
-      currentSession = session;
-      return true;
-    }
-
-    function showAlert(message, type = "info") {
-      const el = document.getElementById("statusAlert");
-      const styles = {
-        info: "bg-blue-50 text-blue-800 border border-blue-200",
-        success: "bg-emerald-50 text-emerald-800 border border-emerald-200",
-        error: "bg-rose-50 text-rose-800 border border-rose-200",
-      };
-      el.className = `p-3.5 rounded-xl text-sm ${styles[type] || styles.info}`;
-      el.textContent = message;
-      el.classList.remove("hidden");
-    }
-
-    function escapeHtml(str) {
-      if (!str) return "";
-      return String(str)
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;")
-        .replaceAll("'", "&#039;");
-    }
-
-    function formatLinkOrText(val, label = "Buka Link") {
-      if (!val) return `<span class="text-slate-400">-</span>`;
-      const trimmed = String(val).trim();
-      if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
-        return `<a href="${escapeHtml(trimmed)}" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-700 hover:underline font-medium inline-block truncate max-w-full">${escapeHtml(label)}</a>`;
-      }
-      return `<span class="text-slate-600 break-words">${escapeHtml(trimmed)}</span>`;
-    }
-
-    function getPdfUrls(row) {
-      const workerBase = TELEGRAM_WORKER_URL.replace(/\/+$/, "");
-      const safeName = encodeURIComponent(row.pdf_name || "dokumen.pdf");
-      const safeId = encodeURIComponent(row.pdf_file_id);
-      return {
-        viewUrl: `${workerBase}/?file_id=${safeId}&mode=view&name=${safeName}`,
-        downloadUrl: `${workerBase}/?file_id=${safeId}&mode=download&name=${safeName}`,
-      };
-    }
-
-    function renderPdfCell(row) {
-      if (row.pdf_file_id) {
-        const { viewUrl, downloadUrl } = getPdfUrls(row);
-        return `
-          <div class="space-y-1.5 min-w-0">
-            <div class="flex items-center gap-1.5">
-              <a href="${viewUrl}" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center px-2.5 py-1 rounded-md bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200/80 text-xs font-medium transition">
-                Lihat
-              </a>
-              <a href="${downloadUrl}"
-                 class="inline-flex items-center px-2.5 py-1 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200/80 text-xs font-medium transition">
-                Unduh
-              </a>
-            </div>
-            <div class="text-[11px] text-slate-500 truncate" title="${escapeHtml(row.pdf_name || "dokumen.pdf")}">
-              ${escapeHtml(row.pdf_name || "dokumen.pdf")}
-            </div>
-          </div>
-        `;
-      }
-
-      return `
-        <span class="inline-block px-2 py-1 rounded-md bg-slate-100 text-slate-500 text-xs truncate max-w-full" title="${escapeHtml(row.status_pdf || "Belum ada PDF")}">
-          ${escapeHtml(row.status_pdf || "Belum ada PDF")}
-        </span>
-      `;
-    }
-
-    function openDetailModal(id) {
-      const m = meetingsCache.find((item) => String(item.id) === String(id));
-      if (!m) return;
-
-      const paparanList = Array.isArray(m.paparan_lainnya) ? m.paparan_lainnya : [];
-      const paparanItemsHtml = paparanList.length
-        ? `<ul class="list-disc pl-5 space-y-1 text-slate-700">${
-            paparanList
-              .map((p) => {
-                const judul = escapeHtml(p.judul || p.sumber || "Paparan");
-                const link = p.link || p.url || "";
-                return link
-                  ? `<li>${judul} — <a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline break-all">${escapeHtml(link)}</a></li>`
-                  : `<li>${judul}</li>`;
-              })
-              .join("")
-          }</ul>`
-        : `<p class="text-slate-400 text-xs">Tidak ada paparan tambahan.</p>`;
-
-      let pdfSectionHtml = `<span class="text-slate-400 text-xs">${escapeHtml(m.status_pdf || "Belum ada PDF")}</span>`;
-      if (m.pdf_file_id) {
-        const { viewUrl, downloadUrl } = getPdfUrls(m);
-        pdfSectionHtml = `
-          <div class="flex flex-wrap items-center gap-2">
-            <a href="${viewUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-medium">
-              Lihat PDF
-            </a>
-            <a href="${downloadUrl}" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium">
-              Unduh PDF
-            </a>
-            <span class="text-xs text-slate-500 break-all">${escapeHtml(m.pdf_name || "dokumen.pdf")}</span>
-          </div>
-        `;
-      }
-
-      document.getElementById("detailMeta").textContent = `${m.tanggal_acara || "-"} • Ruang: ${m.ruang_rapat || "-"} • ${m.kategori || "Umum"}`;
-      document.getElementById("detailTitle").textContent = m.nama_meeting || "Detail Meeting";
-      document.getElementById("detailBody").innerHTML = `
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200/70 text-xs">
-          <div>
-            <div class="text-slate-400 mb-0.5">Paparan Bapperida</div>
-            <div>${formatLinkOrText(m.paparan_bapperida, m.paparan_bapperida)}</div>
-          </div>
-          <div>
-            <div class="text-slate-400 mb-0.5">Link Video Rapat</div>
-            <div>${formatLinkOrText(m.video_link, m.video_link)}</div>
-          </div>
-          <div class="sm:col-span-2">
-            <div class="text-slate-400 mb-0.5">Link Notulen Eksternal</div>
-            <div>${formatLinkOrText(m.notulen_link, m.notulen_link)}</div>
-          </div>
-        </div>
-
-        <div>
-          <div class="text-xs font-semibold text-slate-700 mb-1.5">Paparan Lainnya</div>
-          ${paparanItemsHtml}
-        </div>
-
-        <div>
-          <div class="text-xs font-semibold text-slate-700 mb-1.5">Ringkasan / Teks Notulen</div>
-          <div class="bg-slate-50 border border-slate-200/70 rounded-xl p-3.5 text-xs text-slate-700 whitespace-pre-line leading-relaxed">${escapeHtml(m.notulen_teks || "Tidak ada catatan notulen.")}</div>
-        </div>
-
-        <div>
-          <div class="text-xs font-semibold text-slate-700 mb-1.5">Dokumen PDF</div>
-          ${pdfSectionHtml}
-        </div>
-      `;
-
-      document.getElementById("detailModal").classList.remove("hidden");
-    }
-
-    function closeDetailModal() {
-      document.getElementById("detailModal").classList.add("hidden");
-    }
-
-    function renderTurnstile() {
-      turnstileToken = "";
-      const container = document.getElementById("turnstileWidget");
-      if (!window.turnstile || !container) return;
-
-      if (turnstileWidgetId !== null) {
-        window.turnstile.reset(turnstileWidgetId);
-        return;
-      }
-
-      turnstileWidgetId = window.turnstile.render("#turnstileWidget", {
-        sitekey: TURNSTILE_SITE_KEY,
-        callback: function (token) {
-          turnstileToken = token;
-        },
-        "expired-callback": function () {
-          turnstileToken = "";
-        },
-        "error-callback": function () {
-          turnstileToken = "";
-        },
-      });
-    }
-
-    async function initAuth() {
-      await enforceSessionTimeout();
-      updateAdminUI();
-
-      supabaseClient.auth.onAuthStateChange((event, session) => {
-        if (event === "SIGNED_IN" && session) {
-          if (!localStorage.getItem(LOGIN_TIME_KEY)) {
-            markAdminLoginTime();
-          }
-          currentSession = session;
-        } else if (event === "SIGNED_OUT") {
-          clearAdminLoginTime();
-          currentSession = null;
-        } else {
-          currentSession = session;
-        }
-        updateAdminUI();
-        renderMeetings();
-      });
-    }
-
-    function updateAdminUI() {
-      const isAdmin = Boolean(currentSession);
-      document.getElementById("adminBadge").classList.toggle("hidden", !isAdmin);
-      document.getElementById("btnNewMeeting").classList.toggle("hidden", !isAdmin);
-      document.getElementById("btnLogout").classList.toggle("hidden", !isAdmin);
-      document.getElementById("btnLoginOpen").classList.toggle("hidden", isAdmin);
-      document.getElementById("thAksi").classList.toggle("hidden", !isAdmin);
-
-      const table = document.getElementById("meetingsTable");
-      if (table) {
-        table.classList.toggle("min-w-[1080px]", isAdmin);
-        table.classList.toggle("min-w-[960px]", !isAdmin);
-      }
-    }
-
-    function openLoginModal() {
-      document.getElementById("loginModal").classList.remove("hidden");
-      renderTurnstile();
-    }
-
-    function closeLoginModal() {
-      document.getElementById("loginModal").classList.add("hidden");
-      document.getElementById("loginForm").reset();
-      turnstileToken = "";
-      if (window.turnstile && turnstileWidgetId !== null) {
-        window.turnstile.reset(turnstileWidgetId);
-      }
-    }
-
-    async function handleLogin(e) {
-      e.preventDefault();
-
-      if (!turnstileToken) {
-        showAlert("Selesaikan verifikasi keamanan (CAPTCHA) terlebih dahulu.", "error");
-        return;
-      }
-
-      const btn = document.getElementById("btnLoginSubmit");
-      btn.disabled = true;
-      btn.textContent = "Memproses...";
-
-      const email = document.getElementById("loginEmail").value.trim();
-      const password = document.getElementById("loginPassword").value;
-
-      const { data, error } = await supabaseClient.auth.signInWithPassword({
-        email,
-        password,
-        options: {
-          captchaToken: turnstileToken,
-        },
-      });
-
-      turnstileToken = "";
-      if (window.turnstile && turnstileWidgetId !== null) {
-        window.turnstile.reset(turnstileWidgetId);
-      }
-
-      btn.disabled = false;
-      btn.textContent = "Masuk";
-
-      if (error) {
-        showAlert("Login gagal: " + error.message, "error");
-        return;
-      }
-
-      markAdminLoginTime();
-      currentSession = data.session;
-      updateAdminUI();
-      renderMeetings();
-      closeLoginModal();
-      showAlert("Berhasil login sebagai Admin (sesi berlaku maksimal 12 jam).", "success");
-    }
-
-    async function logoutAdmin() {
-      clearAdminLoginTime();
-      await supabaseClient.auth.signOut();
-      currentSession = null;
-      updateAdminUI();
-      renderMeetings();
-      showAlert("Anda telah keluar dari mode Admin.", "info");
-    }
-
-    async function loadMeetings() {
-      document.getElementById("totalCount").textContent = "Memuat data...";
-      const { data, error } = await supabaseClient
-        .from("meetings")
-        .select("*")
-        .order("tanggal_acara", { ascending: false })
-        .order("created_at", { ascending: false });
-
-      if (error) {
-        showAlert("Gagal memuat data meetings: " + error.message, "error");
-        document.getElementById("meetingsTbody").innerHTML = `
-          <tr><td colspan="7" class="py-8 text-center text-rose-500">Gagal memuat data.</td></tr>
-        `;
-        document.getElementById("totalCount").textContent = "0 data";
-        document.getElementById("statTotal").textContent = "0";
-        document.getElementById("statPdf").textContent = "0";
-        document.getElementById("statFiltered").textContent = "0";
-        return;
-      }
-
-      meetingsCache = data || [];
-      renderMeetings();
-    }
-
-    function updateStats(filteredCount) {
-      const totalAll = meetingsCache.length;
-      const totalPdf = meetingsCache.filter((item) => Boolean(item.pdf_file_id)).length;
-      document.getElementById("statTotal").textContent = totalAll;
-      document.getElementById("statPdf").textContent = totalPdf;
-      document.getElementById("statFiltered").textContent = filteredCount;
-    }
-
-    function renderMeetings() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const kat = document.getElementById("filterKategori").value.trim().toLowerCase();
-      const isAdmin = Boolean(currentSession);
-
-      const filtered = meetingsCache.filter((item) => {
-        const cocokKat = !kat || (item.kategori || "").toLowerCase().includes(kat);
-        const gabunganTeks = [
-          item.nama_meeting,
-          item.ruang_rapat,
-          item.kategori,
-          item.notulen_teks,
-          item.pdf_name,
-        ]
-          .filter(Boolean)
-          .join(" ")
-          .toLowerCase();
-        const cocokCari = !q || gabunganTeks.includes(q);
-        return cocokKat && cocokCari;
-      });
-
-      updateStats(filtered.length);
-      document.getElementById("totalCount").textContent = `${filtered.length} dari ${meetingsCache.length} data`;
-
-      const tbody = document.getElementById("meetingsTbody");
-      if (filtered.length === 0) {
-        tbody.innerHTML = `
-          <tr><td colspan="${isAdmin ? 7 : 6}" class="py-10 text-center text-slate-400">Belum ada data meeting yang cocok.</td></tr>
-        `;
-        return;
-      }
-
-      tbody.innerHTML = filtered
-        .map((m) => {
-          const paparanList = Array.isArray(m.paparan_lainnya) ? m.paparan_lainnya : [];
-          const paparanHtml = paparanList
-            .slice(0, 2)
-            .map((p) => {
-              const judul = escapeHtml(p.judul || p.sumber || "Paparan");
-              const link = p.link || p.url || "";
-              return link
-                ? `<li class="truncate">${judul}: <a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">Link</a></li>`
-                : `<li class="truncate">${judul}</li>`;
-            })
-            .join("");
-
-          const extraPaparan = paparanList.length > 2
-            ? `<div class="text-[11px] text-slate-400">+${paparanList.length - 2} lainnya</div>`
-            : "";
-
-          const aksiCell = isAdmin
-            ? `
-              <td class="py-3.5 px-4 text-right whitespace-nowrap align-top">
-                <div class="inline-flex items-center gap-1">
-                  <button onclick="editMeeting('${m.id}')" class="bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200/80 px-2.5 py-1 rounded-md text-xs font-medium transition">
-                    Edit
-                  </button>
-                  <button onclick="deleteMeeting('${m.id}')" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/80 px-2.5 py-1 rounded-md text-xs font-medium transition">
-                    Hapus
-                  </button>
-                </div>
-              </td>
-            `
-            : "";
-
-          return `
-            <tr class="hover:bg-slate-50/70 transition align-top">
-              <td class="py-3.5 px-4 whitespace-nowrap text-xs font-medium text-slate-700">
-                ${escapeHtml(m.tanggal_acara || "-")}
-              </td>
-              <td class="py-3.5 px-4 min-w-0">
-                <button type="button" onclick="openDetailModal('${m.id}')" class="text-left font-semibold text-slate-900 hover:text-blue-600 transition line-clamp-2 break-words" title="Klik untuk lihat detail">
-                  ${escapeHtml(m.nama_meeting)}
-                </button>
-                <div class="text-xs text-slate-500 mt-0.5 truncate" title="${escapeHtml(m.ruang_rapat || "-")}">
-                  Ruang: ${escapeHtml(m.ruang_rapat || "-")}
-                </div>
-              </td>
-              <td class="py-3.5 px-4 min-w-0">
-                <span class="inline-block bg-slate-100 text-slate-700 text-xs font-medium px-2.5 py-1 rounded-md truncate max-w-full" title="${escapeHtml(m.kategori || "Umum")}">
-                  ${escapeHtml(m.kategori || "Umum")}
-                </span>
-              </td>
-              <td class="py-3.5 px-4 text-xs min-w-0 space-y-1">
-                <div class="truncate">
-                  <span class="text-slate-400">Bapperida:</span>
-                  ${formatLinkOrText(m.paparan_bapperida, "Materi")}
-                </div>
-                <div class="truncate">
-                  <span class="text-slate-400">Video:</span>
-                  ${formatLinkOrText(m.video_link, "OneDrive")}
-                </div>
-                ${paparanHtml ? `<ul class="list-disc pl-4 text-slate-600 space-y-0.5">${paparanHtml}</ul>${extraPaparan}` : ""}
-              </td>
-              <td class="py-3.5 px-4 text-xs min-w-0">
-                ${m.notulen_link ? `<div class="mb-1 truncate">${formatLinkOrText(m.notulen_link, "Dokumen Notulen")}</div>` : ""}
-                <div class="text-slate-600 whitespace-pre-line line-clamp-3 break-words">${escapeHtml(m.notulen_teks || "-")}</div>
-                <button type="button" onclick="openDetailModal('${m.id}')" class="mt-1 text-[11px] font-medium text-blue-600 hover:underline">
-                  Lihat selengkapnya
-                </button>
-              </td>
-              <td class="py-3.5 px-4 text-xs min-w-0">
-                ${renderPdfCell(m)}
-              </td>
-              ${aksiCell}
-            </tr>
-          `;
-        })
-        .join("");
-    }
-
-    function addPaparanRow(judul = "", link = "") {
-      const container = document.getElementById("paparanLainnyaContainer");
-      const row = document.createElement("div");
-      row.className = "paparan-row grid grid-cols-1 sm:grid-cols-12 gap-2 items-center";
-      row.innerHTML = `
-        <input type="text" placeholder="Judul / Instansi" value="${escapeHtml(judul)}" class="paparan-judul sm:col-span-5 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white" />
-        <input type="url" placeholder="https://link-paparan..." value="${escapeHtml(link)}" class="paparan-link sm:col-span-6 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white" />
-        <button type="button" onclick="this.parentElement.remove()" class="sm:col-span-1 text-rose-600 hover:bg-rose-50 rounded py-1 text-xs font-bold" title="Hapus baris">&times;</button>
-      `;
-      container.appendChild(row);
-    }
-
-    function getPaparanLainnyaFromForm() {
-      const rows = document.querySelectorAll("#paparanLainnyaContainer .paparan-row");
-      const result = [];
-      rows.forEach((row) => {
-        const judul = row.querySelector(".paparan-judul").value.trim();
-        const link = row.querySelector(".paparan-link").value.trim();
-        if (judul || link) {
-          result.push({ judul, link });
-        }
-      });
-      return result;
-    }
-
-    async function openFormModal(existing = null) {
-      const validSession = await enforceSessionTimeout();
-      if (!validSession) {
-        showAlert("Silakan login Admin terlebih dahulu.", "error");
-        return;
-      }
-
-      document.getElementById("meetingForm").reset();
-      document.getElementById("paparanLainnyaContainer").innerHTML = "";
-      document.getElementById("pdfFile").value = "";
-
-      if (existing) {
-        document.getElementById("formModalTitle").textContent = "Edit Meeting";
-        document.getElementById("meetingId").value = existing.id;
-        document.getElementById("nama_meeting").value = existing.nama_meeting || "";
-        document.getElementById("tanggal_acara").value = existing.tanggal_acara || "";
-        document.getElementById("ruang_rapat").value = existing.ruang_rapat || "";
-        document.getElementById("kategori").value = existing.kategori || "";
-        document.getElementById("paparan_bapperida").value = existing.paparan_bapperida || "";
-        document.getElementById("video_link").value = existing.video_link || "";
-        document.getElementById("notulen_link").value = existing.notulen_link || "";
-        document.getElementById("notulen_teks").value = existing.notulen_teks || "";
-        document.getElementById("currentPdfStatus").textContent =
-          existing.pdf_name
-            ? `File PDF saat ini: ${existing.pdf_name}`
-            : `Status PDF saat ini: ${existing.status_pdf || "Belum ada PDF"}`;
-
-        const list = Array.isArray(existing.paparan_lainnya) ? existing.paparan_lainnya : [];
-        if (list.length > 0) {
-          list.forEach((p) => addPaparanRow(p.judul || p.sumber || "", p.link || p.url || ""));
-        } else {
-          addPaparanRow();
-        }
-      } else {
-        document.getElementById("formModalTitle").textContent = "Tambah Meeting Baru";
-        document.getElementById("meetingId").value = "";
-        document.getElementById("currentPdfStatus").textContent = "Opsional: pilih file PDF untuk dikirim otomatis ke Private Channel Telegram.";
-        addPaparanRow();
-      }
-
-      document.getElementById("formModal").classList.remove("hidden");
-    }
-
-    function closeFormModal() {
-      document.getElementById("formModal").classList.add("hidden");
-    }
-
-    function editMeeting(id) {
-      const found = meetingsCache.find((m) => String(m.id) === String(id));
-      if (found) openFormModal(found);
-    }
-
-    async function deleteMeeting(id) {
-      const validSession = await enforceSessionTimeout();
-      if (!validSession) {
-        showAlert("Sesi admin tidak aktif atau sudah berakhir.", "error");
-        return;
-      }
-
-      const yakin = confirm("Yakin ingin menghapus data meeting ini?");
-      if (!yakin) return;
-
-      const { error } = await supabaseClient.from("meetings").delete().eq("id", id);
-      if (error) {
-        showAlert("Gagal menghapus data: " + error.message, "error");
-        return;
-      }
-
-      showAlert("Data meeting berhasil dihapus.", "success");
-      loadMeetings();
-    }
-
-    async function uploadPdfToWorker(file, captionText) {
-      const token = currentSession?.access_token;
-      if (!token) {
-        throw new Error("Sesi login admin tidak ditemukan.");
-      }
-
-      const formData = new FormData();
-      formData.append("document", file);
-      formData.append("caption", captionText);
-
-      const response = await fetch(TELEGRAM_WORKER_URL, {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-        body: formData,
-      });
-
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok || !result.success || !result.file_id) {
-        throw new Error(result.error || result.detail || "Gagal mengunggah PDF ke Worker.");
-      }
-
-      return {
-        file_name: result.file_name || file.name,
-        file_id: result.file_id,
-        status_pdf: `Terkirim ke Telegram (${result.file_name || file.name})`,
-      };
-    }
-
-    async function saveMeeting(e) {
-      e.preventDefault();
-      const validSession = await enforceSessionTimeout();
-      if (!validSession) {
-        showAlert("Sesi admin telah berakhir. Silakan login kembali.", "error");
-        return;
-      }
-
-      const btn = document.getElementById("btnSaveMeeting");
-      btn.disabled = true;
-      btn.textContent = "Menyimpan...";
-
-      try {
-        const id = document.getElementById("meetingId").value.trim();
-        const nama_meeting = document.getElementById("nama_meeting").value.trim();
-        const tanggal_acara = document.getElementById("tanggal_acara").value;
-        const ruang_rapat = document.getElementById("ruang_rapat").value.trim();
-        const kategori = document.getElementById("kategori").value.trim() || null;
-        const paparan_bapperida = document.getElementById("paparan_bapperida").value.trim() || null;
-        const video_link = document.getElementById("video_link").value.trim() || null;
-        const notulen_link = document.getElementById("notulen_link").value.trim() || null;
-        const notulen_teks = document.getElementById("notulen_teks").value.trim() || null;
-        const paparan_lainnya = getPaparanLainnyaFromForm();
-
-        const existingData = id ? meetingsCache.find((m) => String(m.id) === String(id)) : null;
-        let status_pdf = existingData?.status_pdf || null;
-        let pdf_file_id = existingData?.pdf_file_id || null;
-        let pdf_name = existingData?.pdf_name || null;
-
-        const pdfInput = document.getElementById("pdfFile");
-        const pdfFile = pdfInput.files && pdfInput.files[0];
-
-        if (pdfFile) {
-          btn.textContent = "Mengirim PDF ke Telegram...";
-          const caption = `${nama_meeting} (${tanggal_acara}) - ${ruang_rapat}`;
-          const uploaded = await uploadPdfToWorker(pdfFile, caption);
-          status_pdf = uploaded.status_pdf;
-          pdf_file_id = uploaded.file_id;
-          pdf_name = uploaded.file_name;
-        }
-
-        btn.textContent = "Menyimpan ke Database...";
-        const payload = {
-          nama_meeting,
-          tanggal_acara,
-          ruang_rapat,
-          kategori,
-          paparan_bapperida,
-          paparan_lainnya,
-          notulen_teks,
-          notulen_link,
-          video_link,
-          status_pdf,
-          pdf_file_id,
-          pdf_name,
-        };
-
-        let dbError = null;
-        if (id) {
-          const res = await supabaseClient.from("meetings").update(payload).eq("id", id);
-          dbError = res.error;
-        } else {
-          const res = await supabaseClient.from("meetings").insert([payload]);
-          dbError = res.error;
-        }
-
-        if (dbError) {
-          throw new Error("Gagal menyimpan ke Supabase: " + dbError.message);
-        }
-
-        closeFormModal();
-        showAlert("Data meeting berhasil disimpan.", "success");
-        await loadMeetings();
-      } catch (err) {
-        showAlert(err.message || "Terjadi kesalahan saat menyimpan.", "error");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Simpan Data";
-      }
-    }
-
-    (async function start() {
-      await initAuth();
-      await loadMeetings();
-    })();
-  </script>
+    const table = supabaseClient.from("meetings");
+    const { error } = id ? await table.update(payload).eq("id", id) : await table.insert([payload]);
+    if (error) throw new Error("Gagal menyimpan ke Supabase: " + error.message);
+    closeFormModal();
+    showAlert("Data meeting berhasil disimpan.", "success");
+    await loadMeetings();
+  } catch (err) {
+    alert(err.message || "Terjadi kesalahan saat menyimpan.");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Simpan Data";
+  }
+}
+
+(async function start() {
+  await initAuth();
+  await loadMeetings();
+})();
+</script>
 </body>
 </html>
