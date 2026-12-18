@@ -1,3 +1,6 @@
+Berikut file HTML lengkap siap *copy* yang sudah menggabungkan patch frontend (upload foto tetap lewat `document` agar tidak ditolak Worker yang masih mengecek field `document`, serta error ditampilkan lewat `showAlert` di halaman bukan `alert()` polos) plus seluruh perbaikan sebelumnya (1 ikon foto dengan menu Lihat/Download Semua Foto, *custom combobox*, *card* informasi modern, dan *hover* gradasi bergerak).
+
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -750,6 +753,7 @@ function showAlert(message, type = "info") {
   $("statusAlert").className = `p-3.5 rounded-2xl text-sm font-medium ${styles[type]}`;
   $("statusAlert").textContent = message;
   $("statusAlert").classList.remove("hidden");
+  $("statusAlert").scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
 /* ---------- Custom Combobox Riwayat ---------- */
@@ -1008,14 +1012,14 @@ function closeLoginModal() {
 
 async function handleLogin(e) {
   e.preventDefault();
-  if (!turnstileToken) return alert("Selesaikan verifikasi keamanan (CAPTCHA) terlebih dahulu.");
+  if (!turnstileToken) return showAlert("Selesaikan verifikasi keamanan (CAPTCHA) terlebih dahulu.", "error");
   const btn = $("btnLoginSubmit"); btn.disabled = true; btn.textContent = "Memproses...";
   const { data, error } = await supabaseClient.auth.signInWithPassword({
     email: $("loginEmail").value.trim(), password: $("loginPassword").value, options: { captchaToken: turnstileToken },
   });
   turnstileToken = ""; window.turnstile.reset(turnstileWidgetId);
   btn.disabled = false; btn.textContent = "Masuk";
-  if (error) return alert("Login gagal: " + error.message);
+  if (error) return showAlert("Login gagal: " + error.message, "error");
   localStorage.setItem(LOGIN_TIME_KEY, Date.now().toString());
   currentSession = data.session; updateAdminUI(); renderMeetings(); closeLoginModal();
   showAlert("Berhasil login sebagai Admin (sesi berlaku maksimal 12 jam).", "success");
@@ -1078,7 +1082,6 @@ function renderPaparanRow(m) {
     ? `<a href="${escapeHtml(v)}" target="_blank" rel="noopener noreferrer" title="Video Rapat" class="icon-box box-vid">${ICONS.vid}</a>`
     : `<button type="button" data-doc-trigger="1" onclick="openEmptyIconPopover(event, 'Tidak ada data')" title="Video Rapat" class="icon-box box-vid">${ICONS.vid}</button>`);
 
-  // Selalu 1 ikon foto saja; saat diklik muncul pilihan Lihat Semua Foto / Download Semua Foto
   boxes.push(`<button type="button" data-doc-trigger="1" onclick="openPhotoPopover(event, '${m.id}')" title="Foto Kegiatan" class="icon-box box-photo">${ICONS.photo}</button>`);
 
   return `<div class="row-icons">${boxes.join("")}</div>`;
@@ -1314,13 +1317,13 @@ async function sendCardToTelegram(cardText, meta = {}) {
 }
 
 async function kirimUlangCardTelegram(btn) {
-  if (!(await enforceSessionTimeout())) return alert("Login admin diperlukan untuk mengirim ke Telegram.");
+  if (!(await enforceSessionTimeout())) return showAlert("Login admin diperlukan untuk mengirim ke Telegram.", "error");
   const prev = btn.textContent; btn.disabled = true; btn.textContent = "Mengirim...";
   try {
     await sendCardToTelegram(teksWA, activeCardMeta || {});
     btn.textContent = "✓ Terkirim";
   } catch (err) {
-    alert(err.message || "Gagal mengirim card ke Telegram.");
+    showAlert(err.message || "Gagal mengirim card ke Telegram.", "error");
     btn.textContent = prev;
   } finally {
     btn.disabled = false;
@@ -1480,6 +1483,7 @@ async function saveMeeting(e) {
   e.preventDefault();
   if (!(await enforceSessionTimeout())) return showAlert("Sesi admin telah berakhir. Silakan login kembali.", "error");
   const btn = $("btnSaveMeeting"); btn.disabled = true; btn.textContent = "Menyimpan...";
+  let stage = "Menyiapkan data";
   try {
     const id = $("meetingId").value;
     const payload = {};
@@ -1487,6 +1491,7 @@ async function saveMeeting(e) {
 
     const mainFile = $("pdfFile").files[0];
     if (mainFile) {
+      stage = "Upload PDF Materi 1";
       btn.textContent = "Mengirim PDF Materi 1...";
       const up = await uploadFileToWorker(mainFile, `${payload.nama_meeting} (${payload.tanggal_acara}) - Materi 1`, "document");
       payload.pdf_name = up.file_name; payload.pdf_file_id = up.file_id; payload.status_pdf = `Terkirim ke Telegram (${up.file_name})`;
@@ -1501,6 +1506,7 @@ async function saveMeeting(e) {
       const extraFile = r.querySelector(".paparan-pdf-file").files[0];
       let pdfFileId = r.dataset.pdfFileId || "", pdfName = r.dataset.pdfName || "";
       if (extraFile) {
+        stage = `Upload PDF Materi ${i + 2}`;
         btn.textContent = `Mengirim PDF Materi ${i + 2}...`;
         const up = await uploadFileToWorker(extraFile, `${payload.nama_meeting} (${payload.tanggal_acara}) - ${judul || `Materi ${i + 2}`}`, "document");
         pdfFileId = up.file_id; pdfName = up.file_name;
@@ -1517,14 +1523,17 @@ async function saveMeeting(e) {
       const photoFile = r.querySelector(".photo-file-input").files[0];
       let fileId = r.dataset.fileId || "", fileName = r.dataset.fileName || "";
       if (photoFile) {
+        stage = `Upload Foto ${i + 1}/${photoRows.length}`;
         btn.textContent = `Mengirim Foto ${i + 1}/${photoRows.length}...`;
-        const up = await uploadFileToWorker(photoFile, `${payload.nama_meeting} (${payload.tanggal_acara}) - ${caption || `Foto ${i + 1}`}`, "photo");
+        // Patch sementara: kirim sebagai "document" agar lolos Worker yang masih mewajibkan field document
+        const up = await uploadFileToWorker(photoFile, `${payload.nama_meeting} (${payload.tanggal_acara}) - ${caption || `Foto ${i + 1}`}`, "document");
         fileId = up.file_id; fileName = up.file_name;
       }
       if (fileId) photosPayload.push({ file_id: fileId, file_name: fileName, caption });
     }
     payload.foto_kegiatan = photosPayload;
 
+    stage = "Simpan ke Supabase";
     const table = supabaseClient.from("meetings");
     const { data: savedRows, error } = id
       ? await table.update(payload).eq("id", id).select().single()
@@ -1545,7 +1554,9 @@ async function saveMeeting(e) {
     }
     await loadMeetings();
   } catch (err) {
-    alert(err.message || "Terjadi kesalahan saat menyimpan.");
+    console.error("[saveMeeting error]", stage, err);
+    closeFormModal();
+    showAlert(`Gagal saat ${stage}: ${err.message || "Terjadi kesalahan."}`, "error");
   } finally {
     btn.disabled = false;
     btn.textContent = "Simpan & Kirim Card";
@@ -1560,3 +1571,4 @@ async function saveMeeting(e) {
 </script>
 </body>
 </html>
+```
