@@ -33,39 +33,21 @@
     margin: 0;
   }
 
-  :focus-visible {
-    outline: 2px solid var(--teal);
-    outline-offset: 2px;
-  }
+  :focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 
   #sidebar {
     background: linear-gradient(180deg, #167a93 0%, #115e73 58%, #0d495b 100%);
     color: #d8f1f5;
     box-shadow: 8px 0 28px -14px rgba(13, 73, 91, 0.42);
   }
-
   #sidebar nav a {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 11px 14px;
-    border-radius: 12px;
-    font-size: 13.5px;
-    font-weight: 500;
-    color: #d4eff4;
-    text-decoration: none;
-    transition: all 0.16s ease;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 11px 14px; border-radius: 12px; font-size: 13.5px; font-weight: 500;
+    color: #d4eff4; text-decoration: none; transition: all 0.16s ease;
   }
-
-  #sidebar nav a:hover {
-    background: rgba(255, 255, 255, 0.14);
-    color: #ffffff;
-  }
-
+  #sidebar nav a:hover { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
   #sidebar nav a[href="#arsip-meeting"] {
-    background: rgba(255, 255, 255, 0.97);
-    color: var(--teal-dark);
-    font-weight: 700;
+    background: rgba(255, 255, 255, 0.97); color: var(--teal-dark); font-weight: 700;
     box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.25);
   }
 
@@ -76,13 +58,10 @@
   }
 
   .ui-card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 20px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 20px;
     box-shadow: 0 10px 26px -18px rgba(15, 23, 42, 0.18);
   }
 
-  /* Tombol dengan gradasi bergerak saat hover */
   @keyframes gradShift {
     0% { background-position: 0% 50%; }
     50% { background-position: 100% 50%; }
@@ -90,200 +69,96 @@
   }
 
   .btn {
-    font-size: 12.5px;
-    font-weight: 600;
-    padding: 8px 14px;
-    border-radius: 12px;
+    font-size: 12.5px; font-weight: 600; padding: 8px 14px; border-radius: 12px;
     border: 1px solid #d5e3ec;
     background: linear-gradient(120deg, #ffffff 0%, #eef7fa 50%, #dff1f6 100%);
-    background-size: 220% 220%;
-    background-position: 0% 50%;
-    color: var(--ink);
-    cursor: pointer;
+    background-size: 220% 220%; background-position: 0% 50%;
+    color: var(--ink); cursor: pointer;
     transition: transform 0.18s ease, box-shadow 0.22s ease, background-position 0.55s ease, border-color 0.2s ease;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    text-decoration: none;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none;
   }
-
   .btn:hover {
-    background-position: 100% 50%;
-    border-color: #67b6c5;
-    color: var(--teal-dark);
-    transform: translateY(-1px);
-    box-shadow: 0 8px 18px -10px rgba(18, 103, 125, 0.35);
+    background-position: 100% 50%; border-color: #67b6c5; color: var(--teal-dark);
+    transform: translateY(-1px); box-shadow: 0 8px 18px -10px rgba(18, 103, 125, 0.35);
     animation: gradShift 2.6s ease infinite;
   }
 
   .btn-teal {
     background: linear-gradient(120deg, #1ea1b5 0%, #147991 48%, #0ea5a4 100%);
-    background-size: 220% 220%;
-    background-position: 0% 50%;
-    border-color: transparent;
-    color: #ffffff;
+    background-size: 220% 220%; background-position: 0% 50%;
+    border-color: transparent; color: #ffffff;
     box-shadow: 0 8px 18px -8px rgba(18, 103, 125, 0.55);
   }
-
   .btn-teal:hover {
-    background-position: 100% 50%;
-    color: #ffffff;
-    transform: translateY(-1px);
+    background-position: 100% 50%; color: #ffffff; transform: translateY(-1px);
     box-shadow: 0 12px 24px -10px rgba(14, 165, 164, 0.65);
     animation: gradShift 2.2s ease infinite;
   }
 
   .btn-ghost-light {
     background: linear-gradient(120deg, rgba(255,255,255,0.16) 0%, rgba(165,243,252,0.28) 50%, rgba(255,255,255,0.22) 100%);
-    background-size: 220% 220%;
-    border: 1px solid rgba(255,255,255,0.34);
-    color: #ffffff;
+    background-size: 220% 220%; border: 1px solid rgba(255,255,255,0.34); color: #ffffff;
   }
-
   .btn-ghost-light:hover {
-    background-position: 100% 50%;
-    color: #ffffff;
-    border-color: rgba(255,255,255,0.7);
+    background-position: 100% 50%; color: #ffffff; border-color: rgba(255,255,255,0.7);
     animation: gradShift 2.4s ease infinite;
   }
 
   .in {
-    width: 100%;
-    border: 1px solid #d5e1ea;
-    border-radius: 13px;
-    padding: 10px 14px;
-    font-size: 13.5px;
-    background: linear-gradient(180deg, #ffffff 0%, #f7fafc 100%);
-    color: var(--ink);
-    transition: all 0.16s ease;
+    width: 100%; border: 1px solid #d5e1ea; border-radius: 13px; padding: 10px 14px; font-size: 13.5px;
+    background: linear-gradient(180deg, #ffffff 0%, #f7fafc 100%); color: var(--ink); transition: all 0.16s ease;
   }
-
   .in:focus {
-    background: #ffffff;
-    border-color: var(--teal);
-    box-shadow: 0 0 0 4px rgba(27, 138, 156, 0.14);
-    outline: none;
+    background: #ffffff; border-color: var(--teal);
+    box-shadow: 0 0 0 4px rgba(27, 138, 156, 0.14); outline: none;
   }
 
-  /* Custom Combobox Dropdown (pengganti datalist hitam) */
   .combo-wrap { position: relative; }
   .combo-menu {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: calc(100% + 5px);
-    z-index: 80;
-    background: #ffffff;
-    border: 1px solid #cfe0ea;
-    border-radius: 14px;
-    padding: 5px;
-    max-height: 196px;
-    overflow-y: auto;
-    box-shadow: 0 18px 34px -12px rgba(15, 23, 42, 0.22);
+    position: absolute; left: 0; right: 0; top: calc(100% + 5px); z-index: 80;
+    background: #ffffff; border: 1px solid #cfe0ea; border-radius: 14px; padding: 5px;
+    max-height: 196px; overflow-y: auto; box-shadow: 0 18px 34px -12px rgba(15, 23, 42, 0.22);
   }
   .combo-item {
-    width: 100%;
-    text-align: left;
-    padding: 8px 11px;
-    border-radius: 10px;
-    border: 0;
-    background: transparent;
-    color: #0f172a;
-    font-size: 12.5px;
-    font-weight: 600;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    transition: background 0.15s ease, color 0.15s ease;
+    width: 100%; text-align: left; padding: 8px 11px; border-radius: 10px; border: 0;
+    background: transparent; color: #0f172a; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between;
   }
-  .combo-item:hover {
-    background: linear-gradient(90deg, #e4f4f7 0%, #dcfce7 100%);
-    color: var(--teal-dark);
-  }
+  .combo-item:hover { background: linear-gradient(90deg, #e4f4f7 0%, #dcfce7 100%); color: var(--teal-dark); }
 
-  .lbl {
-    display: block;
-    font-size: 11.5px;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    color: #334155;
-    margin-bottom: 6px;
-  }
-
+  .lbl { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em; color: #334155; margin-bottom: 6px; }
   .form-section {
     background: linear-gradient(180deg, #f9fcfe 0%, #f3f8fb 100%);
-    border: 1px solid #dce8f0;
-    border-radius: 20px;
-    padding: 16px 18px;
+    border: 1px solid #dce8f0; border-radius: 20px; padding: 16px 18px;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
   }
 
   .dropzone-box {
-    position: relative;
-    border: 1.5px dashed #9fcad4;
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.92);
-    padding: 13px 15px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    cursor: pointer;
-    transition: all 0.16s ease;
+    position: relative; border: 1.5px dashed #9fcad4; border-radius: 16px;
+    background: rgba(255, 255, 255, 0.92); padding: 13px 15px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    cursor: pointer; transition: all 0.16s ease;
   }
-
-  .dropzone-box:hover,
-  .dropzone-box.is-dragover {
-    border-color: var(--teal);
-    background: linear-gradient(120deg, #eaf7fa 0%, #eefcf6 100%);
+  .dropzone-box:hover, .dropzone-box.is-dragover {
+    border-color: var(--teal); background: linear-gradient(120deg, #eaf7fa 0%, #eefcf6 100%);
     box-shadow: 0 0 0 4px rgba(27, 138, 156, 0.12);
   }
+  .dropzone-box input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
 
-  .dropzone-box input[type="file"] {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    cursor: pointer;
-    width: 100%;
-    height: 100%;
-  }
-
-  @keyframes heroGradientFlow {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-  }
-  @keyframes heroOrbFloat {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    50% { transform: translate(-14px, 12px) scale(1.08); }
-  }
-  @keyframes heroOrbFloatAlt {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    50% { transform: translate(16px, -10px) scale(1.12); }
-  }
+  @keyframes heroGradientFlow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+  @keyframes heroOrbFloat { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-14px, 12px) scale(1.08); } }
+  @keyframes heroOrbFloatAlt { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(16px, -10px) scale(1.12); } }
   @keyframes heroShimmerSweep {
     0% { transform: translateX(-140%) skewX(-22deg); opacity: 0; }
-    20% { opacity: 0.45; }
-    50% { opacity: 0.65; }
-    80% { opacity: 0.35; }
+    20% { opacity: 0.45; } 50% { opacity: 0.65; } 80% { opacity: 0.35; }
     100% { transform: translateX(260%) skewX(-22deg); opacity: 0; }
   }
-  @keyframes refreshSpinOnce {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-  }
+  @keyframes refreshSpinOnce { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
   .hero-banner {
     background: linear-gradient(125deg, #12677d 0%, #1b8a9e 38%, #28adc0 72%, #15738b 100%);
-    background-size: 180% 180%;
-    animation: heroGradientFlow 11s ease-in-out infinite;
-    border-radius: 22px;
-    color: #ffffff;
-    padding: 22px 24px;
-    position: relative;
-    overflow: hidden;
+    background-size: 180% 180%; animation: heroGradientFlow 11s ease-in-out infinite;
+    border-radius: 22px; color: #ffffff; padding: 22px 24px; position: relative; overflow: hidden;
     box-shadow: 0 16px 32px -16px rgba(18, 103, 125, 0.5);
   }
   .hero-orb-main {
@@ -306,8 +181,7 @@
   .btn-refresh-anim.is-spinning .refresh-icon { animation: refreshSpinOnce 0.75s linear infinite; }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero-banner, .hero-orb-main, .hero-orb-sub, .hero-shimmer,
-    .btn, .btn-refresh-anim.is-spinning .refresh-icon { animation: none !important; }
+    .hero-banner, .hero-orb-main, .hero-orb-sub, .hero-shimmer, .btn, .btn-refresh-anim.is-spinning .refresh-icon { animation: none !important; }
   }
 
   .filter-bar { background: #ffffff; border: 1px solid var(--line); border-radius: 20px; padding: 15px 18px; box-shadow: 0 8px 20px -16px rgba(15, 23, 42, 0.14); }
@@ -349,7 +223,7 @@
   .cal-dot { width: 5px; height: 5px; border-radius: 999px; }
 
   .mini-popover {
-    position: fixed; z-index: 60; min-width: 184px; background: #ffffff; border: 1px solid #dbe4ec;
+    position: fixed; z-index: 60; min-width: 196px; background: #ffffff; border: 1px solid #dbe4ec;
     border-radius: 15px; padding: 6px; box-shadow: 0 18px 34px -12px rgba(15, 23, 42, 0.25); display: flex; flex-direction: column; gap: 2px;
   }
   .mini-pop-item {
@@ -393,61 +267,30 @@
   .d-link b { color: var(--teal-dark); font-size: 12px; }
   .d-note { background: #f8fbfd; border: 1px solid var(--line); border-radius: 14px; padding: 14px; white-space: pre-line; overflow-wrap: anywhere; font-size: 13px; color: #334155; }
 
-  /* Card Informasi Modern (Terang & Elegan) */
   .modern-share-card {
-    border-radius: 22px;
-    border: 1px solid #cce3ec;
+    border-radius: 22px; border: 1px solid #cce3ec;
     background: linear-gradient(180deg, #ffffff 0%, #f5fafc 100%);
-    overflow: hidden;
-    box-shadow: 0 18px 34px -22px rgba(18, 92, 114, 0.35);
+    overflow: hidden; box-shadow: 0 18px 34px -22px rgba(18, 92, 114, 0.35);
   }
-  .modern-share-head {
-    background: linear-gradient(125deg, #12677d 0%, #1b8a9c 55%, #0ea5a4 100%);
-    color: #ffffff;
-    padding: 16px 18px;
-  }
-  .modern-share-body {
-    padding: 16px 18px;
-    space-y: 12px;
-  }
-  .modern-meta-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-  .modern-meta-chip {
-    background: #ffffff;
-    border: 1px solid #e1edf3;
-    border-radius: 12px;
-    padding: 8px 11px;
-    font-size: 11.5px;
-  }
+  .modern-share-head { background: linear-gradient(125deg, #12677d 0%, #1b8a9c 55%, #0ea5a4 100%); color: #ffffff; padding: 16px 18px; }
+  .modern-share-body { padding: 16px 18px; }
+  .modern-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .modern-meta-chip { background: #ffffff; border: 1px solid #e1edf3; border-radius: 12px; padding: 8px 11px; font-size: 11.5px; }
   .modern-note-box {
-    background: #ffffff;
-    border: 1px solid #dce8f0;
-    border-left: 4px solid #1b8a9c;
-    border-radius: 14px;
-    padding: 12px 14px;
-    font-size: 12.5px;
-    line-height: 1.6;
-    color: #1e293b;
-    white-space: pre-line;
-    overflow-wrap: anywhere;
-    max-height: 220px;
-    overflow-y: auto;
+    background: #ffffff; border: 1px solid #dce8f0; border-left: 4px solid #1b8a9c; border-radius: 14px;
+    padding: 12px 14px; font-size: 12.5px; line-height: 1.6; color: #1e293b;
+    white-space: pre-line; overflow-wrap: anywhere; max-height: 220px; overflow-y: auto;
   }
 
   .d-salin {
     background: linear-gradient(120deg, #10b981 0%, #059669 50%, #0d9488 100%);
-    background-size: 220% 220%;
-    color: #ffffff; font-weight: 700; padding: 11px 18px; border-radius: 13px;
+    background-size: 220% 220%; color: #ffffff; font-weight: 700; padding: 11px 18px; border-radius: 13px;
     border: 0; cursor: pointer; box-shadow: 0 10px 20px -10px rgba(5, 150, 105, 0.65);
     transition: all 0.25s ease; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
   }
   .d-salin:hover { background-position: 100% 50%; transform: translateY(-1px); animation: gradShift 2.2s ease infinite; }
 
-  .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
+  .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
   .photo-thumb { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid #dbe4ec; background: #f1f5f9; aspect-ratio: 4 / 3; }
   .photo-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 </style>
@@ -455,7 +298,6 @@
 <body>
 <div id="sidebarOverlay" onclick="toggleSidebar(false)" class="hidden fixed inset-0 bg-slate-900/40 z-30 lg:hidden"></div>
 
-<!-- Sidebar Teal -->
 <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 p-5 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
   <div class="flex items-center justify-between pb-5 mb-5 border-b border-white/15">
     <div class="flex items-center gap-3 min-w-0">
@@ -501,7 +343,6 @@
   </div>
 </aside>
 
-<!-- Area Utama -->
 <div class="app-shell lg:pl-64 min-h-screen flex flex-col">
   <header class="sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b border-[#e6edf3] px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
     <div class="flex items-center gap-3 flex-1 min-w-0 max-w-xl">
@@ -546,7 +387,6 @@
         </div>
       </section>
 
-      <!-- Filter Bulan, Tahun, Kategori, Ruangan -->
       <section class="filter-bar space-y-3" aria-label="Filter Arsip Rapat">
         <div class="flex items-center justify-between gap-2">
           <span class="text-xs font-bold text-slate-700">Filter Arsip</span>
@@ -642,10 +482,9 @@
   </main>
 </div>
 
-<!-- Pop-up Kecil Melayang -->
 <div id="miniDocPopover" class="mini-popover hidden" role="menu"></div>
 
-<!-- Modal Detail Rapat -->
+<!-- Modal Detail & Galeri Foto -->
 <div id="detailModal" class="modal hidden flex">
   <div class="panel space-y-4">
     <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3.5">
@@ -662,7 +501,7 @@
   </div>
 </div>
 
-<!-- Modal Card Informasi Rapat (Modern Receipt Card) -->
+<!-- Modal Card Informasi Rapat -->
 <div id="copyCardModal" class="modal hidden flex">
   <div class="panel !max-w-xl space-y-4">
     <div class="flex items-start justify-between gap-3">
@@ -685,11 +524,6 @@
         <div id="copyCardPreview" class="modern-note-box"></div>
         <div id="copyCardLinks" class="space-y-1.5"></div>
       </div>
-    </div>
-
-    <div id="copyCardPhotos" class="hidden space-y-2">
-      <div class="d-judul !mb-1">Foto Kegiatan Terlampir</div>
-      <div id="copyCardPhotosGrid" class="photo-grid"></div>
     </div>
 
     <div class="flex flex-col sm:flex-row gap-2.5 justify-end pt-1">
@@ -750,7 +584,6 @@
         </div>
       </div>
 
-      <!-- Materi 1 -->
       <div class="form-section space-y-3">
         <div class="flex items-center justify-between gap-2">
           <span class="text-xs font-extrabold text-[#125c72]">Materi 1 (Paparan Utama) &amp; File PDF</span>
@@ -769,4 +602,961 @@
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
                 </span>
                 <div class="min-w-0">
-                  <div id="mainPdfLabel
+                  <div id="mainPdfLabel" class="text-xs font-bold text-slate-700 truncate">Tarik PDF ke sini atau klik pilih</div>
+                  <div id="currentPdfStatus" class="text-[11px] text-slate-400 truncate">Belum ada file PDF dipilih</div>
+                </div>
+              </div>
+              <span class="text-[11px] font-bold text-[#125c72] shrink-0">PDF</span>
+              <input id="pdfFile" type="file" accept="application/pdf">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section space-y-3">
+        <div class="flex justify-between items-center gap-2">
+          <div>
+            <span class="lbl !mb-0">Materi Tambahan &amp; Drag-and-Drop PDF</span>
+            <p class="text-[11px] text-slate-500">Semua materi memakai ikon dokumen seragam; baris kosong tetap bisa dilewati.</p>
+          </div>
+          <button type="button" onclick="addPaparanRow()" class="btn btn-teal !py-1.5 !px-3 !text-xs shrink-0">+ Tambah Materi</button>
+        </div>
+        <div id="paparanLainnyaContainer" class="space-y-2.5"></div>
+      </div>
+
+      <div class="form-section space-y-3">
+        <div class="flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <span class="lbl !mb-0">Foto Kegiatan (Custom Jumlah &rarr; Telegram)</span>
+            <p class="text-[11px] text-slate-500">Bisa pilih banyak foto sekaligus atau tambah slot foto satuan; tersimpan di <code class="text-[#125c72]">foto_kegiatan</code>.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="btn !py-1.5 !px-3 !text-xs cursor-pointer">
+              + Pilih Banyak Foto
+              <input id="bulkPhotosInput" type="file" accept="image/*" multiple class="hidden" onchange="handleBulkPhotosPicked(this)">
+            </label>
+            <button type="button" onclick="addPhotoRow()" class="btn btn-teal !py-1.5 !px-3 !text-xs">+ Slot Foto</button>
+          </div>
+        </div>
+        <div id="photoDropzone" class="dropzone-box">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            </span>
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-slate-700 truncate">Tarik 1 atau beberapa foto kegiatan ke sini</div>
+              <div class="text-[11px] text-slate-400 truncate">JPG, PNG, WEBP — otomatis diunggah ke Telegram saat simpan</div>
+            </div>
+          </div>
+          <span class="text-[11px] font-bold text-indigo-700 shrink-0">MULTI FOTO</span>
+          <input type="file" accept="image/*" multiple onchange="handleBulkPhotosPicked(this)">
+        </div>
+        <div id="fotoKegiatanContainer" class="space-y-2.5"></div>
+      </div>
+
+      <div class="form-section space-y-4">
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label for="video_link" class="lbl">Link Video Rapat <span class="text-slate-400 font-normal">(boleh dikosongkan)</span></label>
+            <input id="video_link" type="url" class="in" placeholder="Kosongkan jika belum ada video">
+          </div>
+          <div>
+            <label for="notulen_link" class="lbl">Link Notulen Eksternal <span class="text-slate-400 font-normal">(boleh dikosongkan)</span></label>
+            <input id="notulen_link" type="url" class="in" placeholder="Kosongkan jika belum ada link notulen">
+          </div>
+        </div>
+        <div>
+          <label for="notulen_teks" class="lbl">Ringkasan Notulen</label>
+          <textarea id="notulen_teks" rows="4" class="in" placeholder="Tulis poin penting hasil rapat..."></textarea>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeFormModal()" class="btn">Batal</button>
+        <button type="submit" id="btnSaveMeeting" class="btn btn-teal">Simpan &amp; Kirim Card</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+const SUPABASE_URL = "https://awufrvovmmfnxrvmqthl.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_a2TXbvvWGYSvzMxx3EfGMw_ox6dLE8K";
+const TELEGRAM_WORKER_URL = "https://notes-meeting-pdf-worker.uploadfilesementara.workers.dev/";
+const TURNSTILE_SITE_KEY = "0x4AAAAAAGyQJoSOH78TC-fT";
+const SESSION_MAX_MS = 12 * 60 * 60 * 1000;
+const LOGIN_TIME_KEY = "admin_login_time";
+const LOCAL_HISTORY_KEY = "arsip_meeting_field_history_v1";
+
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+let currentSession = null;
+let meetingsCache = [];
+let currentFilteredMeetings = [];
+let turnstileWidgetId = null;
+let turnstileToken = "";
+let teksWA = "";
+let activeCardMeta = null;
+let selectedDateFilter = "";
+let calendarCursor = new Date();
+let historyCache = { rooms: [], categories: [] };
+
+const $ = (id) => document.getElementById(id);
+const isUrl = (v) => /^https?:\/\//i.test(String(v || "").trim());
+
+const PALETTE = [
+  { bg: "#e0f2fe", text: "#0369a1", dot: "#0284c7" },
+  { bg: "#dcfce7", text: "#15803d", dot: "#16a34a" },
+  { bg: "#fef3c7", text: "#b45309", dot: "#d97706" },
+  { bg: "#fce7f3", text: "#be185d", dot: "#db2777" },
+  { bg: "#ede9fe", text: "#6d28d9", dot: "#7c3aed" },
+  { bg: "#ffedd5", text: "#c2410c", dot: "#ea580c" },
+];
+
+function getCategoryStyle(categoryName) {
+  const key = String(categoryName || "Umum").trim().toLowerCase();
+  let hash = 0;
+  for (let i = 0; i < key.length; i += 1) hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
+  return PALETTE[hash % PALETTE.length];
+}
+
+const ICONS = {
+  doc: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>`,
+  vid: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>`,
+  photo: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>`,
+  eye: `<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>`,
+  download: `<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/></svg>`,
+  ext: `<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>`,
+  copy: `<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>`,
+  edit: `<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>`,
+  trash: `<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>`,
+};
+
+function toggleSidebar(open) {
+  $("sidebar").classList.toggle("-translate-x-full", !open);
+  $("sidebarOverlay").classList.toggle("hidden", !open);
+}
+
+function escapeHtml(str) {
+  return String(str || "").replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#039;");
+}
+
+function showAlert(message, type = "info") {
+  const styles = {
+    info: "bg-[#e6f4f6] text-[#166a82] border border-[#c5e6ec]",
+    success: "bg-emerald-50 text-emerald-800 border border-emerald-200",
+    error: "bg-rose-50 text-rose-800 border border-rose-200",
+  };
+  $("statusAlert").className = `p-3.5 rounded-2xl text-sm font-medium ${styles[type]}`;
+  $("statusAlert").textContent = message;
+  $("statusAlert").classList.remove("hidden");
+}
+
+/* ---------- Custom Combobox Riwayat ---------- */
+function readLocalHistory() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(LOCAL_HISTORY_KEY) || "{}");
+    return {
+      rooms: Array.isArray(raw.rooms) ? raw.rooms : [],
+      categories: Array.isArray(raw.categories) ? raw.categories : [],
+    };
+  } catch { return { rooms: [], categories: [] }; }
+}
+
+function saveLocalHistory(room, category) {
+  const current = readLocalHistory();
+  const addUnique = (arr, val) => {
+    const clean = String(val || "").trim();
+    if (!clean) return arr;
+    return [clean, ...arr.filter((item) => item.toLowerCase() !== clean.toLowerCase())].slice(0, 30);
+  };
+  const updated = { rooms: addUnique(current.rooms, room), categories: addUnique(current.categories, category) };
+  try { localStorage.setItem(LOCAL_HISTORY_KEY, JSON.stringify(updated)); } catch {}
+  syncHistoryCache();
+}
+
+function syncHistoryCache() {
+  const local = readLocalHistory();
+  const roomsMap = new Map(), catsMap = new Map();
+  local.rooms.forEach((r) => roomsMap.set(r.toLowerCase(), r));
+  local.categories.forEach((c) => catsMap.set(c.toLowerCase(), c));
+  meetingsCache.forEach((m) => {
+    const r = String(m.ruang_rapat || "").trim();
+    const c = String(m.kategori || "").trim();
+    if (r && !roomsMap.has(r.toLowerCase())) roomsMap.set(r.toLowerCase(), r);
+    if (c && !catsMap.has(c.toLowerCase())) catsMap.set(c.toLowerCase(), c);
+  });
+  historyCache = {
+    rooms: [...roomsMap.values()].sort((a, b) => a.localeCompare(b, "id")),
+    categories: [...catsMap.values()].sort((a, b) => a.localeCompare(b, "id")),
+  };
+}
+
+function openComboMenu(kind) {
+  renderComboMenu(kind);
+  const menu = kind === "ruang" ? $("comboMenuRuang") : $("comboMenuKategori");
+  menu.classList.remove("hidden");
+}
+
+function renderComboMenu(kind) {
+  const isRoom = kind === "ruang";
+  const input = isRoom ? $("ruang_rapat") : $("kategori");
+  const menu = isRoom ? $("comboMenuRuang") : $("comboMenuKategori");
+  const items = isRoom ? historyCache.rooms : historyCache.categories;
+  const q = input.value.trim().toLowerCase();
+  const matches = q ? items.filter((v) => v.toLowerCase().includes(q)) : items;
+
+  if (!matches.length) {
+    menu.innerHTML = `<div class="px-3 py-2 text-xs text-slate-400">Ketik nilai baru untuk disimpan otomatis.</div>`;
+    return;
+  }
+  menu.innerHTML = matches.map((val) => `
+    <button type="button" class="combo-item" onmousedown="event.preventDefault(); pickComboValue('${kind}', '${escapeHtml(val)}')">
+      <span>${escapeHtml(val)}</span>
+      <span class="text-[10px] text-[#166a82]">Riwayat</span>
+    </button>
+  `).join("");
+}
+
+function pickComboValue(kind, val) {
+  if (kind === "ruang") {
+    $("ruang_rapat").value = val;
+    $("comboMenuRuang").classList.add("hidden");
+  } else {
+    $("kategori").value = val;
+    $("comboMenuKategori").classList.add("hidden");
+  }
+}
+
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".combo-wrap")) {
+    $("comboMenuRuang")?.classList.add("hidden");
+    $("comboMenuKategori")?.classList.add("hidden");
+  }
+  const pop = $("miniDocPopover");
+  if (!pop.classList.contains("hidden") && !pop.contains(e.target) && !e.target.closest("[data-doc-trigger]")) closeMiniPopover();
+});
+
+/* ---------- Pop-up Kecil Melayang ---------- */
+function closeMiniPopover() { $("miniDocPopover").classList.add("hidden"); }
+
+function positionPopover(trigger) {
+  const pop = $("miniDocPopover");
+  pop.classList.remove("hidden");
+  const rect = trigger.getBoundingClientRect();
+  const popRect = pop.getBoundingClientRect();
+  pop.style.left = `${Math.min(Math.max(12, rect.left), window.innerWidth - popRect.width - 12)}px`;
+  pop.style.top = `${Math.min(rect.bottom + 6, window.innerHeight - popRect.height - 12)}px`;
+}
+
+function normalizeFileId(rawId) {
+  const s = String(rawId || "").trim();
+  if (!s) return "";
+  if (/^https?:\/\//i.test(s)) {
+    try {
+      const u = new URL(s);
+      return u.searchParams.get("file_id") || s;
+    } catch { return s; }
+  }
+  return s;
+}
+
+function getFileUrlsById(rawId, fileName = "dokumen.pdf") {
+  const fileId = normalizeFileId(rawId);
+  if (!fileId) return null;
+  if (/^https?:\/\//i.test(fileId)) return { viewUrl: fileId, downloadUrl: fileId };
+  const base = TELEGRAM_WORKER_URL.replace(/\/+$/, "");
+  const query = `file_id=${encodeURIComponent(fileId)}&name=${encodeURIComponent(fileName || "dokumen.pdf")}`;
+  return { viewUrl: `${base}/?${query}&mode=view`, downloadUrl: `${base}/?${query}&mode=download` };
+}
+
+function openMiniDocPopover(ev, meetingId, pairIndex) {
+  ev.stopPropagation();
+  const m = meetingsCache.find((x) => String(x.id) === String(meetingId));
+  if (!m) return;
+  const item = getMaterialPdfPairs(m)[pairIndex] || { link: "", pdfFileId: "", pdfName: "" };
+  const canvaLink = isUrl(item.link) ? item.link : "";
+  const pdfUrls = item.pdfFileId ? getFileUrlsById(item.pdfFileId, item.pdfName) : null;
+  const pop = $("miniDocPopover");
+
+  if (!canvaLink && !pdfUrls) {
+    pop.innerHTML = `<div class="mini-pop-empty">Tidak ada data</div>`;
+  } else {
+    pop.innerHTML = `
+      ${canvaLink ? `<a href="${escapeHtml(canvaLink)}" target="_blank" rel="noopener noreferrer" onclick="closeMiniPopover()" class="mini-pop-item">${ICONS.eye}<span>Lihat</span></a>` : ""}
+      ${pdfUrls ? `<a href="${escapeHtml(pdfUrls.viewUrl)}" target="_blank" rel="noopener noreferrer" onclick="closeMiniPopover()" class="mini-pop-item">${ICONS.eye}<span>Lihat PDF</span></a>` : ""}
+      ${pdfUrls ? `<a href="${escapeHtml(pdfUrls.downloadUrl)}" onclick="closeMiniPopover()" class="mini-pop-item">${ICONS.download}<span>Download PDF</span></a>` : ""}
+    `;
+  }
+  positionPopover(ev.currentTarget);
+}
+
+function openPhotoPopover(ev, meetingId) {
+  ev.stopPropagation();
+  const m = meetingsCache.find((x) => String(x.id) === String(meetingId));
+  if (!m) return;
+  const photos = getPhotosList(m);
+  const pop = $("miniDocPopover");
+  if (!photos.length) {
+    pop.innerHTML = `<div class="mini-pop-empty">Tidak ada data</div>`;
+  } else {
+    pop.innerHTML = `
+      <button type="button" onclick="closeMiniPopover(); openPhotosGalleryModal('${m.id}')" class="mini-pop-item">${ICONS.eye}<span>Lihat Semua Foto (${photos.length})</span></button>
+      <button type="button" onclick="closeMiniPopover(); downloadAllPhotos('${m.id}')" class="mini-pop-item">${ICONS.download}<span>Download Semua Foto</span></button>
+    `;
+  }
+  positionPopover(ev.currentTarget);
+}
+
+function openEmptyIconPopover(ev, labelText) {
+  ev.stopPropagation();
+  const pop = $("miniDocPopover");
+  pop.innerHTML = `<div class="mini-pop-empty">${escapeHtml(labelText || "Tidak ada data")}</div>`;
+  positionPopover(ev.currentTarget);
+}
+
+async function downloadAllPhotos(meetingId) {
+  const m = meetingsCache.find((x) => String(x.id) === String(meetingId));
+  if (!m) return;
+  const photos = getPhotosList(m);
+  if (!photos.length) return showAlert("Tidak ada foto kegiatan untuk diunduh.", "info");
+
+  showAlert(`Mengunduh ${photos.length} foto kegiatan...`, "info");
+  for (let i = 0; i < photos.length; i += 1) {
+    const p = photos[i];
+    const fname = p.file_name || `foto-kegiatan-${i + 1}.jpg`;
+    const urls = p.file_id ? getFileUrlsById(p.file_id, fname) : { downloadUrl: p.url || "" };
+    if (!urls?.downloadUrl) continue;
+    const a = document.createElement("a");
+    a.href = urls.downloadUrl;
+    a.download = fname;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    await new Promise((r) => setTimeout(r, 320));
+  }
+  showAlert(`Selesai memicu unduhan ${photos.length} foto kegiatan.`, "success");
+}
+
+function openPhotosGalleryModal(meetingId) {
+  const m = meetingsCache.find((x) => String(x.id) === String(meetingId));
+  if (!m) return;
+  const photos = getPhotosList(m);
+  $("detailMeta").textContent = `${m.tanggal_acara || "-"} • Galeri Foto Kegiatan`;
+  $("detailTitle").textContent = m.nama_meeting || "Foto Kegiatan";
+  $("detailBody").innerHTML = `
+    <div class="flex items-center justify-between gap-2 flex-wrap">
+      <span class="d-judul !mb-0">Total ${photos.length} Foto</span>
+      <button type="button" onclick="downloadAllPhotos('${m.id}')" class="btn btn-teal !py-1.5 !px-3 !text-xs">${ICONS.download}<span>Download Semua Foto</span></button>
+    </div>
+    ${renderPhotosGalleryHtml(photos)}
+  `;
+  $("detailModal").classList.remove("hidden");
+}
+
+/* ---------- Auth ---------- */
+async function enforceSessionTimeout() {
+  const { data: { session } } = await supabaseClient.auth.getSession();
+  if (!session) { currentSession = null; updateAdminUI(); return false; }
+  const loginTime = Number(localStorage.getItem(LOGIN_TIME_KEY));
+  if (!loginTime || Date.now() - loginTime > SESSION_MAX_MS) {
+    localStorage.removeItem(LOGIN_TIME_KEY);
+    await supabaseClient.auth.signOut();
+    currentSession = null; updateAdminUI(); renderMeetings();
+    showAlert("Sesi admin telah berakhir (lebih dari 12 jam). Silakan login kembali.");
+    return false;
+  }
+  currentSession = session;
+  return true;
+}
+
+function updateAdminUI() {
+  const isAdmin = Boolean(currentSession);
+  ["adminBadge", "btnNewMeeting", "btnLogout"].forEach((id) => $(id).classList.toggle("hidden", !isAdmin));
+  $("btnLoginOpen").classList.toggle("hidden", isAdmin);
+}
+
+async function initAuth() {
+  await enforceSessionTimeout();
+  updateAdminUI();
+  supabaseClient.auth.onAuthStateChange((event, session) => {
+    if (event === "SIGNED_IN" && session && !localStorage.getItem(LOGIN_TIME_KEY)) localStorage.setItem(LOGIN_TIME_KEY, Date.now().toString());
+    if (event === "SIGNED_OUT") localStorage.removeItem(LOGIN_TIME_KEY);
+    currentSession = session; updateAdminUI(); renderMeetings();
+  });
+}
+
+function renderTurnstile() {
+  turnstileToken = "";
+  if (!window.turnstile) return;
+  if (turnstileWidgetId !== null) return window.turnstile.reset(turnstileWidgetId);
+  turnstileWidgetId = window.turnstile.render("#turnstileWidget", {
+    sitekey: TURNSTILE_SITE_KEY,
+    callback: (token) => (turnstileToken = token),
+    "expired-callback": () => (turnstileToken = ""),
+    "error-callback": () => (turnstileToken = ""),
+  });
+}
+
+function openLoginModal() { $("loginModal").classList.remove("hidden"); renderTurnstile(); }
+function closeLoginModal() {
+  $("loginModal").classList.add("hidden"); $("loginForm").reset(); turnstileToken = "";
+  if (window.turnstile && turnstileWidgetId !== null) window.turnstile.reset(turnstileWidgetId);
+}
+
+async function handleLogin(e) {
+  e.preventDefault();
+  if (!turnstileToken) return alert("Selesaikan verifikasi keamanan (CAPTCHA) terlebih dahulu.");
+  const btn = $("btnLoginSubmit"); btn.disabled = true; btn.textContent = "Memproses...";
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email: $("loginEmail").value.trim(), password: $("loginPassword").value, options: { captchaToken: turnstileToken },
+  });
+  turnstileToken = ""; window.turnstile.reset(turnstileWidgetId);
+  btn.disabled = false; btn.textContent = "Masuk";
+  if (error) return alert("Login gagal: " + error.message);
+  localStorage.setItem(LOGIN_TIME_KEY, Date.now().toString());
+  currentSession = data.session; updateAdminUI(); renderMeetings(); closeLoginModal();
+  showAlert("Berhasil login sebagai Admin (sesi berlaku maksimal 12 jam).", "success");
+}
+
+async function logoutAdmin() {
+  localStorage.removeItem(LOGIN_TIME_KEY); await supabaseClient.auth.signOut();
+  currentSession = null; updateAdminUI(); renderMeetings(); showAlert("Anda telah keluar dari mode Admin.");
+}
+
+/* ---------- Data & Render ---------- */
+async function loadMeetings() {
+  const refreshBtn = $("btnRefreshHero");
+  if (refreshBtn) refreshBtn.classList.add("is-spinning");
+  $("totalCount").textContent = "Memuat data...";
+  try {
+    const { data, error } = await supabaseClient.from("meetings").select("*")
+      .order("tanggal_acara", { ascending: false }).order("created_at", { ascending: false });
+    if (error) { $("totalCount").textContent = "0 data"; return showAlert("Gagal memuat data meetings: " + error.message, "error"); }
+    meetingsCache = data || [];
+    syncHistoryCache();
+    if (meetingsCache[0]?.tanggal_acara) {
+      const [y, m] = String(meetingsCache[0].tanggal_acara).split("-").map(Number);
+      if (y && m) calendarCursor = new Date(y, m - 1, 1);
+    }
+    renderMeetings({ syncCalendarToFirstMatch: true });
+  } finally {
+    if (refreshBtn) setTimeout(() => refreshBtn.classList.remove("is-spinning"), 400);
+  }
+}
+
+function getPhotosList(m) {
+  return Array.isArray(m.foto_kegiatan) ? m.foto_kegiatan.filter((p) => p && (p.file_id || p.url)) : [];
+}
+
+function getMaterialPdfPairs(m) {
+  const pairs = [{
+    label: "Materi 1 (Paparan Utama)",
+    link: String(m.paparan_bapperida || "").trim(),
+    pdfFileId: m.pdf_file_id || "",
+    pdfName: m.pdf_name || "materi-1.pdf",
+  }];
+  const extras = Array.isArray(m.paparan_lainnya) ? m.paparan_lainnya : [];
+  extras.forEach((p, idx) => {
+    const link = String(p.link || p.url || "").trim();
+    const label = String(p.judul || p.sumber || `Materi ${idx + 2}`).trim();
+    pairs.push({ label, link, pdfFileId: p.pdf_file_id || "", pdfName: p.pdf_name || `${label.toLowerCase().replace(/[^a-z0-9]+/g, "-") || "materi"}.pdf` });
+  });
+  return pairs;
+}
+
+function renderPaparanRow(m) {
+  const boxes = [];
+  getMaterialPdfPairs(m).forEach((item, idx) => {
+    boxes.push(`<button type="button" data-doc-trigger="1" onclick="openMiniDocPopover(event, '${m.id}', ${idx})" title="${escapeHtml(item.label)}" class="icon-box box-doc">${ICONS.doc}</button>`);
+  });
+
+  const v = String(m.video_link || "").trim();
+  boxes.push(isUrl(v)
+    ? `<a href="${escapeHtml(v)}" target="_blank" rel="noopener noreferrer" title="Video Rapat" class="icon-box box-vid">${ICONS.vid}</a>`
+    : `<button type="button" data-doc-trigger="1" onclick="openEmptyIconPopover(event, 'Tidak ada data')" title="Video Rapat" class="icon-box box-vid">${ICONS.vid}</button>`);
+
+  // Selalu 1 ikon foto saja; saat diklik muncul pilihan Lihat Semua Foto / Download Semua Foto
+  boxes.push(`<button type="button" data-doc-trigger="1" onclick="openPhotoPopover(event, '${m.id}')" title="Foto Kegiatan" class="icon-box box-photo">${ICONS.photo}</button>`);
+
+  return `<div class="row-icons">${boxes.join("")}</div>`;
+}
+
+function syncSelectOptions(selectEl, itemsMap, placeholder, sortDesc = false) {
+  const prev = selectEl.value;
+  selectEl.length = 1;
+  selectEl.options[0].textContent = placeholder;
+  [...itemsMap.entries()].sort((a, b) => sortDesc ? b[1].localeCompare(a[1]) : a[1].localeCompare(b[1], "id"))
+    .forEach(([key, label]) => selectEl.add(new Option(label, key)));
+  selectEl.value = itemsMap.has(prev) ? prev : "";
+}
+
+function populateFilterOptions() {
+  const years = new Map(), categories = new Map(), rooms = new Map();
+  meetingsCache.forEach((m) => {
+    const tgl = String(m.tanggal_acara || "").trim();
+    const yr = tgl.slice(0, 4);
+    if (/^\d{4}$/.test(yr)) years.set(yr, yr);
+    const kat = (m.kategori || "").trim() || "Umum";
+    categories.set(kat.toLowerCase(), kat);
+    const ruang = (m.ruang_rapat || "").trim();
+    if (ruang) rooms.set(ruang.toLowerCase(), ruang);
+  });
+  syncSelectOptions($("filterTahun"), years, "Semua tahun", true);
+  syncSelectOptions($("filterKategori"), categories, "Semua kategori", false);
+  syncSelectOptions($("filterRuangan"), rooms, "Semua ruangan", false);
+}
+
+function onCategoryFilterChange() { if ($("filterKategori").value === "") selectedDateFilter = ""; renderMeetings({ syncCalendarToFirstMatch: true }); }
+function onFilterChange() { renderMeetings({ syncCalendarToFirstMatch: true }); }
+function resetFilters() {
+  ["filterBulan", "filterTahun", "filterKategori", "filterRuangan", "searchInput"].forEach((id) => ($(id).value = ""));
+  selectedDateFilter = ""; renderMeetings({ syncCalendarToFirstMatch: true });
+}
+function clearDateFilter() { selectedDateFilter = ""; renderMeetings(); }
+function selectCalendarDate(dateStr) { selectedDateFilter = selectedDateFilter === dateStr ? "" : dateStr; renderMeetings(); }
+function shiftCalendarMonth(delta) { calendarCursor = new Date(calendarCursor.getFullYear(), calendarCursor.getMonth() + delta, 1); renderCalendarPanel(currentFilteredMeetings); }
+
+function renderCalendarPanel(sourceMeetings = currentFilteredMeetings) {
+  const year = calendarCursor.getFullYear(), monthIdx = calendarCursor.getMonth();
+  const label = calendarCursor.toLocaleDateString("id-ID", { month: "long", year: "numeric" });
+  $("calMonthLabel").textContent = label.charAt(0).toUpperCase() + label.slice(1);
+  const byDate = new Map(), legendMap = new Map();
+  (sourceMeetings || []).forEach((m) => {
+    const tgl = String(m.tanggal_acara || "").trim(); if (!tgl) return;
+    const kat = (m.kategori || "").trim() || "Umum", style = getCategoryStyle(kat);
+    legendMap.set(kat.toLowerCase(), { label: kat, style });
+    if (!byDate.has(tgl)) byDate.set(tgl, []);
+    byDate.get(tgl).push({ id: m.id, title: m.nama_meeting, kat, style });
+  });
+  const startOffset = new Date(year, monthIdx, 1).getDay(), daysInMonth = new Date(year, monthIdx + 1, 0).getDate();
+  const cells = ["M", "S", "S", "R", "K", "J", "S"].map((d) => `<div class="cal-dow">${d}</div>`);
+  for (let i = 0; i < startOffset; i += 1) cells.push(`<div class="cal-day is-muted"></div>`);
+  const mm = String(monthIdx + 1).padStart(2, "0");
+  for (let day = 1; day <= daysInMonth; day += 1) {
+    const isoDate = `${year}-${mm}-${String(day).padStart(2, "0")}`;
+    const events = byDate.get(isoDate) || [], primaryStyle = events[0]?.style || null;
+    const inlineBg = primaryStyle ? `style="background:${primaryStyle.bg};color:${primaryStyle.text};border-color:${primaryStyle.dot}33;"` : "";
+    const dotsHtml = events.length ? `<span class="cal-dots">${events.slice(0, 3).map((ev) => `<span class="cal-dot" style="background:${ev.style.dot}"></span>`).join("")}</span>` : "";
+    cells.push(`<button type="button" onclick="selectCalendarDate('${isoDate}')" ${inlineBg} class="cal-day ${selectedDateFilter === isoDate ? "is-selected" : ""}"><span>${day}</span>${dotsHtml}</button>`);
+  }
+  const legendItems = [...legendMap.values()].slice(0, 6).map((item) => `<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10.5px] font-semibold" style="background:${item.style.bg};color:${item.style.text};"><span class="w-1.5 h-1.5 rounded-full" style="background:${item.style.dot};"></span>${escapeHtml(item.label)}</span>`).join("");
+  $("calendarContainer").innerHTML = `<div class="cal-grid">${cells.join("")}</div>${legendItems ? `<div class="pt-2 border-t border-slate-100 flex flex-wrap gap-1.5">${legendItems}</div>` : `<div class="text-[11px] text-slate-400">Tidak ada jadwal sesuai filter aktif.</div>`}`;
+}
+
+function renderRightPanels(filteredMeetings = currentFilteredMeetings) {
+  renderCalendarPanel(filteredMeetings);
+  const recent = meetingsCache.slice(0, 4);
+  $("recentPanel").innerHTML = recent.length ? recent.map((m) => {
+    const style = getCategoryStyle(m.kategori);
+    return `<button type="button" onclick="openDetailModal('${m.id}')" class="w-full text-left flex items-start gap-2.5 p-2 rounded-xl hover:bg-[#f3f7fa] transition"><span class="px-2 py-1 rounded-lg text-[10px] font-bold shrink-0" style="background:${style.bg};color:${style.text};">${escapeHtml((m.tanggal_acara || "-").slice(5))}</span><span class="min-w-0"><span class="block text-xs font-semibold text-slate-800 truncate">${escapeHtml(m.nama_meeting)}</span><span class="block text-[11px] text-slate-400 truncate">${escapeHtml(m.ruang_rapat || "-")}</span></span></button>`;
+  }).join("") : `<div class="text-xs text-slate-400">Belum ada data.</div>`;
+}
+
+function renderMeetings({ syncCalendarToFirstMatch = false } = {}) {
+  populateFilterOptions();
+  const q = $("searchInput").value.trim().toLowerCase(), bulan = $("filterBulan").value, tahun = $("filterTahun").value, kat = $("filterKategori").value, ruang = $("filterRuangan").value;
+  const isAdmin = Boolean(currentSession);
+  const matchedByCriteria = meetingsCache.filter((m) => {
+    const tgl = String(m.tanggal_acara || "").trim();
+    if (bulan && tgl.slice(5, 7) !== bulan) return false;
+    if (tahun && tgl.slice(0, 4) !== tahun) return false;
+    if (kat && (((m.kategori || "").trim() || "Umum").toLowerCase()) !== kat) return false;
+    if (ruang && (m.ruang_rapat || "").trim().toLowerCase() !== ruang) return false;
+    return [m.nama_meeting, m.ruang_rapat, m.kategori, m.notulen_teks, m.pdf_name].join(" ").toLowerCase().includes(q);
+  });
+  if (syncCalendarToFirstMatch) {
+    const firstDated = matchedByCriteria.find((m) => /^\d{4}-\d{2}-\d{2}/.test(String(m.tanggal_acara || "").trim()));
+    if (firstDated) { const [y, mm] = String(firstDated.tanggal_acara).trim().split("-").map(Number); if (y && mm) calendarCursor = new Date(y, mm - 1, 1); }
+  }
+  const filtered = selectedDateFilter ? matchedByCriteria.filter((m) => String(m.tanggal_acara || "").trim() === selectedDateFilter) : matchedByCriteria;
+  currentFilteredMeetings = matchedByCriteria;
+  if (selectedDateFilter) {
+    $("selectedDatePill").classList.remove("hidden"); $("selectedDatePill").classList.add("inline-flex");
+    $("selectedDatePill").innerHTML = `Tanggal: ${escapeHtml(selectedDateFilter)} <button type="button" onclick="clearDateFilter()" class="font-bold hover:text-rose-600 bg-transparent border-0 p-0 cursor-pointer">&times;</button>`;
+  } else { $("selectedDatePill").classList.add("hidden"); $("selectedDatePill").classList.remove("inline-flex"); }
+  renderRightPanels(matchedByCriteria);
+  $("totalCount").textContent = `${filtered.length} dari ${meetingsCache.length} data`;
+  if (!filtered.length) { $("meetingsList").innerHTML = `<div class="ui-card p-10 text-center text-sm text-slate-400">Belum ada data meeting yang cocok.</div>`; return; }
+
+  $("meetingsList").innerHTML = filtered.map((m) => {
+    const style = getCategoryStyle(m.kategori);
+    const nLink = String(m.notulen_link || "").trim();
+    const tombolNotulenLink = isUrl(nLink)
+      ? `<a href="${escapeHtml(nLink)}" target="_blank" rel="noopener noreferrer" class="btn-notulen">${ICONS.ext}<span>Lihat Notulen</span></a>`
+      : `<button type="button" data-doc-trigger="1" onclick="openEmptyIconPopover(event, 'Tidak ada data')" class="btn-notulen">${ICONS.ext}<span>Lihat Notulen</span></button>`;
+    const adminChips = isAdmin ? `
+      <button type="button" onclick="editMeeting('${m.id}')" class="act-chip is-edit">${ICONS.edit}<span>Edit</span></button>
+      <button type="button" onclick="deleteMeeting('${m.id}')" class="act-chip is-del">${ICONS.trash}<span>Hapus</span></button>
+    ` : "";
+
+    return `
+      <article class="meeting-card">
+        <div class="col-info">
+          <div>
+            <div class="flex flex-wrap items-center gap-1.5 mb-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold" style="background:${style.bg};color:${style.text};">${escapeHtml(m.tanggal_acara || "-")}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold truncate max-w-[150px]" style="background:${style.bg};color:${style.text};border:1px solid ${style.dot}33;">${escapeHtml(m.kategori || "Umum")}</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 leading-snug line-clamp-2" style="overflow-wrap:anywhere;">${escapeHtml(m.nama_meeting)}</h3>
+            <div class="text-xs text-slate-500 mt-1 truncate">Ruang: <span class="font-medium text-slate-700">${escapeHtml(m.ruang_rapat || "-")}</span></div>
+          </div>
+          <div class="action-bar">
+            <button type="button" onclick="openDetailModal('${m.id}')" class="act-chip">${ICONS.eye}<span>Detail</span></button>
+            <button type="button" onclick="openCopyCardModal('${m.id}')" class="act-chip">${ICONS.copy}<span>Copy Informasi</span></button>
+            ${adminChips}
+          </div>
+        </div>
+        <div class="notulen-wrap space-y-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap"><span class="notulen-static">Dokumen Notulen</span>${tombolNotulenLink}</div>
+          <div class="text-xs text-slate-600 whitespace-pre-line line-clamp-3 leading-relaxed" style="overflow-wrap:anywhere;">${escapeHtml(m.notulen_teks || "Belum ada catatan notulen.")}</div>
+        </div>
+        <div class="col-media"><div class="text-xs font-semibold text-slate-400 mb-2">Paparan &amp; Media</div>${renderPaparanRow(m)}</div>
+      </article>
+    `;
+  }).join("");
+}
+
+function buildShareText(m) {
+  const tautan = [];
+  getMaterialPdfPairs(m).forEach((item) => { if (item.link) tautan.push([`Materi (${item.label})`, item.link]); });
+  if (m.video_link) tautan.push(["Video Rapat", m.video_link]);
+  if (m.notulen_link) tautan.push(["Notulen", m.notulen_link]);
+  const photos = getPhotosList(m);
+  const tanggal = m.tanggal_acara ? new Date(m.tanggal_acara + "T00:00:00").toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) : "-";
+  return {
+    tanggal, ada: tautan, photos,
+    text: [
+      `*${(m.nama_meeting || "Meeting").toUpperCase()}*`, "",
+      `📅 Tanggal: ${tanggal}`,
+      `📍 Ruang: ${m.ruang_rapat || "-"}`,
+      `🏷️ Kategori: ${m.kategori || "Umum"}`,
+      ...(photos.length ? [`🖼️ Foto Kegiatan: ${photos.length} foto`] : []), "",
+      "*Notulen*", m.notulen_teks || "-",
+      ...(tautan.length ? ["", "*Tautan*"] : []),
+      ...tautan.map(([label, isi]) => `\n• ${label}:\n${isi}`),
+    ].join("\n"),
+  };
+}
+
+function renderPhotosGalleryHtml(photos) {
+  if (!photos.length) return `<p class="text-xs text-slate-400">Tidak ada foto kegiatan.</p>`;
+  return `<div class="photo-grid">${photos.map((p, idx) => {
+    const urls = p.file_id ? getFileUrlsById(p.file_id, p.file_name || `foto-${idx + 1}.jpg`) : null;
+    const src = urls ? urls.viewUrl : (p.url || "");
+    return `<a href="${escapeHtml(src)}" target="_blank" rel="noopener noreferrer" class="photo-thumb" title="${escapeHtml(p.caption || p.file_name || `Foto ${idx + 1}`)}">${src ? `<img src="${escapeHtml(src)}" alt="${escapeHtml(p.caption || `Foto ${idx + 1}`)}">` : ""}</a>`;
+  }).join("")}</div>`;
+}
+
+function openDetailModal(id) {
+  const m = meetingsCache.find((x) => String(x.id) === String(id));
+  if (!m) return;
+  const { tanggal, ada, photos, text } = buildShareText(m);
+  teksWA = text; activeCardMeta = { id: m.id, nama_meeting: m.nama_meeting, tanggal_acara: m.tanggal_acara };
+  $("detailMeta").textContent = `${tanggal} • Ruang ${m.ruang_rapat || "-"} • ${m.kategori || "Umum"}`;
+  $("detailTitle").textContent = m.nama_meeting || "Detail Meeting";
+  const baris = ada.map(([label, isi]) => isUrl(isi)
+    ? `<a class="d-link" href="${escapeHtml(isi)}" target="_blank" rel="noopener noreferrer"><span class="font-medium text-slate-800">${escapeHtml(label)}</span><b>Buka →</b></a>`
+    : `<div class="d-link text-xs text-slate-700">${escapeHtml(label)}: ${escapeHtml(isi)}</div>`).join("");
+  $("detailBody").innerHTML = `
+    <div><div class="d-judul">Tautan</div>${baris || `<p class="text-xs text-slate-400">Tidak ada tautan.</p>`}</div>
+    ${photos.length ? `<div><div class="d-judul">Foto Kegiatan (${photos.length})</div>${renderPhotosGalleryHtml(photos)}</div>` : ""}
+    <div><div class="d-judul">Notulen</div><div class="d-note">${escapeHtml(m.notulen_teks || "Belum ada catatan.")}</div></div>
+    <button type="button" class="d-salin w-full text-sm" onclick="salinDetail(this)">Salin untuk WhatsApp</button>`;
+  $("detailModal").classList.remove("hidden");
+}
+function closeDetailModal() { $("detailModal").classList.add("hidden"); }
+
+function openCopyCardModal(id) {
+  const m = meetingsCache.find((x) => String(x.id) === String(id));
+  if (!m) return;
+  const { tanggal, ada, photos, text } = buildShareText(m);
+  teksWA = text;
+  activeCardMeta = { id: m.id, nama_meeting: m.nama_meeting, tanggal_acara: m.tanggal_acara };
+  $("copyCardTitle").textContent = m.nama_meeting || "Informasi Rapat";
+  $("copyCardMetaGrid").innerHTML = `
+    <div class="modern-meta-chip"><div class="text-[10px] text-slate-400 font-bold uppercase">Tanggal</div><div class="font-bold text-slate-800 mt-0.5">${escapeHtml(tanggal)}</div></div>
+    <div class="modern-meta-chip"><div class="text-[10px] text-slate-400 font-bold uppercase">Ruang</div><div class="font-bold text-slate-800 mt-0.5">${escapeHtml(m.ruang_rapat || "-")}</div></div>
+    <div class="modern-meta-chip"><div class="text-[10px] text-slate-400 font-bold uppercase">Kategori</div><div class="font-bold text-slate-800 mt-0.5">${escapeHtml(m.kategori || "Umum")} • ${photos.length} Foto</div></div>
+  `;
+  $("copyCardPreview").textContent = m.notulen_teks || "Belum ada ringkasan notulen.";
+  $("copyCardLinks").innerHTML = ada.length
+    ? ada.map(([label, isi]) => `<a href="${escapeHtml(isi)}" target="_blank" rel="noopener noreferrer" class="d-link !mb-0 !py-2 !px-3 text-xs"><span class="truncate">${escapeHtml(label)}</span><b>Buka →</b></a>`).join("")
+    : `<div class="text-[11px] text-slate-400">Tidak ada tautan eksternal.</div>`;
+  $("btnCopyCardText").innerHTML = `${ICONS.copy}<span>Salin Informasi</span>`;
+  $("btnResendTelegram").textContent = "Kirim ke Telegram";
+  $("copyCardModal").classList.remove("hidden");
+}
+function closeCopyCardModal() { $("copyCardModal").classList.add("hidden"); }
+
+async function copyToClipboard(text, tombol, defaultHtml) {
+  try { await navigator.clipboard.writeText(text); tombol.textContent = "✓ Tersalin ke clipboard"; }
+  catch { tombol.textContent = "Gagal menyalin, coba lagi"; }
+  setTimeout(() => (tombol.innerHTML = defaultHtml), 2500);
+}
+async function salinDetail(tombol) { await copyToClipboard(teksWA, tombol, "Salin untuk WhatsApp"); }
+async function salinDariCard(tombol) { await copyToClipboard(teksWA, tombol, `${ICONS.copy}<span>Salin Informasi</span>`); }
+
+async function sendCardToTelegram(cardText, meta = {}) {
+  if (!currentSession?.access_token) throw new Error("Token admin tidak tersedia.");
+  const response = await fetch(TELEGRAM_WORKER_URL, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${currentSession.access_token}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ action: "send_card", card_text: cardText, meta }),
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok || result.success === false) {
+    throw new Error(result.error || result.detail || "Worker belum mengaktifkan kirim card otomatis.");
+  }
+  return result;
+}
+
+async function kirimUlangCardTelegram(btn) {
+  if (!(await enforceSessionTimeout())) return alert("Login admin diperlukan untuk mengirim ke Telegram.");
+  const prev = btn.textContent; btn.disabled = true; btn.textContent = "Mengirim...";
+  try {
+    await sendCardToTelegram(teksWA, activeCardMeta || {});
+    btn.textContent = "✓ Terkirim";
+  } catch (err) {
+    alert(err.message || "Gagal mengirim card ke Telegram.");
+    btn.textContent = prev;
+  } finally {
+    btn.disabled = false;
+    setTimeout(() => (btn.textContent = "Kirim ke Telegram"), 2400);
+  }
+}
+
+function assignFileToInput(inputEl, file) {
+  if (!file || !inputEl) return;
+  try { const dt = new DataTransfer(); dt.items.add(file); inputEl.files = dt.files; } catch {}
+}
+
+function bindDropzone(dropzoneEl, inputEl, onFilePicked) {
+  if (!dropzoneEl || !inputEl) return;
+  const prevent = (e) => { e.preventDefault(); e.stopPropagation(); };
+  ["dragenter", "dragover"].forEach((evName) => dropzoneEl.addEventListener(evName, (e) => { prevent(e); dropzoneEl.classList.add("is-dragover"); }));
+  ["dragleave", "drop"].forEach((evName) => dropzoneEl.addEventListener(evName, (e) => { prevent(e); dropzoneEl.classList.remove("is-dragover"); }));
+  dropzoneEl.addEventListener("drop", (e) => {
+    const file = e.dataTransfer?.files?.[0];
+    if (!file) return;
+    assignFileToInput(inputEl, file);
+    onFilePicked(file);
+  });
+  inputEl.addEventListener("change", () => { const file = inputEl.files?.[0]; if (file) onFilePicked(file); });
+}
+
+bindDropzone($("mainPdfDropzone"), $("pdfFile"), (file) => {
+  $("mainPdfLabel").textContent = file.name;
+  $("currentPdfStatus").textContent = `Siap diunggah (${(file.size / 1024).toFixed(0)} KB)`;
+});
+
+function addPaparanRow(data = {}) {
+  const row = document.createElement("div");
+  row.className = "paparan-row p-3 rounded-2xl bg-white border border-[#e2ebf2] space-y-2.5";
+  row.dataset.pdfFileId = data.pdf_file_id || "";
+  row.dataset.pdfName = data.pdf_name || "";
+  row.innerHTML = `
+    <div class="flex flex-col sm:flex-row gap-2">
+      <input placeholder="Nama Materi (mis. Paparan Materi 2)" value="${escapeHtml(data.judul || data.sumber || "")}" class="paparan-judul in">
+      <input placeholder="Link Materi (Canva / opsional)" value="${escapeHtml(data.link || data.url || "")}" class="paparan-link in">
+      <button type="button" onclick="this.closest('.paparan-row').remove()" class="btn text-rose-600 shrink-0">&times;</button>
+    </div>
+    <div class="dropzone-box extra-pdf-dropzone">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="w-8 h-8 rounded-xl bg-[#e4f4f7] text-[#125c72] flex items-center justify-center shrink-0">${ICONS.doc}</span>
+        <span class="extra-pdf-name text-xs text-slate-600 truncate">${data.pdf_name ? `PDF saat ini: ${escapeHtml(data.pdf_name)}` : "Tarik file PDF ke sini atau klik untuk memilih (opsional)"}</span>
+      </div>
+      <span class="text-[11px] font-bold text-[#125c72] shrink-0">PDF</span>
+      <input type="file" accept="application/pdf" class="paparan-pdf-file">
+    </div>`;
+  const lbl = row.querySelector(".extra-pdf-name");
+  bindDropzone(row.querySelector(".extra-pdf-dropzone"), row.querySelector(".paparan-pdf-file"), (file) => {
+    lbl.textContent = `${file.name} (${(file.size / 1024).toFixed(0)} KB)`;
+  });
+  $("paparanLainnyaContainer").appendChild(row);
+}
+
+function addPhotoRow(data = {}, preselectedFile = null) {
+  const row = document.createElement("div");
+  row.className = "photo-row p-3 rounded-2xl bg-white border border-[#e2ebf2] flex flex-col sm:flex-row sm:items-center gap-3";
+  row.dataset.fileId = data.file_id || "";
+  row.dataset.fileName = data.file_name || "";
+  const existingUrls = data.file_id ? getFileUrlsById(data.file_id, data.file_name || "foto.jpg") : null;
+  const previewSrc = preselectedFile ? URL.createObjectURL(preselectedFile) : (existingUrls?.viewUrl || data.url || "");
+
+  row.innerHTML = `
+    <div class="w-20 h-16 rounded-xl overflow-hidden border border-[#dbe4ec] bg-slate-100 shrink-0 flex items-center justify-center">
+      ${previewSrc ? `<img src="${escapeHtml(previewSrc)}" alt="Preview foto" class="w-full h-full object-cover">` : `<span class="text-[10px] text-slate-400">No img</span>`}
+    </div>
+    <div class="flex-1 min-w-0 space-y-2">
+      <div class="flex flex-col sm:flex-row gap-2">
+        <input placeholder="Keterangan foto (opsional)" value="${escapeHtml(data.caption || "")}" class="photo-caption in !py-2">
+        <label class="btn !py-2 !px-3 !text-xs shrink-0 cursor-pointer">
+          Ganti Foto
+          <input type="file" accept="image/*" class="hidden photo-file-input">
+        </label>
+      </div>
+      <div class="text-[11px] text-slate-400 truncate photo-file-label">${preselectedFile ? `${preselectedFile.name} (${(preselectedFile.size / 1024).toFixed(0)} KB)` : (data.file_name ? `Telegram: ${data.file_name}` : "Belum ada file baru dipilih")}</div>
+    </div>
+    <button type="button" onclick="this.closest('.photo-row').remove()" class="btn text-rose-600 shrink-0 self-end sm:self-center">&times;</button>`;
+
+  const fileInput = row.querySelector(".photo-file-input");
+  const imgEl = row.querySelector("img");
+  const labelEl = row.querySelector(".photo-file-label");
+  if (preselectedFile) assignFileToInput(fileInput, preselectedFile);
+  fileInput.addEventListener("change", () => {
+    const f = fileInput.files?.[0];
+    if (!f) return;
+    if (imgEl) imgEl.src = URL.createObjectURL(f);
+    labelEl.textContent = `${f.name} (${(f.size / 1024).toFixed(0)} KB)`;
+  });
+  $("fotoKegiatanContainer").appendChild(row);
+}
+
+function handleBulkPhotosPicked(inputEl) {
+  [...(inputEl.files || [])].forEach((file) => addPhotoRow({}, file));
+  inputEl.value = "";
+}
+
+const photoDz = $("photoDropzone");
+if (photoDz) {
+  const prevent = (e) => { e.preventDefault(); e.stopPropagation(); };
+  ["dragenter", "dragover"].forEach((ev) => photoDz.addEventListener(ev, (e) => { prevent(e); photoDz.classList.add("is-dragover"); }));
+  ["dragleave", "drop"].forEach((ev) => photoDz.addEventListener(ev, (e) => { prevent(e); photoDz.classList.remove("is-dragover"); }));
+  photoDz.addEventListener("drop", (e) => {
+    [...(e.dataTransfer?.files || [])].filter((f) => f.type.startsWith("image/")).forEach((file) => addPhotoRow({}, file));
+  });
+}
+
+const FIELDS = ["nama_meeting", "tanggal_acara", "ruang_rapat", "kategori", "paparan_bapperida", "video_link", "notulen_link", "notulen_teks"];
+
+async function openFormModal(existing = null) {
+  if (!(await enforceSessionTimeout())) return showAlert("Silakan login Admin terlebih dahulu.", "error");
+  syncHistoryCache();
+  $("meetingForm").reset();
+  $("paparanLainnyaContainer").innerHTML = "";
+  $("fotoKegiatanContainer").innerHTML = "";
+  $("meetingId").value = existing?.id || "";
+  $("formModalTitle").textContent = existing ? "Edit Meeting" : "Tambah Meeting Baru";
+  FIELDS.forEach((f) => ($(f).value = existing?.[f] || ""));
+  $("mainPdfLabel").textContent = "Tarik PDF ke sini atau klik pilih";
+  $("currentPdfStatus").textContent = existing?.pdf_name ? `PDF saat ini: ${existing.pdf_name}` : "Belum ada file PDF dipilih";
+  (Array.isArray(existing?.paparan_lainnya) ? existing.paparan_lainnya : []).forEach((p) => addPaparanRow(p));
+  if (!$("paparanLainnyaContainer").children.length) addPaparanRow();
+  getPhotosList(existing || {}).forEach((p) => addPhotoRow(p));
+  $("formModal").classList.remove("hidden");
+}
+function closeFormModal() { $("formModal").classList.add("hidden"); }
+function editMeeting(id) { const found = meetingsCache.find((m) => String(m.id) === String(id)); if (found) openFormModal(found); }
+
+async function deleteMeeting(id) {
+  if (!(await enforceSessionTimeout())) return showAlert("Sesi admin sudah berakhir.", "error");
+  if (!confirm("Yakin ingin menghapus data meeting ini?")) return;
+  const { error } = await supabaseClient.from("meetings").delete().eq("id", id);
+  if (error) return showAlert("Gagal menghapus data: " + error.message, "error");
+  showAlert("Data meeting berhasil dihapus.", "success");
+  loadMeetings();
+}
+
+async function uploadFileToWorker(file, caption, fieldName = "document") {
+  const formData = new FormData();
+  formData.append(fieldName, file);
+  formData.append("caption", caption);
+  const response = await fetch(TELEGRAM_WORKER_URL, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${currentSession.access_token}` },
+    body: formData,
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok || !result.success || !result.file_id) {
+    throw new Error(result.error || result.detail || `Gagal mengunggah ${file.name} ke Worker.`);
+  }
+  return { file_id: result.file_id, file_name: result.file_name || file.name };
+}
+
+async function saveMeeting(e) {
+  e.preventDefault();
+  if (!(await enforceSessionTimeout())) return showAlert("Sesi admin telah berakhir. Silakan login kembali.", "error");
+  const btn = $("btnSaveMeeting"); btn.disabled = true; btn.textContent = "Menyimpan...";
+  try {
+    const id = $("meetingId").value;
+    const payload = {};
+    FIELDS.forEach((f) => (payload[f] = $(f).value.trim() || null));
+
+    const mainFile = $("pdfFile").files[0];
+    if (mainFile) {
+      btn.textContent = "Mengirim PDF Materi 1...";
+      const up = await uploadFileToWorker(mainFile, `${payload.nama_meeting} (${payload.tanggal_acara}) - Materi 1`, "document");
+      payload.pdf_name = up.file_name; payload.pdf_file_id = up.file_id; payload.status_pdf = `Terkirim ke Telegram (${up.file_name})`;
+    }
+
+    const extraRows = [...document.querySelectorAll(".paparan-row")];
+    const extras = [];
+    for (let i = 0; i < extraRows.length; i += 1) {
+      const r = extraRows[i];
+      const judul = r.querySelector(".paparan-judul").value.trim();
+      const link = r.querySelector(".paparan-link").value.trim();
+      const extraFile = r.querySelector(".paparan-pdf-file").files[0];
+      let pdfFileId = r.dataset.pdfFileId || "", pdfName = r.dataset.pdfName || "";
+      if (extraFile) {
+        btn.textContent = `Mengirim PDF Materi ${i + 2}...`;
+        const up = await uploadFileToWorker(extraFile, `${payload.nama_meeting} (${payload.tanggal_acara}) - ${judul || `Materi ${i + 2}`}`, "document");
+        pdfFileId = up.file_id; pdfName = up.file_name;
+      }
+      if (judul || link || pdfFileId) extras.push({ judul, link, pdf_file_id: pdfFileId, pdf_name: pdfName });
+    }
+    payload.paparan_lainnya = extras;
+
+    const photoRows = [...document.querySelectorAll(".photo-row")];
+    const photosPayload = [];
+    for (let i = 0; i < photoRows.length; i += 1) {
+      const r = photoRows[i];
+      const caption = r.querySelector(".photo-caption").value.trim();
+      const photoFile = r.querySelector(".photo-file-input").files[0];
+      let fileId = r.dataset.fileId || "", fileName = r.dataset.fileName || "";
+      if (photoFile) {
+        btn.textContent = `Mengirim Foto ${i + 1}/${photoRows.length}...`;
+        const up = await uploadFileToWorker(photoFile, `${payload.nama_meeting} (${payload.tanggal_acara}) - ${caption || `Foto ${i + 1}`}`, "photo");
+        fileId = up.file_id; fileName = up.file_name;
+      }
+      if (fileId) photosPayload.push({ file_id: fileId, file_name: fileName, caption });
+    }
+    payload.foto_kegiatan = photosPayload;
+
+    const table = supabaseClient.from("meetings");
+    const { data: savedRows, error } = id
+      ? await table.update(payload).eq("id", id).select().single()
+      : await table.insert([payload]).select().single();
+    if (error) throw new Error("Gagal menyimpan ke Supabase: " + error.message);
+
+    saveLocalHistory(payload.ruang_rapat, payload.kategori);
+    closeFormModal();
+
+    const recordForCard = savedRows || { ...payload, id };
+    const { text: cardText } = buildShareText(recordForCard);
+    try {
+      btn.textContent = "Mengirim Card Telegram...";
+      await sendCardToTelegram(cardText, { id: recordForCard.id, nama_meeting: recordForCard.nama_meeting, tanggal_acara: recordForCard.tanggal_acara });
+      showAlert("Data tersimpan & card informasi otomatis terkirim ke Telegram.", "success");
+    } catch (tgErr) {
+      showAlert(`Data tersimpan ke Supabase, tapi auto-kirim card Telegram gagal: ${tgErr.message}`, "error");
+    }
+    await loadMeetings();
+  } catch (err) {
+    alert(err.message || "Terjadi kesalahan saat menyimpan.");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Simpan & Kirim Card";
+  }
+}
+
+(async function start() {
+  syncHistoryCache();
+  await initAuth();
+  await loadMeetings();
+})();
+</script>
+</body>
+</html>
