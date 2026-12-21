@@ -1651,23 +1651,64 @@ async function saveMeeting(e) {
       payload.pdf_name = up.file_name; payload.pdf_file_id = up.file_id; payload.status_pdf = `Terkirim ke Telegram (${up.file_name})`;
     }
 
-    const extraRows = [...document.querySelectorAll(".paparan-row")];
-    const extras = [];
-    for (let i = 0; i < extraRows.length; i += 1) {
-      const r = extraRows[i];
-      const judul = r.querySelector(".paparan-judul").value.trim();
-      const link = r.querySelector(".paparan-link").value.trim();
-      const extraFile = r.querySelector(".paparan-pdf-file").files[0];
-      let pdfFileId = r.dataset.pdfFileId || "", pdfName = r.dataset.pdfName || "";
-      if (extraFile) {
-        stage = `Upload PDF Materi ${i + 2}`;
-        setFormLoading(true, { title: `Mengunggah PDF Materi ${i + 2}`, subtitle: extraFile.name, percent: 38, step: "pdf" });
-        const up = await uploadPdfToWorker(extraFile, `${payload.nama_meeting} (${payload.tanggal_acara}) - ${judul || `Materi ${i + 2}`}`);
-        pdfFileId = up.file_id; pdfName = up.file_name;
-      }
-      if (judul || link || pdfFileId) extras.push({ judul, link, pdf_file_id: pdfFileId, pdf_name: pdfName });
+   const extraRows = [...document.querySelectorAll(".paparan-row")];
+const extraDrafts = extraRows.map((r, i) => ({
+  row: r,
+  judul: r.querySelector(".paparan-judul").value.trim(),
+  link: r.querySelector(".paparan-link").value.trim(),
+  extraFile: r.querySelector(".paparan-pdf-file").files[0] || null,
+  pdfFileId: r.dataset.pdfFileId || "",
+  pdfName: r.dataset.pdfName || "",
+  label: r.querySelector(".paparan-judul").value.trim() || `Materi ${i + 2}`,
+}));
+
+const uploadTasks = [];
+if (mainFile) {
+  uploadTasks.push(
+    uploadPdfToWorker(mainFile, `${payload.nama_meeting} (${payload.tanggal_acara}) - Materi 1`)
+      .then((up) => ({ target: "main", up }))
+  );
+}
+extraDrafts.forEach((d, idx) => {
+  if (d.extraFile) {
+    uploadTasks.push(
+      uploadPdfToWorker(d.extraFile, `${payload.nama_meeting} (${payload.tanggal_acara}) - ${d.label}`)
+        .then((up) => ({ target: "extra", idx, up }))
+    );
+  }
+});
+
+if (uploadTasks.length) {
+  stage = "Upload PDF Materi";
+  setFormLoading(true, {
+    title: `Mengunggah ${uploadTasks.length} File PDF`,
+    subtitle: "Diproses paralel ke Telegram...",
+    percent: 32,
+    step: "pdf",
+  });
+  const results = await Promise.all(uploadTasks);
+  for (const item of results) {
+    if (item.target === "main") {
+      payload.pdf_name = item.up.file_name;
+      payload.pdf_file_id = item.up.file_id;
+      payload.status_pdf = `Terkirim ke Telegram (${item.up.file_name})`;
+    } else {
+      extraDrafts[item.idx].pdfFileId = item.up.file_id;
+      extraDrafts[item.idx].pdfName = item.up.file_name;
     }
-    payload.paparan_lainnya = extras;
+  }
+}
+
+const extras = extraDrafts
+  .filter((d) => d.judul || d.link || d.pdfFileId)
+  .map((d) => ({
+    judul: d.judul,
+    link: d.link,
+    pdf_file_id: d.pdfFileId,
+    pdf_name: d.pdfName,
+  }));
+payload.paparan_lainnya = extras;
+
 
     const photoRows = [...document.querySelectorAll(".photo-row")];
 const photosPayload = [];
