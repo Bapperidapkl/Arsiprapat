@@ -23,8 +23,7 @@
 
   * { box-sizing: border-box; }
 
-  /* Kunci utilitas .hidden agar tidak kalah spesifisitas dari .flex / .inline-flex */
-  .hidden { display: none !important; }
+  .hidden { display: none !important; pointer-events: none !important; }
 
   html body {
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
@@ -344,7 +343,7 @@
         <div class="text-[11px] text-cyan-100/80 truncate">Portal Dokumentasi</div>
       </div>
     </div>
-    <button onclick="toggleSidebar(false)" class="lg:hidden text-white/80 hover:text-white text-xl leading-none">&times;</button>
+    <button type="button" onclick="toggleSidebar(false)" class="lg:hidden text-white/80 hover:text-white text-xl leading-none">&times;</button>
   </div>
 
   <div class="text-[10.5px] font-bold uppercase tracking-wider text-cyan-100/70 px-2 pb-2">Navigasi</div>
@@ -393,9 +392,9 @@
         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
         Admin
       </span>
-      <button id="btnNewMeeting" onclick="openFormModal()" class="hidden btn btn-teal">+ Meeting Baru</button>
-      <button id="btnLoginOpen" onclick="openLoginModal()" class="btn btn-teal">Login Admin</button>
-      <button id="btnLogout" onclick="logoutAdmin()" class="hidden btn text-rose-600">Logout</button>
+      <button id="btnNewMeeting" type="button" onclick="openFormModal()" class="hidden btn btn-teal">+ Meeting Baru</button>
+      <button id="btnLoginOpen" type="button" onclick="openLoginModal()" class="btn btn-teal">Login Admin</button>
+      <button id="btnLogout" type="button" onclick="logoutAdmin()" class="hidden btn text-rose-600">Logout</button>
     </div>
   </header>
 
@@ -411,7 +410,7 @@
           <p class="text-xs sm:text-sm text-cyan-50/90 mt-1">Materi, video, notulen, dan foto kegiatan terarsip rapi + auto-sync card Telegram.</p>
         </div>
         <div class="relative z-10 flex items-center gap-2 shrink-0">
-          <button id="btnRefreshHero" onclick="loadMeetings()" class="btn btn-refresh-anim btn-ghost-light !py-2">
+          <button id="btnRefreshHero" type="button" onclick="loadMeetings()" class="btn btn-refresh-anim btn-ghost-light !py-2">
             <svg class="w-3.5 h-3.5 refresh-icon" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
             </svg>
@@ -525,11 +524,11 @@
         <div id="detailMeta" class="text-xs font-semibold text-[#166a82]"></div>
         <h2 id="detailTitle" class="text-xl font-bold text-slate-900 mt-0.5"></h2>
       </div>
-      <button onclick="closeDetailModal()" class="text-slate-400 hover:text-slate-800 text-2xl leading-none">&times;</button>
+      <button type="button" onclick="closeDetailModal()" class="text-slate-400 hover:text-slate-800 text-2xl leading-none">&times;</button>
     </div>
     <div id="detailBody" class="space-y-4 text-sm"></div>
     <div class="pt-2 border-t border-slate-100 flex justify-end">
-      <button onclick="closeDetailModal()" class="btn">Tutup</button>
+      <button type="button" onclick="closeDetailModal()" class="btn">Tutup</button>
     </div>
   </div>
 </div>
@@ -544,7 +543,7 @@
         </span>
         <h2 class="text-lg font-extrabold text-slate-900 mt-1">Ringkasan Informasi Rapat</h2>
       </div>
-      <button onclick="closeCopyCardModal()" class="text-slate-400 hover:text-slate-800 text-2xl leading-none">&times;</button>
+      <button type="button" onclick="closeCopyCardModal()" class="text-slate-400 hover:text-slate-800 text-2xl leading-none">&times;</button>
     </div>
 
     <div class="modern-share-card">
@@ -575,7 +574,7 @@
   <div class="panel !max-w-sm">
     <div class="flex justify-between items-center mb-4">
       <h2 class="text-lg font-bold text-slate-900">Login Admin</h2>
-      <button onclick="closeLoginModal()" class="text-slate-400 hover:text-slate-800 text-2xl leading-none">&times;</button>
+      <button type="button" onclick="closeLoginModal()" class="text-slate-400 hover:text-slate-800 text-2xl leading-none">&times;</button>
     </div>
     <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
       <label class="lbl">Email Admin<input id="loginEmail" type="email" required class="in mt-1"></label>
@@ -594,7 +593,7 @@
         <div class="text-[11px] font-bold uppercase tracking-wider text-[#166a82]">Auto-Sync Card Telegram</div>
         <h2 id="formModalTitle" class="text-lg font-extrabold text-slate-900">Tambah Meeting Baru</h2>
       </div>
-      <button onclick="closeFormModal()" class="text-slate-400 hover:text-slate-800 text-2xl leading-none">&times;</button>
+      <button type="button" onclick="closeFormModal()" class="text-slate-400 hover:text-slate-800 text-2xl leading-none">&times;</button>
     </div>
 
     <form id="meetingForm" onsubmit="saveMeeting(event)" class="space-y-4">
@@ -660,8 +659,8 @@
       <div class="form-section space-y-3">
         <div class="flex flex-wrap justify-between items-center gap-2">
           <div>
-            <span class="lbl !mb-0">Foto Kegiatan (Tersimpan Aman di Arsip)</span>
-            <p class="text-[11px] text-slate-500">Dikompresi otomatis sebelum disimpan agar tidak gagal karena Worker khusus PDF.</p>
+            <span class="lbl !mb-0">Foto Kegiatan (Tersimpan di Telegram)</span>
+            <p class="text-[11px] text-slate-500">Dikompresi lalu dikirim ke Telegram; database hanya menyimpan metadata ringan.</p>
           </div>
           <div class="flex items-center gap-2">
             <label class="btn !py-1.5 !px-3 !text-xs cursor-pointer">
@@ -722,7 +721,7 @@
 
         <div id="loaderSteps" class="loader-steps">
           <div class="loader-step" data-step="pdf"><span class="loader-step-dot"></span><span>Upload PDF materi</span></div>
-          <div class="loader-step" data-step="photo"><span class="loader-step-dot"></span><span>Kompres foto kegiatan</span></div>
+          <div class="loader-step" data-step="photo"><span class="loader-step-dot"></span><span>Kirim foto ke Telegram</span></div>
           <div class="loader-step" data-step="db"><span class="loader-step-dot"></span><span>Simpan ke database</span></div>
           <div class="loader-step" data-step="tg"><span class="loader-step-dot"></span><span>Kirim auto-card ke Telegram</span></div>
         </div>
@@ -750,7 +749,6 @@ let teksWA = "";
 let activeCardMeta = null;
 let lastFailedCard = null;
 let editingExistingMeta = null;
-
 let selectedDateFilter = "";
 let calendarCursor = new Date();
 let historyCache = { rooms: [], categories: [] };
@@ -1488,8 +1486,8 @@ bindDropzone($("mainPdfDropzone"), $("pdfFile"), (file) => {
 function addPaparanRow(data = {}) {
   const row = document.createElement("div");
   row.className = "paparan-row p-3 rounded-2xl bg-white border border-[#e2ebf2] space-y-2.5";
-  row.dataset.pdfFileId = data.pdf_file_id || "";
-  row.dataset.pdfName = data.pdf_name || "";
+  row.dataset.pdfFileId = String(data.pdf_file_id || "").trim();
+  row.dataset.pdfName = String(data.pdf_name || "").trim();
   row.innerHTML = `
     <div class="flex flex-col sm:flex-row gap-2">
       <input placeholder="Nama Materi (mis. Paparan Materi 2)" value="${escapeHtml(data.judul || data.sumber || "")}" class="paparan-judul in">
@@ -1499,7 +1497,7 @@ function addPaparanRow(data = {}) {
     <div class="dropzone-box extra-pdf-dropzone">
       <div class="flex items-center gap-2 min-w-0">
         <span class="w-8 h-8 rounded-xl bg-[#e4f4f7] text-[#125c72] flex items-center justify-center shrink-0">${ICONS.doc}</span>
-        <span class="extra-pdf-name text-xs text-slate-600 truncate">${data.pdf_name ? `PDF saat ini: ${escapeHtml(data.pdf_name)}` : "Tarik file PDF ke sini atau klik untuk memilih (opsional)"}</span>
+        <span class="extra-pdf-name text-xs text-slate-600 truncate">${data.pdf_name ? `PDF tersimpan: ${escapeHtml(data.pdf_name)}` : (data.pdf_file_id ? `PDF tersimpan (${escapeHtml(data.pdf_file_id)})` : "Tarik file PDF ke sini atau klik untuk memilih (opsional)")}</span>
       </div>
       <span class="text-[11px] font-bold text-[#125c72] shrink-0">PDF</span>
       <input type="file" accept="application/pdf" class="paparan-pdf-file">
@@ -1563,6 +1561,10 @@ function addPhotoRow(data = {}, preselectedFile = null) {
   $("fotoKegiatanContainer").appendChild(row);
 }
 
+function handleBulkPhotosPicked(inputEl) {
+  [...(inputEl.files || [])].forEach((file) => addPhotoRow({}, file));
+  inputEl.value = "";
+}
 
 const photoDz = $("photoDropzone");
 if (photoDz) {
@@ -1616,12 +1618,27 @@ async function openFormModal(existing = null) {
   $("meetingId").value = existing?.id || "";
   $("formModalTitle").textContent = existing ? "Edit Meeting" : "Tambah Meeting Baru";
   FIELDS.forEach((f) => ($(f).value = existing?.[f] || ""));
-  $("mainPdfLabel").textContent = "Tarik PDF ke sini atau klik pilih";
-  $("currentPdfStatus").textContent = existing?.pdf_name ? `PDF saat ini: ${existing.pdf_name}` : "Belum ada file PDF dipilih";
-  (Array.isArray(existing?.paparan_lainnya) ? existing.paparan_lainnya : []).forEach((p) => addPaparanRow(p));
+
+  $("pdfFile").value = "";
+  $("mainPdfLabel").textContent = existing?.pdf_name ? `Ganti PDF: ${existing.pdf_name}` : "Tarik PDF ke sini atau klik pilih";
+  $("currentPdfStatus").textContent = existing?.pdf_file_id
+    ? `PDF tersimpan: ${existing.pdf_name || existing.pdf_file_id}`
+    : (existing?.pdf_name ? `PDF saat ini: ${existing.pdf_name}` : "Belum ada file PDF dipilih");
+
+  const extras = Array.isArray(existing?.paparan_lainnya) ? existing.paparan_lainnya : [];
+  extras.forEach((p) => addPaparanRow(p));
   if (!$("paparanLainnyaContainer").children.length) addPaparanRow();
+
   getPhotosList(existing || {}).forEach((p) => addPhotoRow(p));
   $("formModal").classList.remove("hidden");
+}
+
+function closeFormModal() {
+  setFormLoading(false);
+  editingExistingMeta = null;
+  $("comboMenuRuang")?.classList.add("hidden");
+  $("comboMenuKategori")?.classList.add("hidden");
+  $("formModal").classList.add("hidden");
 }
 
 function editMeeting(id) { const found = meetingsCache.find((m) => String(m.id) === String(id)); if (found) openFormModal(found); }
@@ -1663,139 +1680,121 @@ async function saveMeeting(e) {
     const id = $("meetingId").value;
     const payload = {};
     FIELDS.forEach((f) => (payload[f] = $(f).value.trim() || null));
+
     if (id && editingExistingMeta) {
       payload.pdf_file_id = editingExistingMeta.pdf_file_id || null;
       payload.pdf_name = editingExistingMeta.pdf_name || null;
       payload.status_pdf = editingExistingMeta.status_pdf || null;
     }
 
-    const mainFile = $("pdfFile").files[0];
+    const mainFile = $("pdfFile").files[0] || null;
+    const extraRows = [...document.querySelectorAll(".paparan-row")];
+    const extraDrafts = extraRows.map((r, i) => ({
+      row: r,
+      judul: r.querySelector(".paparan-judul").value.trim(),
+      link: r.querySelector(".paparan-link").value.trim(),
+      extraFile: r.querySelector(".paparan-pdf-file").files[0] || null,
+      pdfFileId: String(r.dataset.pdfFileId || "").trim(),
+      pdfName: String(r.dataset.pdfName || "").trim(),
+      label: r.querySelector(".paparan-judul").value.trim() || `Materi ${i + 2}`,
+    }));
+
+    const uploadTasks = [];
     if (mainFile) {
-      stage = "Upload PDF Materi 1";
-      setFormLoading(true, { title: "Mengunggah PDF Materi 1", subtitle: mainFile.name, percent: 25, step: "pdf" });
-      const up = await uploadPdfToWorker(mainFile, `${payload.nama_meeting} (${payload.tanggal_acara}) - Materi 1`);
-      payload.pdf_name = up.file_name; payload.pdf_file_id = up.file_id; payload.status_pdf = `Terkirim ke Telegram (${up.file_name})`;
+      uploadTasks.push(
+        uploadPdfToWorker(mainFile, `${payload.nama_meeting} (${payload.tanggal_acara}) - Materi 1`)
+          .then((up) => ({ target: "main", up }))
+      );
+    }
+    extraDrafts.forEach((d, idx) => {
+      if (d.extraFile) {
+        uploadTasks.push(
+          uploadPdfToWorker(d.extraFile, `${payload.nama_meeting} (${payload.tanggal_acara}) - ${d.label}`)
+            .then((up) => ({ target: "extra", idx, up }))
+        );
+      }
+    });
+
+    if (uploadTasks.length) {
+      stage = "Upload PDF Materi";
+      setFormLoading(true, { title: `Mengunggah ${uploadTasks.length} File PDF`, subtitle: "Diproses paralel ke Telegram...", percent: 32, step: "pdf" });
+      const results = await Promise.all(uploadTasks);
+      for (const item of results) {
+        if (item.target === "main") {
+          payload.pdf_name = item.up.file_name;
+          payload.pdf_file_id = item.up.file_id;
+          payload.status_pdf = `Terkirim ke Telegram (${item.up.file_name})`;
+        } else {
+          extraDrafts[item.idx].pdfFileId = item.up.file_id;
+          extraDrafts[item.idx].pdfName = item.up.file_name;
+        }
+      }
     }
 
-   const extraRows = [...document.querySelectorAll(".paparan-row")];
-const extraDrafts = extraRows.map((r, i) => ({
-  row: r,
-  judul: r.querySelector(".paparan-judul").value.trim(),
-  link: r.querySelector(".paparan-link").value.trim(),
-  extraFile: r.querySelector(".paparan-pdf-file").files[0] || null,
-  pdfFileId: r.dataset.pdfFileId || "",
-  pdfName: r.dataset.pdfName || "",
-  label: r.querySelector(".paparan-judul").value.trim() || `Materi ${i + 2}`,
-}));
-
-const uploadTasks = [];
-if (mainFile) {
-  uploadTasks.push(
-    uploadPdfToWorker(mainFile, `${payload.nama_meeting} (${payload.tanggal_acara}) - Materi 1`)
-      .then((up) => ({ target: "main", up }))
-  );
-}
-extraDrafts.forEach((d, idx) => {
-  if (d.extraFile) {
-    uploadTasks.push(
-      uploadPdfToWorker(d.extraFile, `${payload.nama_meeting} (${payload.tanggal_acara}) - ${d.label}`)
-        .then((up) => ({ target: "extra", idx, up }))
-    );
-  }
-});
-
-if (uploadTasks.length) {
-  stage = "Upload PDF Materi";
-  setFormLoading(true, {
-    title: `Mengunggah ${uploadTasks.length} File PDF`,
-    subtitle: "Diproses paralel ke Telegram...",
-    percent: 32,
-    step: "pdf",
-  });
-  const results = await Promise.all(uploadTasks);
-  for (const item of results) {
-    if (item.target === "main") {
-      payload.pdf_name = item.up.file_name;
-      payload.pdf_file_id = item.up.file_id;
-      payload.status_pdf = `Terkirim ke Telegram (${item.up.file_name})`;
-    } else {
-      extraDrafts[item.idx].pdfFileId = item.up.file_id;
-      extraDrafts[item.idx].pdfName = item.up.file_name;
-    }
-  }
-}
-
-const extras = extraDrafts
-  .filter((d) => d.judul || d.link || d.pdfFileId)
-  .map((d) => ({
-    judul: d.judul,
-    link: d.link,
-    pdf_file_id: d.pdfFileId,
-    pdf_name: d.pdfName,
-  }));
-payload.paparan_lainnya = extras;
-
+    payload.paparan_lainnya = extraDrafts
+      .filter((d) => d.judul || d.link || d.pdfFileId)
+      .map((d) => ({ judul: d.judul, link: d.link, pdf_file_id: d.pdfFileId, pdf_name: d.pdfName }));
 
     const photoRows = [...document.querySelectorAll(".photo-row")];
-const photosPayload = [];
-const pendingTelegramPhotos = [];
+    const photosPayload = [];
+    const pendingTelegramPhotos = [];
 
-for (let i = 0; i < photoRows.length; i += 1) {
-  const r = photoRows[i];
-  const caption = r.querySelector(".photo-caption").value.trim();
-  const photoFile = r.querySelector(".photo-file-input").files[0];
-  const existingFileId = r.dataset.fileId || "";
-  const existingFileName = r.dataset.fileName || "";
+    for (let i = 0; i < photoRows.length; i += 1) {
+      const r = photoRows[i];
+      const caption = r.querySelector(".photo-caption").value.trim();
+      const photoFile = r.querySelector(".photo-file-input").files[0] || null;
+      const existingFileId = String(r.dataset.fileId || "").trim();
+      const existingFileName = String(r.dataset.fileName || "").trim();
+      const existingUrl = String(r.dataset.existingUrl || "").trim();
 
-  if (photoFile) {
-    stage = `Kompres Foto ${i + 1}/${photoRows.length}`;
-    setFormLoading(true, { title: "Mengompres Foto Kegiatan", subtitle: `Foto ${i + 1} dari ${photoRows.length}`, percent: 52, step: "photo" });
-    const dataUrl = await compressImageToDataUrl(photoFile);
-    pendingTelegramPhotos.push({
-      index: photosPayload.length,
-      url: dataUrl,
-      file_name: photoFile.name,
-      caption,
-    });
-    photosPayload.push({ file_id: "", file_name: photoFile.name, caption });
-  } else if (existingFileId) {
-    photosPayload.push({ file_id: existingFileId, file_name: existingFileName, caption });
-  }
-}
-
-if (pendingTelegramPhotos.length) {
-  stage = "Upload Foto ke Telegram";
-  setFormLoading(true, { title: "Mengirim Foto ke Telegram", subtitle: `${pendingTelegramPhotos.length} foto kegiatan`, percent: 68, step: "photo" });
-  const res = await fetch(TELEGRAM_WORKER_URL, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${currentSession.access_token}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      action: "send_photos",
-      caption: `${payload.nama_meeting || "Rapat"} (${payload.tanggal_acara || "-"})`,
-      photos: pendingTelegramPhotos,
-    }),
-  });
-  const upData = await res.json().catch(() => ({}));
-  if (!res.ok || !upData.success || !Array.isArray(upData.photos)) {
-    throw new Error(upData.error || upData.detail || "Gagal mengirim foto ke Telegram.");
-  }
-  upData.photos.forEach((item, idx) => {
-    const targetIdx = pendingTelegramPhotos[idx]?.index;
-    if (typeof targetIdx === "number" && photosPayload[targetIdx]) {
-      photosPayload[targetIdx].file_id = item.file_id || "";
-      photosPayload[targetIdx].file_name = item.file_name || photosPayload[targetIdx].file_name;
+      if (photoFile) {
+        stage = `Kompres Foto ${i + 1}/${photoRows.length}`;
+        setFormLoading(true, { title: "Mengompres Foto Kegiatan", subtitle: `Foto ${i + 1} dari ${photoRows.length}`, percent: 54, step: "photo" });
+        const dataUrl = await compressImageToDataUrl(photoFile);
+        pendingTelegramPhotos.push({
+          index: photosPayload.length,
+          url: dataUrl,
+          file_name: photoFile.name,
+          caption,
+        });
+        photosPayload.push({ file_id: "", file_name: photoFile.name, caption });
+      } else if (existingFileId || existingUrl) {
+        photosPayload.push({ file_id: existingFileId, file_name: existingFileName, caption });
+      }
     }
-  });
-}
 
-payload.foto_kegiatan = photosPayload.filter((p) => p.file_id);
+    if (pendingTelegramPhotos.length) {
+      stage = "Upload Foto ke Telegram";
+      setFormLoading(true, { title: "Mengirim Foto ke Telegram", subtitle: `${pendingTelegramPhotos.length} foto kegiatan`, percent: 68, step: "photo" });
+      const res = await fetch(TELEGRAM_WORKER_URL, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${currentSession.access_token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          action: "send_photos",
+          caption: `${payload.nama_meeting || "Rapat"} (${payload.tanggal_acara || "-"})`,
+          photos: pendingTelegramPhotos,
+        }),
+      });
+      const upData = await res.json().catch(() => ({}));
+      if (!res.ok || !upData.success || !Array.isArray(upData.photos)) {
+        throw new Error(upData.error || upData.detail || "Gagal mengirim foto ke Telegram.");
+      }
+      upData.photos.forEach((item, idx) => {
+        const targetIdx = pendingTelegramPhotos[idx]?.index;
+        if (typeof targetIdx === "number" && photosPayload[targetIdx]) {
+          photosPayload[targetIdx].file_id = item.file_id || "";
+          photosPayload[targetIdx].file_name = item.file_name || photosPayload[targetIdx].file_name;
+        }
+      });
+    }
 
+    payload.foto_kegiatan = photosPayload.filter((p) => p.file_id);
 
     stage = "Simpan ke Supabase";
-    setFormLoading(true, { title: "Menyimpan ke Database", subtitle: "Menulis arsip meeting ke Supabase...", percent: 78, step: "db" });
+    setFormLoading(true, { title: "Menyimpan ke Database", subtitle: "Menulis arsip meeting ke Supabase...", percent: 82, step: "db" });
     const table = supabaseClient.from("meetings");
     const { data: savedRows, error } = id
       ? await table.update(payload).eq("id", id).select().single()
@@ -1809,7 +1808,7 @@ payload.foto_kegiatan = photosPayload.filter((p) => p.file_id);
     const meta = { id: recordForCard.id, nama_meeting: recordForCard.nama_meeting, tanggal_acara: recordForCard.tanggal_acara };
 
     stage = "Kirim Card ke Telegram";
-    setFormLoading(true, { title: "Mengirim Auto-Card Telegram", subtitle: "Menyinkronkan ringkasan rapat...", percent: 94, step: "tg" });
+    setFormLoading(true, { title: "Mengirim Auto-Card Telegram", subtitle: "Menyinkronkan ringkasan rapat...", percent: 95, step: "tg" });
     let tgError = "";
     try {
       await sendCardToTelegram(cardText, meta);
@@ -1817,7 +1816,6 @@ payload.foto_kegiatan = photosPayload.filter((p) => p.file_id);
       tgError = tgErr.message || "Endpoint Worker belum mendukung kirim card";
     }
 
-    setFormLoading(false);
     closeFormModal();
     await loadMeetings();
 
@@ -1825,7 +1823,6 @@ payload.foto_kegiatan = photosPayload.filter((p) => p.file_id);
     else showAlert("Data tersimpan & auto-card berhasil terkirim ke Telegram.", "success");
   } catch (err) {
     console.error("[saveMeeting error]", stage, err);
-    setFormLoading(false);
     closeFormModal();
     showAlert(`Gagal saat ${stage}: ${err.message || "Terjadi kesalahan."}`, "error");
   } finally {
