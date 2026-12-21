@@ -984,6 +984,41 @@ function getFileUrlsById(rawId, fileName = "dokumen.pdf") {
   const query = `file_id=${encodeURIComponent(fileId)}&name=${encodeURIComponent(fileName || "dokumen.pdf")}`;
   return { viewUrl: `${base}/?${query}&mode=view`, downloadUrl: `${base}/?${query}&mode=download` };
 }
+async function handleDownloadPdf(ev, downloadUrl, fallbackViewUrl = "") {
+  ev.preventDefault();
+  closeMiniPopover();
+
+  try {
+    const res = await fetch(downloadUrl);
+    if (res.ok) {
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = new URL(downloadUrl).searchParams.get("name") || "dokumen.pdf";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+      return;
+    }
+
+    const errJson = await res.json().catch(() => ({}));
+    const detail = String(errJson.detail || errJson.error || "");
+    if (/too big/i.test(detail)) {
+      showAlert(
+        fallbackViewUrl
+          ? "File PDF > 20 MB tidak bisa diunduh lewat bot Telegram. Gunakan tombol Lihat untuk membuka link eksternalnya."
+          : "File PDF > 20 MB tidak bisa diunduh lewat bot Telegram. Buka langsung di channel Telegram atau kompres PDF-nya.",
+        "error"
+      );
+      return;
+    }
+    showAlert(errJson.error || "Gagal mengunduh PDF dari Telegram.", "error");
+  } catch {
+    showAlert("Koneksi gagal saat mengecek file PDF.", "error");
+  }
+}
 
 function openMiniDocPopover(ev, meetingId, pairIndex) {
   ev.stopPropagation();
@@ -997,10 +1032,11 @@ function openMiniDocPopover(ev, meetingId, pairIndex) {
   if (!canvaLink && !pdfUrls) {
     pop.innerHTML = `<div class="mini-pop-empty">Tidak ada data</div>`;
   } else {
-    pop.innerHTML = `
+        pop.innerHTML = `
       ${canvaLink ? `<a href="${escapeHtml(canvaLink)}" target="_blank" rel="noopener noreferrer" onclick="closeMiniPopover()" class="mini-pop-item">${ICONS.eye}<span>Lihat</span></a>` : ""}
-      ${pdfUrls ? `<a href="${escapeHtml(pdfUrls.downloadUrl)}" onclick="closeMiniPopover()" class="mini-pop-item">${ICONS.download}<span>Download PDF</span></a>` : ""}
+      ${pdfUrls ? `<button type="button" onclick="handleDownloadPdf(event, '${escapeHtml(pdfUrls.downloadUrl)}', '${escapeHtml(canvaLink)}')" class="mini-pop-item">${ICONS.download}<span>Download PDF</span></button>` : ""}
     `;
+
   }
   positionPopover(ev.currentTarget);
 }
