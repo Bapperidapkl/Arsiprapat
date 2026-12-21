@@ -260,9 +260,39 @@
 
   .modal { position: fixed; inset: 0; z-index: 50; background: rgba(15, 23, 42, 0.52); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 16px; }
   .panel {
+    position: relative;
     background: #ffffff; border-radius: 24px; width: 100%; max-width: 44rem; max-height: 90vh; overflow-y: auto; padding: 24px;
     border: 1px solid rgba(255, 255, 255, 0.7); box-shadow: 0 32px 68px -18px rgba(15, 23, 42, 0.36);
   }
+
+  .form-loading-overlay {
+    position: absolute; inset: 0; z-index: 30; border-radius: 24px;
+    background: rgba(248, 252, 254, 0.94); backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center; padding: 24px;
+  }
+  .loader-card {
+    width: 100%; max-width: 26rem; background: #ffffff; border: 1px solid #d5e6ef;
+    border-radius: 22px; padding: 24px; box-shadow: 0 24px 48px -20px rgba(18, 92, 114, 0.35); text-align: center;
+  }
+  .loader-ring {
+    width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 999px;
+    border: 4px solid #dff1f6; border-top-color: #12677d; border-right-color: #0ea5a4;
+    animation: refreshSpinOnce 0.85s linear infinite;
+  }
+  .loader-bar-track {
+    width: 100%; height: 8px; border-radius: 999px; background: #e6f2f6; overflow: hidden; margin-top: 14px;
+  }
+  .loader-bar-fill {
+    height: 100%; width: 15%; border-radius: 999px;
+    background: linear-gradient(90deg, #12677d, #1b8a9c, #0ea5a4); transition: width 0.35s ease;
+  }
+  .loader-steps { margin-top: 14px; text-align: left; display: grid; gap: 6px; font-size: 12px; }
+  .loader-step { display: flex; align-items: center; gap: 8px; color: #64748b; font-weight: 600; }
+  .loader-step.is-active { color: #125c72; }
+  .loader-step.is-done { color: #059669; }
+  .loader-step-dot { width: 8px; height: 8px; border-radius: 999px; background: #cbd5e1; flex: 0 0 auto; }
+  .loader-step.is-active .loader-step-dot { background: #1b8a9c; box-shadow: 0 0 0 4px rgba(27, 138, 156, 0.18); }
+  .loader-step.is-done .loader-step-dot { background: #10b981; }
 
   .d-judul { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 8px; }
   .d-link { display: flex; justify-content: space-between; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 13px; padding: 10px 14px; margin-bottom: 6px; background: #f8fbfd; text-decoration: none; }
@@ -679,6 +709,25 @@
         <button type="submit" id="btnSaveMeeting" class="btn btn-teal">Simpan &amp; Kirim Card</button>
       </div>
     </form>
+
+    <div id="formLoadingOverlay" class="form-loading-overlay hidden" aria-live="polite">
+      <div class="loader-card">
+        <div class="loader-ring"></div>
+        <div id="loaderTitle" class="text-base font-extrabold text-slate-900">Menyimpan Rapat...</div>
+        <div id="loaderSubtitle" class="text-xs text-slate-500 mt-1">Mohon tunggu sebentar</div>
+
+        <div class="loader-bar-track">
+          <div id="loaderBarFill" class="loader-bar-fill"></div>
+        </div>
+
+        <div id="loaderSteps" class="loader-steps">
+          <div class="loader-step" data-step="pdf"><span class="loader-step-dot"></span><span>Upload PDF materi</span></div>
+          <div class="loader-step" data-step="photo"><span class="loader-step-dot"></span><span>Kompres foto kegiatan</span></div>
+          <div class="loader-step" data-step="db"><span class="loader-step-dot"></span><span>Simpan ke database</span></div>
+          <div class="loader-step" data-step="tg"><span class="loader-step-dot"></span><span>Kirim auto-card ke Telegram</span></div>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -699,6 +748,7 @@ let turnstileWidgetId = null;
 let turnstileToken = "";
 let teksWA = "";
 let activeCardMeta = null;
+let lastFailedCard = null;
 let selectedDateFilter = "";
 let calendarCursor = new Date();
 let historyCache = { rooms: [], categories: [] };
@@ -755,6 +805,67 @@ function showAlert(message, type = "info") {
   $("statusAlert").textContent = message;
   $("statusAlert").classList.remove("hidden");
   $("statusAlert").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function setFormLoading(active, { title = "", subtitle = "", percent = 15, step = "" } = {}) {
+  const overlay = $("formLoadingOverlay");
+  const panel = $("formModal")?.querySelector(".panel");
+  if (!overlay || !panel) return;
+
+  if (!active) {
+    overlay.classList.add("hidden");
+    panel.style.overflowY = "auto";
+    return;
+  }
+
+  panel.scrollTop = 0;
+  panel.style.overflowY = "hidden";
+  overlay.classList.remove("hidden");
+
+  if (title) $("loaderTitle").textContent = title;
+  if (subtitle) $("loaderSubtitle").textContent = subtitle;
+  $("loaderBarFill").style.width = `${Math.max(8, Math.min(100, percent))}%`;
+
+  const order = ["pdf", "photo", "db", "tg"];
+  const activeIdx = order.indexOf(step);
+  overlay.querySelectorAll(".loader-step").forEach((el, idx) => {
+    el.classList.remove("is-active", "is-done");
+    if (activeIdx === -1) return;
+    if (idx < activeIdx) el.classList.add("is-done");
+    else if (idx === activeIdx) el.classList.add("is-active");
+  });
+}
+
+function showTelegramRetryAlert(reason, cardText, meta) {
+  lastFailedCard = { cardText, meta };
+  $("statusAlert").className = "p-3.5 rounded-2xl text-sm font-medium bg-amber-50 text-amber-900 border border-amber-200 flex flex-wrap items-center justify-between gap-3";
+  $("statusAlert").innerHTML = `
+    <div class="min-w-0">
+      Data tersimpan ke database, tapi <b>auto-card Telegram belum terkirim</b> (${escapeHtml(reason)}).
+    </div>
+    <button type="button" onclick="retryLastTelegramCard(this)" class="btn btn-teal !py-1.5 !px-3 !text-xs shrink-0">
+      Kirim Ulang Card
+    </button>
+  `;
+  $("statusAlert").classList.remove("hidden");
+}
+
+async function retryLastTelegramCard(btn) {
+  if (!lastFailedCard) return;
+  if (!(await enforceSessionTimeout())) return showAlert("Login admin diperlukan.", "error");
+  const prev = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "Mengirim...";
+  try {
+    await sendCardToTelegram(lastFailedCard.cardText, lastFailedCard.meta);
+    lastFailedCard = null;
+    showAlert("Card informasi berhasil dikirim ke Telegram.", "success");
+  } catch (err) {
+    showAlert(`Masih gagal kirim ke Telegram: ${err.message}`, "error");
+    btn.textContent = prev;
+  } finally {
+    btn.disabled = false;
+  }
 }
 
 /* ---------- Custom Combobox Riwayat ---------- */
@@ -1306,17 +1417,31 @@ async function salinDetail(tombol) { await copyToClipboard(teksWA, tombol, "Sali
 async function salinDariCard(tombol) { await copyToClipboard(teksWA, tombol, `${ICONS.copy}<span>Salin Informasi</span>`); }
 
 async function sendCardToTelegram(cardText, meta = {}) {
-  if (!currentSession?.access_token) throw new Error("Token admin tidak tersedia.");
-  const response = await fetch(TELEGRAM_WORKER_URL, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${currentSession.access_token}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ action: "send_card", card_text: cardText, meta }),
-  });
-  const result = await response.json().catch(() => ({}));
-  if (!response.ok || result.success === false) {
-    throw new Error(result.error || result.detail || "Worker belum mengaktifkan kirim card otomatis.");
+  const headers = { "Content-Type": "application/json" };
+  if (currentSession?.access_token) headers.Authorization = `Bearer ${currentSession.access_token}`;
+
+  const candidates = [
+    { action: "send_card", card_text: cardText, text: cardText, meta },
+    { type: "card", text: cardText, meta },
+    { text: cardText },
+  ];
+
+  let lastErr = "Worker tidak merespons kirim card.";
+  for (const body of candidates) {
+    const res = await fetch(TELEGRAM_WORKER_URL, {
+      method: "POST",
+      headers,
+      body: JSON.stringify(body),
+    });
+    const rawText = await res.text();
+    let parsed = {};
+    try { parsed = JSON.parse(rawText); } catch {}
+
+    if (res.ok && parsed.success !== false) return parsed;
+    lastErr = parsed.error || parsed.detail || parsed.message || rawText.slice(0, 140) || `HTTP ${res.status}`;
+    if (res.status === 401 || res.status === 403) break;
   }
-  return result;
+  throw new Error(lastErr);
 }
 
 async function kirimUlangCardTelegram(btn) {
@@ -1462,6 +1587,7 @@ const FIELDS = ["nama_meeting", "tanggal_acara", "ruang_rapat", "kategori", "pap
 
 async function openFormModal(existing = null) {
   if (!(await enforceSessionTimeout())) return showAlert("Silakan login Admin terlebih dahulu.", "error");
+  setFormLoading(false);
   syncHistoryCache();
   $("meetingForm").reset();
   $("paparanLainnyaContainer").innerHTML = "";
@@ -1476,7 +1602,7 @@ async function openFormModal(existing = null) {
   getPhotosList(existing || {}).forEach((p) => addPhotoRow(p));
   $("formModal").classList.remove("hidden");
 }
-function closeFormModal() { $("formModal").classList.add("hidden"); }
+function closeFormModal() { setFormLoading(false); $("formModal").classList.add("hidden"); }
 function editMeeting(id) { const found = meetingsCache.find((m) => String(m.id) === String(id)); if (found) openFormModal(found); }
 
 async function deleteMeeting(id) {
@@ -1507,8 +1633,11 @@ async function uploadPdfToWorker(file, caption) {
 async function saveMeeting(e) {
   e.preventDefault();
   if (!(await enforceSessionTimeout())) return showAlert("Sesi admin telah berakhir. Silakan login kembali.", "error");
-  const btn = $("btnSaveMeeting"); btn.disabled = true; btn.textContent = "Menyimpan...";
+  const btn = $("btnSaveMeeting");
+  btn.disabled = true;
   let stage = "Menyiapkan data";
+  setFormLoading(true, { title: "Menyiapkan Data Rapat", subtitle: "Memeriksa lampiran dan form...", percent: 12, step: "pdf" });
+
   try {
     const id = $("meetingId").value;
     const payload = {};
@@ -1517,7 +1646,7 @@ async function saveMeeting(e) {
     const mainFile = $("pdfFile").files[0];
     if (mainFile) {
       stage = "Upload PDF Materi 1";
-      btn.textContent = "Mengirim PDF Materi 1...";
+      setFormLoading(true, { title: "Mengunggah PDF Materi 1", subtitle: mainFile.name, percent: 25, step: "pdf" });
       const up = await uploadPdfToWorker(mainFile, `${payload.nama_meeting} (${payload.tanggal_acara}) - Materi 1`);
       payload.pdf_name = up.file_name; payload.pdf_file_id = up.file_id; payload.status_pdf = `Terkirim ke Telegram (${up.file_name})`;
     }
@@ -1532,7 +1661,7 @@ async function saveMeeting(e) {
       let pdfFileId = r.dataset.pdfFileId || "", pdfName = r.dataset.pdfName || "";
       if (extraFile) {
         stage = `Upload PDF Materi ${i + 2}`;
-        btn.textContent = `Mengirim PDF Materi ${i + 2}...`;
+        setFormLoading(true, { title: `Mengunggah PDF Materi ${i + 2}`, subtitle: extraFile.name, percent: 38, step: "pdf" });
         const up = await uploadPdfToWorker(extraFile, `${payload.nama_meeting} (${payload.tanggal_acara}) - ${judul || `Materi ${i + 2}`}`);
         pdfFileId = up.file_id; pdfName = up.file_name;
       }
@@ -1549,7 +1678,7 @@ async function saveMeeting(e) {
       let fileId = r.dataset.fileId || "", fileName = r.dataset.fileName || "", url = r.dataset.existingUrl || "";
       if (photoFile) {
         stage = `Kompres Foto ${i + 1}/${photoRows.length}`;
-        btn.textContent = `Memproses Foto ${i + 1}/${photoRows.length}...`;
+        setFormLoading(true, { title: "Mengompres Foto Kegiatan", subtitle: `Foto ${i + 1} dari ${photoRows.length}`, percent: 58, step: "photo" });
         url = await compressImageToDataUrl(photoFile);
         fileName = photoFile.name;
         fileId = "";
@@ -1559,6 +1688,7 @@ async function saveMeeting(e) {
     payload.foto_kegiatan = photosPayload;
 
     stage = "Simpan ke Supabase";
+    setFormLoading(true, { title: "Menyimpan ke Database", subtitle: "Menulis arsip meeting ke Supabase...", percent: 78, step: "db" });
     const table = supabaseClient.from("meetings");
     const { data: savedRows, error } = id
       ? await table.update(payload).eq("id", id).select().single()
@@ -1566,25 +1696,33 @@ async function saveMeeting(e) {
     if (error) throw new Error("Gagal menyimpan ke Supabase: " + error.message);
 
     saveLocalHistory(payload.ruang_rapat, payload.kategori);
-    closeFormModal();
 
     const recordForCard = savedRows || { ...payload, id };
     const { text: cardText } = buildShareText(recordForCard);
+    const meta = { id: recordForCard.id, nama_meeting: recordForCard.nama_meeting, tanggal_acara: recordForCard.tanggal_acara };
+
+    stage = "Kirim Card ke Telegram";
+    setFormLoading(true, { title: "Mengirim Auto-Card Telegram", subtitle: "Menyinkronkan ringkasan rapat...", percent: 94, step: "tg" });
+    let tgError = "";
     try {
-      btn.textContent = "Mengirim Card Telegram...";
-      await sendCardToTelegram(cardText, { id: recordForCard.id, nama_meeting: recordForCard.nama_meeting, tanggal_acara: recordForCard.tanggal_acara });
-      showAlert("Data tersimpan & card informasi otomatis terkirim ke Telegram.", "success");
+      await sendCardToTelegram(cardText, meta);
     } catch (tgErr) {
-      showAlert(`Data tersimpan ke Supabase, tapi auto-kirim card Telegram gagal: ${tgErr.message}`, "error");
+      tgError = tgErr.message || "Endpoint Worker belum mendukung kirim card";
     }
+
+    setFormLoading(false);
+    closeFormModal();
     await loadMeetings();
+
+    if (tgError) showTelegramRetryAlert(tgError, cardText, meta);
+    else showAlert("Data tersimpan & auto-card berhasil terkirim ke Telegram.", "success");
   } catch (err) {
     console.error("[saveMeeting error]", stage, err);
+    setFormLoading(false);
     closeFormModal();
     showAlert(`Gagal saat ${stage}: ${err.message || "Terjadi kesalahan."}`, "error");
   } finally {
     btn.disabled = false;
-    btn.textContent = "Simpan & Kirim Card";
   }
 }
 
