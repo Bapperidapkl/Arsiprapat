@@ -1670,22 +1670,62 @@ async function saveMeeting(e) {
     payload.paparan_lainnya = extras;
 
     const photoRows = [...document.querySelectorAll(".photo-row")];
-    const photosPayload = [];
-    for (let i = 0; i < photoRows.length; i += 1) {
-      const r = photoRows[i];
-      const caption = r.querySelector(".photo-caption").value.trim();
-      const photoFile = r.querySelector(".photo-file-input").files[0];
-      let fileId = r.dataset.fileId || "", fileName = r.dataset.fileName || "", url = r.dataset.existingUrl || "";
-      if (photoFile) {
-        stage = `Kompres Foto ${i + 1}/${photoRows.length}`;
-        setFormLoading(true, { title: "Mengompres Foto Kegiatan", subtitle: `Foto ${i + 1} dari ${photoRows.length}`, percent: 58, step: "photo" });
-        url = await compressImageToDataUrl(photoFile);
-        fileName = photoFile.name;
-        fileId = "";
-      }
-      if (url || fileId) photosPayload.push({ file_id: fileId, file_name: fileName, url, caption });
+const photosPayload = [];
+const pendingTelegramPhotos = [];
+
+for (let i = 0; i < photoRows.length; i += 1) {
+  const r = photoRows[i];
+  const caption = r.querySelector(".photo-caption").value.trim();
+  const photoFile = r.querySelector(".photo-file-input").files[0];
+  const existingFileId = r.dataset.fileId || "";
+  const existingFileName = r.dataset.fileName || "";
+
+  if (photoFile) {
+    stage = `Kompres Foto ${i + 1}/${photoRows.length}`;
+    setFormLoading(true, { title: "Mengompres Foto Kegiatan", subtitle: `Foto ${i + 1} dari ${photoRows.length}`, percent: 52, step: "photo" });
+    const dataUrl = await compressImageToDataUrl(photoFile);
+    pendingTelegramPhotos.push({
+      index: photosPayload.length,
+      url: dataUrl,
+      file_name: photoFile.name,
+      caption,
+    });
+    photosPayload.push({ file_id: "", file_name: photoFile.name, caption });
+  } else if (existingFileId) {
+    photosPayload.push({ file_id: existingFileId, file_name: existingFileName, caption });
+  }
+}
+
+if (pendingTelegramPhotos.length) {
+  stage = "Upload Foto ke Telegram";
+  setFormLoading(true, { title: "Mengirim Foto ke Telegram", subtitle: `${pendingTelegramPhotos.length} foto kegiatan`, percent: 68, step: "photo" });
+  const res = await fetch(TELEGRAM_WORKER_URL, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${currentSession.access_token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      action: "send_photos",
+      caption: `${payload.nama_meeting || "Rapat"} (${payload.tanggal_acara || "-"})`,
+      photos: pendingTelegramPhotos,
+    }),
+  });
+  const upData = await res.json().catch(() => ({}));
+  if (!res.ok || !upData.success || !Array.isArray(upData.photos)) {
+    throw new Error(upData.error || upData.detail || "Gagal mengirim foto ke Telegram.");
+  }
+  upData.photos.forEach((item, idx) => {
+    const targetIdx = pendingTelegramPhotos[idx]?.index;
+    if (typeof targetIdx === "number" && photosPayload[targetIdx]) {
+      photosPayload[targetIdx].file_id = item.file_id || "";
+      photosPayload[targetIdx].file_name = item.file_name || photosPayload[targetIdx].file_name;
     }
-    payload.foto_kegiatan = photosPayload;
+  });
+}
+
+payload.foto_kegiatan = photosPayload.filter((p) => p.file_id);
+
 
     stage = "Simpan ke Supabase";
     setFormLoading(true, { title: "Menyimpan ke Database", subtitle: "Menulis arsip meeting ke Supabase...", percent: 78, step: "db" });
