@@ -749,6 +749,8 @@ let turnstileToken = "";
 let teksWA = "";
 let activeCardMeta = null;
 let lastFailedCard = null;
+let editingExistingMeta = null;
+
 let selectedDateFilter = "";
 let calendarCursor = new Date();
 let historyCache = { rooms: [], categories: [] };
@@ -1512,10 +1514,21 @@ function addPaparanRow(data = {}) {
 function addPhotoRow(data = {}, preselectedFile = null) {
   const row = document.createElement("div");
   row.className = "photo-row p-3 rounded-2xl bg-white border border-[#e2ebf2] flex flex-col sm:flex-row sm:items-center gap-3";
-  row.dataset.fileId = data.file_id || "";
-  row.dataset.fileName = data.file_name || "";
-  row.dataset.existingUrl = isImageSrc(data.url) ? data.url : "";
-  const previewSrc = preselectedFile ? URL.createObjectURL(preselectedFile) : row.dataset.existingUrl;
+
+  const existingFileId = String(data.file_id || "").trim();
+  const existingFileName = String(data.file_name || "").trim();
+  const existingUrl = isImageSrc(data.url) ? String(data.url).trim() : "";
+
+  row.dataset.fileId = existingFileId;
+  row.dataset.fileName = existingFileName;
+  row.dataset.existingUrl = existingUrl;
+
+  let previewSrc = existingUrl;
+  if (preselectedFile) {
+    previewSrc = URL.createObjectURL(preselectedFile);
+  } else if (!previewSrc && existingFileId) {
+    previewSrc = getFileUrlsById(existingFileId, existingFileName || "foto.jpg")?.viewUrl || "";
+  }
 
   row.innerHTML = `
     <div class="w-20 h-16 rounded-xl overflow-hidden border border-[#dbe4ec] bg-slate-100 shrink-0 flex items-center justify-center">
@@ -1529,7 +1542,11 @@ function addPhotoRow(data = {}, preselectedFile = null) {
           <input type="file" accept="image/*" class="hidden photo-file-input">
         </label>
       </div>
-      <div class="text-[11px] text-slate-400 truncate photo-file-label">${preselectedFile ? `${preselectedFile.name} (${(preselectedFile.size / 1024).toFixed(0)} KB)` : (data.file_name ? `Tersimpan: ${data.file_name}` : "Belum ada file baru dipilih")}</div>
+      <div class="text-[11px] text-slate-400 truncate photo-file-label">
+        ${preselectedFile
+          ? `${escapeHtml(preselectedFile.name)} (${(preselectedFile.size / 1024).toFixed(0)} KB)`
+          : (existingFileName ? `Tersimpan: ${escapeHtml(existingFileName)}` : (existingFileId ? "Tersimpan di Telegram" : "Belum ada file baru dipilih"))}
+      </div>
     </div>
     <button type="button" onclick="this.closest('.photo-row').remove()" class="btn text-rose-600 shrink-0 self-end sm:self-center">&times;</button>`;
 
@@ -1546,10 +1563,6 @@ function addPhotoRow(data = {}, preselectedFile = null) {
   $("fotoKegiatanContainer").appendChild(row);
 }
 
-function handleBulkPhotosPicked(inputEl) {
-  [...(inputEl.files || [])].forEach((file) => addPhotoRow({}, file));
-  inputEl.value = "";
-}
 
 const photoDz = $("photoDropzone");
 if (photoDz) {
@@ -1592,6 +1605,14 @@ async function openFormModal(existing = null) {
   $("meetingForm").reset();
   $("paparanLainnyaContainer").innerHTML = "";
   $("fotoKegiatanContainer").innerHTML = "";
+
+  editingExistingMeta = existing ? {
+    id: existing.id || "",
+    pdf_file_id: existing.pdf_file_id || "",
+    pdf_name: existing.pdf_name || "",
+    status_pdf: existing.status_pdf || "",
+  } : null;
+
   $("meetingId").value = existing?.id || "";
   $("formModalTitle").textContent = existing ? "Edit Meeting" : "Tambah Meeting Baru";
   FIELDS.forEach((f) => ($(f).value = existing?.[f] || ""));
@@ -1602,7 +1623,7 @@ async function openFormModal(existing = null) {
   getPhotosList(existing || {}).forEach((p) => addPhotoRow(p));
   $("formModal").classList.remove("hidden");
 }
-function closeFormModal() { setFormLoading(false); $("formModal").classList.add("hidden"); }
+
 function editMeeting(id) { const found = meetingsCache.find((m) => String(m.id) === String(id)); if (found) openFormModal(found); }
 
 async function deleteMeeting(id) {
@@ -1642,6 +1663,11 @@ async function saveMeeting(e) {
     const id = $("meetingId").value;
     const payload = {};
     FIELDS.forEach((f) => (payload[f] = $(f).value.trim() || null));
+    if (id && editingExistingMeta) {
+      payload.pdf_file_id = editingExistingMeta.pdf_file_id || null;
+      payload.pdf_name = editingExistingMeta.pdf_name || null;
+      payload.status_pdf = editingExistingMeta.status_pdf || null;
+    }
 
     const mainFile = $("pdfFile").files[0];
     if (mainFile) {
