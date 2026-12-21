@@ -616,31 +616,30 @@
         </div>
       </div>
 
+      <!-- Materi 1 disamakan formatnya dengan Materi 2 -->
       <div class="form-section space-y-3">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-extrabold text-[#125c72]">Materi 1 (Paparan Utama) &amp; File PDF</span>
-          <span class="text-[11px] px-2 py-0.5 rounded-full bg-white border border-[#dce8f0] text-slate-500">Opsional</span>
-        </div>
-        <div class="grid md:grid-cols-2 gap-3 items-start">
           <div>
-            <label for="paparan_bapperida" class="lbl">Link Materi 1 (Canva / Dokumen)</label>
-            <input id="paparan_bapperida" class="in" placeholder="https://canva.com/...">
+            <span class="lbl !mb-0">Materi 1 (Paparan Utama) &amp; Drag-and-Drop PDF</span>
+            <p class="text-[11px] text-slate-500">Format disamakan dengan materi tambahan.</p>
           </div>
-          <div>
-            <span class="lbl">Upload / Drag &amp; Drop PDF Materi 1</span>
-            <div id="mainPdfDropzone" class="dropzone-box">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <span class="w-9 h-9 rounded-xl bg-[#e4f4f7] text-[#125c72] flex items-center justify-center shrink-0">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
-                </span>
-                <div class="min-w-0">
-                  <div id="mainPdfLabel" class="text-xs font-bold text-slate-700 truncate">Tarik PDF ke sini atau klik pilih</div>
-                  <div id="currentPdfStatus" class="text-[11px] text-slate-400 truncate">Belum ada file PDF dipilih</div>
-                </div>
-              </div>
-              <span class="text-[11px] font-bold text-[#125c72] shrink-0">PDF</span>
-              <input id="pdfFile" type="file" accept="application/pdf">
+          <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white border border-[#dce8f0] text-slate-500">Opsional</span>
+        </div>
+
+        <div class="p-3 rounded-2xl bg-white border border-[#e2ebf2] space-y-2.5">
+          <div class="grid sm:grid-cols-2 gap-2">
+            <input id="materi1_label" value="Paparan Utama (Materi 1)" class="in" placeholder="Nama Materi 1">
+            <input id="paparan_bapperida" class="in" placeholder="Link Materi 1 (Canva / opsional)">
+          </div>
+          <div id="mainPdfDropzone" class="dropzone-box">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-8 h-8 rounded-xl bg-[#e4f4f7] text-[#125c72] flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              </span>
+              <span id="currentPdfStatus" class="text-xs text-slate-600 truncate">Tarik file PDF ke sini atau klik untuk memilih (opsional)</span>
             </div>
+            <span class="text-[11px] font-bold text-[#125c72] shrink-0">PDF</span>
+            <input id="pdfFile" type="file" accept="application/pdf">
           </div>
         </div>
       </div>
@@ -1172,7 +1171,7 @@ function getPhotosList(m) {
 
 function getMaterialPdfPairs(m) {
   const pairs = [{
-    label: "Materi 1 (Paparan Utama)",
+    label: "Paparan Utama (Materi 1)",
     link: String(m.paparan_bapperida || "").trim(),
     pdfFileId: m.pdf_file_id || "",
     pdfName: m.pdf_name || "materi-1.pdf",
@@ -1362,8 +1361,12 @@ function buildShareText(m) {
 function renderPhotosGalleryHtml(photos) {
   if (!photos.length) return `<p class="text-xs text-slate-400">Tidak ada foto kegiatan.</p>`;
   return `<div class="photo-grid">${photos.map((p, idx) => {
-    const src = isImageSrc(p.url) ? p.url : (p.file_id ? getFileUrlsById(p.file_id, p.file_name || `foto-${idx + 1}.jpg`)?.viewUrl : "");
-    return `<a href="${escapeHtml(src)}" target="_blank" rel="noopener noreferrer" class="photo-thumb" title="${escapeHtml(p.caption || p.file_name || `Foto ${idx + 1}`)}">${src ? `<img src="${escapeHtml(src)}" alt="${escapeHtml(p.caption || `Foto ${idx + 1}`)}">` : ""}</a>`;
+    const fname = p.file_name || `foto-${idx + 1}.jpg`;
+    const src = isImageSrc(p.url) ? p.url : (p.file_id ? getFileUrlsById(p.file_id, fname)?.viewUrl : "");
+    return `
+      <a href="${escapeHtml(src)}" target="_blank" rel="noopener noreferrer" class="photo-thumb flex items-center justify-center p-2 text-center" title="${escapeHtml(p.caption || fname)}">
+        ${src ? `<img src="${escapeHtml(src)}" alt="${escapeHtml(p.caption || fname)}" onerror="this.remove(); this.parentElement.innerHTML='<span class=\\'text-[10px] text-slate-500 font-semibold\\'>Foto di Telegram<br>(buka tab)</span>';">` : `<span class="text-[10px] text-slate-500 font-semibold">Foto di Telegram</span>`}
+      </a>`;
   }).join("")}</div>`;
 }
 
@@ -1479,8 +1482,7 @@ function bindDropzone(dropzoneEl, inputEl, onFilePicked) {
 }
 
 bindDropzone($("mainPdfDropzone"), $("pdfFile"), (file) => {
-  $("mainPdfLabel").textContent = file.name;
-  $("currentPdfStatus").textContent = `Siap diunggah (${(file.size / 1024).toFixed(0)} KB)`;
+  $("currentPdfStatus").textContent = `${file.name} (${(file.size / 1024).toFixed(0)} KB)`;
 });
 
 function addPaparanRow(data = {}) {
@@ -1529,8 +1531,10 @@ function addPhotoRow(data = {}, preselectedFile = null) {
   }
 
   row.innerHTML = `
-    <div class="w-20 h-16 rounded-xl overflow-hidden border border-[#dbe4ec] bg-slate-100 shrink-0 flex items-center justify-center">
-      ${previewSrc ? `<img src="${escapeHtml(previewSrc)}" alt="Preview foto" class="w-full h-full object-cover">` : `<span class="text-[10px] text-slate-400">No img</span>`}
+    <div class="w-20 h-16 rounded-xl overflow-hidden border border-[#dbe4ec] bg-slate-100 shrink-0 flex items-center justify-center p-1 text-center">
+      ${previewSrc
+        ? `<img src="${escapeHtml(previewSrc)}" alt="Preview foto" class="w-full h-full object-cover" onerror="this.remove(); this.parentElement.innerHTML='<span class=\\'text-[9px] text-slate-500 font-semibold leading-tight\\'>Telegram<br>File</span>';">`
+        : `<span class="text-[10px] text-slate-400">No img</span>`}
     </div>
     <div class="flex-1 min-w-0 space-y-2">
       <div class="flex flex-col sm:flex-row gap-2">
@@ -1549,13 +1553,13 @@ function addPhotoRow(data = {}, preselectedFile = null) {
     <button type="button" onclick="this.closest('.photo-row').remove()" class="btn text-rose-600 shrink-0 self-end sm:self-center">&times;</button>`;
 
   const fileInput = row.querySelector(".photo-file-input");
-  const imgEl = row.querySelector("img");
   const labelEl = row.querySelector(".photo-file-label");
   if (preselectedFile) assignFileToInput(fileInput, preselectedFile);
   fileInput.addEventListener("change", () => {
     const f = fileInput.files?.[0];
     if (!f) return;
-    if (imgEl) imgEl.src = URL.createObjectURL(f);
+    const thumbBox = row.querySelector(".w-20");
+    if (thumbBox) thumbBox.innerHTML = `<img src="${escapeHtml(URL.createObjectURL(f))}" alt="Preview foto" class="w-full h-full object-cover">`;
     labelEl.textContent = `${f.name} (${(f.size / 1024).toFixed(0)} KB)`;
   });
   $("fotoKegiatanContainer").appendChild(row);
@@ -1619,11 +1623,11 @@ async function openFormModal(existing = null) {
   $("formModalTitle").textContent = existing ? "Edit Meeting" : "Tambah Meeting Baru";
   FIELDS.forEach((f) => ($(f).value = existing?.[f] || ""));
 
+  $("materi1_label").value = "Paparan Utama (Materi 1)";
   $("pdfFile").value = "";
-  $("mainPdfLabel").textContent = existing?.pdf_name ? `Ganti PDF: ${existing.pdf_name}` : "Tarik PDF ke sini atau klik pilih";
-  $("currentPdfStatus").textContent = existing?.pdf_file_id
-    ? `PDF tersimpan: ${existing.pdf_name || existing.pdf_file_id}`
-    : (existing?.pdf_name ? `PDF saat ini: ${existing.pdf_name}` : "Belum ada file PDF dipilih");
+  $("currentPdfStatus").textContent = existing?.pdf_name
+    ? `PDF tersimpan: ${existing.pdf_name}`
+    : (existing?.pdf_file_id ? `PDF tersimpan (${existing.pdf_file_id})` : "Tarik file PDF ke sini atau klik untuk memilih (opsional)");
 
   const extras = Array.isArray(existing?.paparan_lainnya) ? existing.paparan_lainnya : [];
   extras.forEach((p) => addPaparanRow(p));
