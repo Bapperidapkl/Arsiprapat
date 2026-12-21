@@ -999,12 +999,12 @@ function openMiniDocPopover(ev, meetingId, pairIndex) {
   } else {
     pop.innerHTML = `
       ${canvaLink ? `<a href="${escapeHtml(canvaLink)}" target="_blank" rel="noopener noreferrer" onclick="closeMiniPopover()" class="mini-pop-item">${ICONS.eye}<span>Lihat</span></a>` : ""}
-      ${pdfUrls ? `<a href="${escapeHtml(pdfUrls.viewUrl)}" target="_blank" rel="noopener noreferrer" onclick="closeMiniPopover()" class="mini-pop-item">${ICONS.eye}<span>Lihat PDF</span></a>` : ""}
       ${pdfUrls ? `<a href="${escapeHtml(pdfUrls.downloadUrl)}" onclick="closeMiniPopover()" class="mini-pop-item">${ICONS.download}<span>Download PDF</span></a>` : ""}
     `;
   }
   positionPopover(ev.currentTarget);
 }
+
 
 function openPhotoPopover(ev, meetingId) {
   ev.stopPropagation();
